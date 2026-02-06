@@ -1,1 +1,22 @@
 package repository
+
+import (
+	"github.com/redis/go-redis/v9"
+	"gorm.io/gorm"
+)
+
+// Repository holds all repository dependencies
+type Repository struct {
+	DB          *gorm.DB
+	RedisClient *redis.Client
+	SessionDB   *redis.Client
+}
+
+// NewRepository creates a new repository instance
+func NewRepository(db *gorm.DB, redisClient *redis.Client, sessionDB *redis.Client) Repository {
+	return Repository{
+		DB:          db,
+		RedisClient: redisClient,
+		SessionDB:   sessionDB,
+	}
+}

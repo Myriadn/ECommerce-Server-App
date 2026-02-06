@@ -2,6 +2,7 @@ package utils
 
 import (
 	"os"
+	"path/filepath"
 
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
@@ -9,33 +10,78 @@ import (
 
 var Logger *zap.Logger
 
-// InitLogger initializes the Zap logger based on environment
+// InitLogger initializes the Zap logger with file output
 func InitLogger(env string) error {
-	var config zap.Config
-
-	if env == "production" {
-		config = zap.NewProductionConfig()
-		config.EncoderConfig.TimeKey = "timestamp"
-		config.EncoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
-		config.EncoderConfig.EncodeLevel = zapcore.CapitalLevelEncoder
-	} else {
-		config = zap.NewDevelopmentConfig()
-		config.EncoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
-		config.EncoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
+	logsDir := "logs"
+	if err := os.MkdirAll(logsDir, 0755); err != nil {
+		return err
 	}
 
-	config.OutputPaths = []string{"stdout"}
-	config.ErrorOutputPaths = []string{"stderr"}
+	infoLogPath := filepath.Join(logsDir, "app.log")
+	errorLogPath := filepath.Join(logsDir, "error.log")
 
-	logger, err := config.Build(
-		zap.AddCallerSkip(1),
-		zap.AddStacktrace(zapcore.ErrorLevel),
-	)
+	encoderConfig := zapcore.EncoderConfig{
+		TimeKey:        "timestamp",
+		LevelKey:       "level",
+		NameKey:        "logger",
+		CallerKey:      "caller",
+		FunctionKey:    zapcore.OmitKey,
+		MessageKey:     "message",
+		StacktraceKey:  "stacktrace",
+		LineEnding:     zapcore.DefaultLineEnding,
+		EncodeLevel:    zapcore.CapitalLevelEncoder,
+		EncodeTime:     zapcore.ISO8601TimeEncoder,
+		EncodeDuration: zapcore.SecondsDurationEncoder,
+		EncodeCaller:   zapcore.ShortCallerEncoder,
+	}
+
+	consoleEncoder := zapcore.NewConsoleEncoder(encoderConfig)
+	if env == "development" {
+		encoderConfig.EncodeLevel = zapcore.CapitalColorLevelEncoder
+		consoleEncoder = zapcore.NewConsoleEncoder(encoderConfig)
+	}
+
+	fileEncoder := zapcore.NewJSONEncoder(encoderConfig)
+
+	infoFile, err := os.OpenFile(infoLogPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 	if err != nil {
 		return err
 	}
 
-	Logger = logger
+	errorFile, err := os.OpenFile(errorLogPath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	if err != nil {
+		return err
+	}
+
+	var level zapcore.Level
+	if env == "production" {
+		level = zapcore.InfoLevel
+	} else {
+		level = zapcore.DebugLevel
+	}
+
+	consoleCore := zapcore.NewCore(
+		consoleEncoder,
+		zapcore.AddSync(os.Stdout),
+		level,
+	)
+
+	infoFileCore := zapcore.NewCore(
+		fileEncoder,
+		zapcore.AddSync(infoFile),
+		level,
+	)
+
+	errorFileCore := zapcore.NewCore(
+		fileEncoder,
+		zapcore.AddSync(errorFile),
+		zapcore.ErrorLevel,
+	)
+
+	core := zapcore.NewTee(consoleCore, infoFileCore, errorFileCore)
+
+	Logger = zap.New(core, zap.AddCaller(), zap.AddStacktrace(zapcore.ErrorLevel))
+
 	return nil
 }
 
@@ -63,25 +109,4 @@ func Error(msg string, fields ...zap.Field) {
 
 func Fatal(msg string, fields ...zap.Field) {
 	Logger.Fatal(msg, fields...)
-	os.Exit(1)
-}
-
-func With(fields ...zap.Field) *zap.Logger {
-	return Logger.With(fields...)
-}
-
-func InfoWithContext(msg string, keyValues ...interface{}) {
-	Logger.Sugar().Infow(msg, keyValues...)
-}
-
-func ErrorWithContext(msg string, keyValues ...interface{}) {
-	Logger.Sugar().Errorw(msg, keyValues...)
-}
-
-func WarnWithContext(msg string, keyValues ...interface{}) {
-	Logger.Sugar().Warnw(msg, keyValues...)
-}
-
-func DebugWithContext(msg string, keyValues ...interface{}) {
-	Logger.Sugar().Debugw(msg, keyValues...)
 }

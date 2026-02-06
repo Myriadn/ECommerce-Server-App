@@ -8,7 +8,10 @@ import (
 
 	"go.uber.org/zap"
 
+	"project-app-ecommerce-golang-tim-ubuntu/cmd"
 	"project-app-ecommerce-golang-tim-ubuntu/internal/data"
+	"project-app-ecommerce-golang-tim-ubuntu/internal/data/repository"
+	"project-app-ecommerce-golang-tim-ubuntu/internal/wire"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/database"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/utils"
 )
@@ -43,23 +46,41 @@ func main() {
 
 	utils.Info("All database connections are healthy")
 
-	// Run auto-migration
 	if err := data.AutoMigrate(dbManager.Postgres.GetDB()); err != nil {
 		utils.Fatal("Failed to run migrations", zap.Error(err))
 	}
 
-	// Run seeders (only in development)
 	if cfg.App.Env == "development" {
 		if err := data.Seed(dbManager.Postgres.GetDB()); err != nil {
 			utils.Fatal("Failed to run seeders", zap.Error(err))
 		}
 	}
 
+	// Initialize repository
+	repo := repository.NewRepository(
+		dbManager.Postgres.GetDB(),
+		dbManager.Redis.GetMainClient(),
+		dbManager.Redis.GetSessionClient(),
+	)
+
+	// Wire all routes with dependency injection
+	router := wire.Wiring(repo, cfg)
+
+	// Create and run server
+	server := cmd.NewServer(router, cfg)
+
+	go func() {
+		if err := server.Run(); err != nil {
+			utils.Fatal("Failed to start server", zap.Error(err))
+		}
+	}()
+
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 
-	utils.Info("Shutting down server gracefully")
+	utils.Info("Shutting down application")
+	server.Shutdown(ctx)
 	dbManager.Close()
-	utils.Info("Server stopped")
+	utils.Info("Application stopped gracefully")
 }
