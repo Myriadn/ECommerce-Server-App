@@ -8,6 +8,7 @@ import (
 
 	"go.uber.org/zap"
 
+	"project-app-ecommerce-golang-tim-ubuntu/internal/data"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/database"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/utils"
 )
@@ -41,6 +42,18 @@ func main() {
 	}
 
 	utils.Info("All database connections are healthy")
+
+	// Run auto-migration
+	if err := data.AutoMigrate(dbManager.Postgres.GetDB()); err != nil {
+		utils.Fatal("Failed to run migrations", zap.Error(err))
+	}
+
+	// Run seeders (only in development)
+	if cfg.App.Env == "development" {
+		if err := data.Seed(dbManager.Postgres.GetDB()); err != nil {
+			utils.Fatal("Failed to run seeders", zap.Error(err))
+		}
+	}
 
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
