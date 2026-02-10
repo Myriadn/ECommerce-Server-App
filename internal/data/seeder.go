@@ -4,14 +4,12 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 
 	"project-app-ecommerce-golang-tim-ubuntu/internal/data/entity"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/utils"
 )
 
-// Seed runs all seeders
 func Seed(db *gorm.DB) error {
 	utils.Info("Starting database seeding")
 
@@ -35,7 +33,6 @@ func Seed(db *gorm.DB) error {
 	return nil
 }
 
-// SeedRoles seeds initial roles
 func SeedRoles(db *gorm.DB) error {
 	roles := []entity.Role{
 		{
@@ -77,15 +74,20 @@ func SeedRoles(db *gorm.DB) error {
 	return nil
 }
 
-// SeedUsers seeds initial admin and staff users
 func SeedUsers(db *gorm.DB) error {
-	// Hash password: "password123"
-	hashedPassword, _ := bcrypt.GenerateFromPassword([]byte("password123"), bcrypt.DefaultCost)
+	hashedPassword, err := utils.HashPassword("password123")
+	if err != nil {
+		utils.Error("Failed to hash password for seeding", zap.Error(err))
+		return err
+	}
 
-	// Get role IDs
 	var adminRole, staffRole entity.Role
-	db.Where("code = ?", "ADM").First(&adminRole)
-	db.Where("code = ?", "STF").First(&staffRole)
+	if err := db.Where("code = ?", "ADM").First(&adminRole).Error; err != nil {
+		return err
+	}
+	if err := db.Where("code = ?", "STF").First(&staffRole).Error; err != nil {
+		return err
+	}
 
 	users := []entity.User{
 		{
@@ -97,7 +99,7 @@ func SeedUsers(db *gorm.DB) error {
 			RoleID:       adminRole.ID,
 			Name:         "Admin User",
 			Email:        "admin@ecommerce.com",
-			PasswordHash: string(hashedPassword),
+			PasswordHash: hashedPassword,
 			IsActive:     true,
 			IsVerified:   true,
 		},
@@ -110,7 +112,7 @@ func SeedUsers(db *gorm.DB) error {
 			RoleID:       staffRole.ID,
 			Name:         "Staff User",
 			Email:        "staff@ecommerce.com",
-			PasswordHash: string(hashedPassword),
+			PasswordHash: hashedPassword,
 			IsActive:     true,
 			IsVerified:   true,
 		},
@@ -132,7 +134,6 @@ func SeedUsers(db *gorm.DB) error {
 	return nil
 }
 
-// SeedCategories seeds initial product categories
 func SeedCategories(db *gorm.DB) error {
 	categories := []entity.Category{
 		{
@@ -189,10 +190,9 @@ func SeedCategories(db *gorm.DB) error {
 	return nil
 }
 
-// SeedBanners seeds initial banners
 func SeedBanners(db *gorm.DB) error {
 	now := time.Now()
-	endDate := now.AddDate(0, 1, 0) // 1 month from now
+	endDate := now.AddDate(0, 1, 0)
 
 	banners := []entity.Banner{
 		{

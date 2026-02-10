@@ -42,21 +42,42 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	adaptors := adaptor.NewAdaptor(usecases)
 
 	// Health check with adaptors
-	wireHealthWithAdaptor(router, adaptors)
+	wireHealth(router)
+
+	// repo
+	authRepo := repository.NewAuthRepository(repo)
 
 	// API v1 routes
 	utils.Info("Wiring API v1 endpoints")
 	apiV1 := router.Group("/api/v1")
 	wireStaff(apiV1, adaptors)
+	wireAuth(apiV1, repo, cfg, authRepo)
 
 	utils.Info("Route wiring completed successfully")
 	return router
 }
 
-// wireHealthWithAdaptor wires health check endpoints using Adaptor struct
-func wireHealthWithAdaptor(router *gin.Engine, adaptors adaptor.Adaptor) {
-	router.GET("/health", adaptors.Health.HealthCheck)
-	router.GET("/ping", adaptors.Health.Ping)
+// wireHealth wires health check endpoints using Adaptor struct
+func wireHealth(router *gin.Engine) {
+	handler := adaptor.NewHealthHandler()
+	router.GET("/health", handler.HealthCheck)
+	router.GET("/ping", handler.Ping)
+}
+
+func wireAuth(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	authUseCase := usecase.NewAuthUseCase(repo, cfg)
+	authHandler := adaptor.NewAuthHandler(authUseCase)
+
+	auth := router.Group("/auth")
+	{
+		auth.POST("/register", authHandler.Register)
+		auth.POST("/login", authHandler.Login)
+		auth.POST("/logout", middleware.Auth(cfg, authRepo), authHandler.Logout)
+		auth.POST("/refresh", authHandler.RefreshToken)
+		auth.POST("/forgot-password", authHandler.ForgotPassword)
+		auth.POST("/reset-password", authHandler.ResetPassword)
+		auth.POST("/check-email", authHandler.CheckEmail)
+	}
 }
 
 // wireStaff wires staff management endpoints
