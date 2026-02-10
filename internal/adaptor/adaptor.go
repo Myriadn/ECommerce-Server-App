@@ -1,1 +1,17 @@
 package adaptor
+
+import "project-app-ecommerce-golang-tim-ubuntu/internal/usecase"
+
+// Adaptor holds all adaptor dependencies
+type Adaptor struct {
+	Health *HealthHandler
+	Staff  *StaffHandler
+}
+
+// NewAdaptor creates a new adaptor instance with all dependencies
+func NewAdaptor(usecases usecase.UseCase) Adaptor {
+	return Adaptor{
+		Health: NewHealthHandler(),
+		Staff:  NewStaffHandler(usecases.StaffUseCase),
+	}
+}

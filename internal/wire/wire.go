@@ -4,18 +4,26 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"go.uber.org/zap"
+	"gorm.io/gorm"
 
 	"project-app-ecommerce-golang-tim-ubuntu/internal/adaptor"
 	"project-app-ecommerce-golang-tim-ubuntu/internal/data/repository"
+	"project-app-ecommerce-golang-tim-ubuntu/internal/usecase"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/middleware"
 	"project-app-ecommerce-golang-tim-ubuntu/pkg/utils"
 )
 
 // Wiring initializes all routes with dependency injection
-func Wiring(repo repository.Repository, cfg *utils.Config) *gin.Engine {
+func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Engine {
+	utils.Info("Starting route wiring process")
+
 	// Set Gin mode based on environment
 	if cfg.App.Env == "production" {
 		gin.SetMode(gin.ReleaseMode)
+		utils.Info("Gin mode set to release")
+	} else {
+		utils.Info("Gin mode set to debug")
 	}
 
 	router := gin.New()
@@ -25,67 +33,50 @@ func Wiring(repo repository.Repository, cfg *utils.Config) *gin.Engine {
 	router.Use(middleware.Logger())
 	router.Use(middleware.CORS(cfg))
 
-	// Health check routes (no version prefix)
-	wireHealth(router)
+	// Initialize all use cases
+	utils.Info("Initializing use cases")
+	usecases := usecase.NewUseCase(repo, cfg, db)
+
+	// Initialize all adaptors
+	utils.Info("Initializing adaptors")
+	adaptors := adaptor.NewAdaptor(usecases)
+
+	// Health check with adaptors
+	wireHealthWithAdaptor(router, adaptors)
 
 	// API v1 routes
-	// apiV1 := router.Group("/api/v1")
-	// wireAuth(apiV1, repo)
-	// wireProducts(apiV1, repo)
-	// wireCategories(apiV1, repo)
+	utils.Info("Wiring API v1 endpoints")
+	apiV1 := router.Group("/api/v1")
+	wireStaff(apiV1, adaptors)
 
+	utils.Info("Route wiring completed successfully")
 	return router
 }
 
-// wireHealth wires health check endpoints
-func wireHealth(router *gin.Engine) {
-	handler := adaptor.NewHealthHandler()
-	router.GET("/health", handler.HealthCheck)
-	router.GET("/ping", handler.Ping)
+// wireHealthWithAdaptor wires health check endpoints using Adaptor struct
+func wireHealthWithAdaptor(router *gin.Engine, adaptors adaptor.Adaptor) {
+	router.GET("/health", adaptors.Health.HealthCheck)
+	router.GET("/ping", adaptors.Health.Ping)
 }
 
-// wireAuth wires authentication endpoints
-// func wireAuth(router *gin.RouterGroup, repo repository.Repository) {
-// 	// TODO: Implement when auth usecase ready
-// 	auth := router.Group("/auth")
-// 	{
-// 		auth.POST("/register", notImplemented("Register"))
-// 		auth.POST("/login", notImplemented("Login"))
-// 		auth.POST("/logout", notImplemented("Logout"))
-// 		auth.POST("/refresh", notImplemented("Refresh Token"))
-// 		auth.POST("/forgot-password", notImplemented("Forgot Password"))
-// 		auth.POST("/reset-password", notImplemented("Reset Password"))
-// 	}
-// }
+// wireStaff wires staff management endpoints
+func wireStaff(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
+	staff := router.Group("/staff")
+	{
+		// Public routes (require authentication but not admin)
+		staff.GET("", adaptors.Staff.GetAllStaff)
+		staff.GET("/:id", adaptors.Staff.GetStaffDetail)
 
-// wireProducts wires product endpoints
-// func wireProducts(router *gin.RouterGroup, repo repository.Repository) {
-// 	// TODO: Implement when product usecase ready
-// 	products := router.Group("/products")
-// 	{
-// 		products.GET("", notImplemented("Get All Products"))
-// 		products.GET("/:id", notImplemented("Get Product Detail"))
+		// Admin only routes
+		staff.POST("", adaptors.Staff.CreateStaff)       // TODO: Add admin middleware
+		staff.PUT("/:id", adaptors.Staff.UpdateStaff)    // TODO: Add admin middleware
+		staff.DELETE("/:id", adaptors.Staff.DeleteStaff) // TODO: Add admin middleware
+	}
 
-// 		// Admin only routes
-// 		adminProducts := products.Group("")
-// 		adminProducts.Use(middleware.Auth) // TODO: Add role check middleware
-// 		{
-// 			adminProducts.POST("", notImplemented("Create Product"))
-// 			adminProducts.PUT("/:id", notImplemented("Update Product"))
-// 			adminProducts.DELETE("/:id", notImplemented("Delete Product"))
-// 		}
-// 	}
-// }
-
-// wireCategories wires category endpoints
-// func wireCategories(router *gin.RouterGroup, repo repository.Repository) {
-// 	// TODO: Implement when category usecase ready
-// 	categories := router.Group("/categories")
-// 	{
-// 		categories.GET("", notImplemented("Get All Categories"))
-// 		categories.GET("/:id", notImplemented("Get Category Detail"))
-// 	}
-// }
+	utils.Info("Staff endpoints wired successfully",
+		zap.Int("total_routes", 5),
+		zap.String("base_path", "/api/v1/staff"))
+}
 
 // notImplemented is a temporary handler for routes not yet implemented
 func notImplemented(feature string) gin.HandlerFunc {

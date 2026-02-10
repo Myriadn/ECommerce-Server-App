@@ -7,16 +7,18 @@ import (
 
 // Repository holds all repository dependencies
 type Repository struct {
-	DB          *gorm.DB
-	RedisClient *redis.Client
-	SessionDB   *redis.Client
+	DB                  *gorm.DB
+	RedisClient         *redis.Client
+	SessionDB           *redis.Client
+	StaffManagementRepo StaffManagementRepoInterface
 }
 
 // NewRepository creates a new repository instance
 func NewRepository(db *gorm.DB, redisClient *redis.Client, sessionDB *redis.Client) Repository {
 	return Repository{
-		DB:          db,
-		RedisClient: redisClient,
-		SessionDB:   sessionDB,
+		DB:                  db,
+		RedisClient:         redisClient,
+		SessionDB:           sessionDB,
+		StaffManagementRepo: NewStaffManagementRepo(db),
 	}
 }

@@ -64,7 +64,7 @@ func main() {
 	)
 
 	// Wire all routes with dependency injection
-	router := wire.Wiring(repo, cfg)
+	router := wire.Wiring(repo, cfg, dbManager.Postgres.GetDB())
 
 	// Create and run server
 	server := cmd.NewServer(router, cfg)
