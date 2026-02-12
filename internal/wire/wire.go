@@ -52,6 +52,7 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	apiV1 := router.Group("/api/v1")
 	wireStaff(apiV1, adaptors)
 	wireAuth(apiV1, repo, cfg, authRepo)
+	wireCategory(apiV1, adaptors, cfg, authRepo)
 
 	utils.Info("Route wiring completed successfully")
 	return router
@@ -97,6 +98,32 @@ func wireStaff(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
 	utils.Info("Staff endpoints wired successfully",
 		zap.Int("total_routes", 5),
 		zap.String("base_path", "/api/v1/staff"))
+}
+
+// wireCategory wires category management endpoints
+func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	category := router.Group("/category")
+	{
+		// public routes
+		category.GET("", adaptors.Category.GetAllCategory)
+
+		// admin only
+		category.POST("", adaptors.Category.CreateCategory)       // TODO: Add admin middleware
+		category.PUT("/:id", adaptors.Category.UpdateCategory)    // TODO: Add admin middleware
+		category.DELETE("/:id", adaptors.Category.DeleteCategory) // TODO: Add admin middleware
+
+		// // coba middleware yang ini mas
+		// category.Use(middleware.Auth(cfg, authRepo))
+		// {
+		// 	category.POST("", adaptors.Category.CreateCategory)
+		// 	category.PUT("/:id", adaptors.Category.UpdateCategory)
+		// 	category.DELETE("/:id", adaptors.Category.DeleteCategory)
+		// }
+	}
+
+	utils.Info("Category endpoint wired successfully",
+		zap.Int("total_routes", 4),
+		zap.String("base_path", "/api/v1/category"))
 }
 
 // notImplemented is a temporary handler for routes not yet implemented

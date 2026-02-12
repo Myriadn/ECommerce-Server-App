@@ -13,6 +13,7 @@ type UseCase struct {
 	Config       *utils.Config
 	DB           *gorm.DB
 	StaffUseCase StaffUseCaseInterface
+	CategoryUsecase CategoryUsecaseInterface
 }
 
 // NewUseCase creates a new use case instance with all dependencies
@@ -22,5 +23,6 @@ func NewUseCase(repo repository.Repository, cfg *utils.Config, db *gorm.DB) UseC
 		Config:       cfg,
 		DB:           db,
 		StaffUseCase: NewStaffUseCase(repo.StaffManagementRepo, cfg, db),
+		CategoryUsecase: NewCategoryUsecase(repo.CategoryRepo, cfg),
 	}
 }

@@ -11,6 +11,7 @@ type Repository struct {
 	RedisClient         *redis.Client
 	SessionDB           *redis.Client
 	StaffManagementRepo StaffManagementRepoInterface
+	CategoryRepo        CategoryRepoInterface
 }
 
 // NewRepository creates a new repository instance
@@ -20,5 +21,6 @@ func NewRepository(db *gorm.DB, redisClient *redis.Client, sessionDB *redis.Clie
 		RedisClient:         redisClient,
 		SessionDB:           sessionDB,
 		StaffManagementRepo: NewStaffManagementRepo(db),
+		CategoryRepo:        NewCategoryRepo(db),
 	}
 }

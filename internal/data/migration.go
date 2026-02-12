@@ -12,6 +12,12 @@ import (
 func AutoMigrate(db *gorm.DB) error {
 	utils.Info("Starting database auto-migration")
 
+	// create sequences
+	if err := createSequences(db); err != nil {
+		utils.Error("Failed to create sequences", zap.Error(err))
+		return err
+	}
+
 	entities := entity.GetAllEntities()
 
 	if err := db.AutoMigrate(entities...); err != nil {
@@ -45,3 +51,22 @@ func DropAllTables(db *gorm.DB) error {
 func GetMigrator(db *gorm.DB) gorm.Migrator {
 	return db.Migrator()
 }
+
+func createSequences(db *gorm.DB) error {
+	sequences := []string{
+		"category_sequence",
+	}
+
+	for _, seq := range sequences {
+		if err := db.Exec(`
+			CREATE SEQUENCE IF NOT EXISTS ` + seq + `
+			START 1
+			INCREMENT 1;
+		`).Error; err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
