@@ -8,6 +8,9 @@ import (
 	"time"
 
 	"project-app-ecommerce-golang-tim-ubuntu/internal/data/entity"
+	"project-app-ecommerce-golang-tim-ubuntu/pkg/utils"
+
+	"go.uber.org/zap"
 )
 
 type AuthRepository struct {
@@ -16,10 +19,6 @@ type AuthRepository struct {
 
 func NewAuthRepository(repo Repository) *AuthRepository {
 	return &AuthRepository{repo: repo}
-}
-
-func (r *AuthRepository) GetDB() interface{} {
-	return r.repo.DB
 }
 
 func (r *AuthRepository) FindRoleByCode(code string) (*entity.Role, error) {
@@ -45,24 +44,33 @@ func (r *AuthRepository) FindUserByID(userID string) (*entity.User, error) {
 }
 
 func (r *AuthRepository) UpdateLastLogin(userID string) error {
-	now := time.Now()
-	return r.repo.DB.Model(&entity.User{}).Where("id = ?", userID).Update("last_login_at", now).Error
+	return r.repo.DB.Model(&entity.User{}).
+		Where("id = ?", userID).
+		Update("last_login_at", time.Now()).Error
 }
 
-func (r *AuthRepository) CreateSession(session *entity.Session) error {
-	if err := r.repo.DB.Create(session).Error; err != nil {
+func (r *AuthRepository) CreateSession(ctx context.Context, session *entity.Session) error {
+	if err := r.repo.DB.WithContext(ctx).Create(session).Error; err != nil {
 		return err
 	}
 
-	ctx := context.Background()
-	sessionJSON, _ := json.Marshal(session)
-	key := "session:" + session.TokenHash
+	sessionJSON, err := json.Marshal(session)
+	if err != nil {
+		utils.Warn("Failed to marshal session for Redis", zap.Error(err))
+		return nil
+	}
 
-	return r.repo.SessionDB.Set(ctx, key, sessionJSON, time.Until(session.ExpiresAt)).Err()
+	key := "session:" + session.TokenHash
+	ttl := time.Until(session.ExpiresAt)
+
+	if err := r.repo.SessionDB.Set(ctx, key, sessionJSON, ttl).Err(); err != nil {
+		utils.Warn("Failed to store session in Redis", zap.Error(err))
+	}
+
+	return nil
 }
 
-func (r *AuthRepository) FindSessionByToken(tokenHash string) (*entity.Session, error) {
-	ctx := context.Background()
+func (r *AuthRepository) FindSessionByToken(ctx context.Context, tokenHash string) (*entity.Session, error) {
 	key := "session:" + tokenHash
 
 	val, err := r.repo.SessionDB.Get(ctx, key).Result()
@@ -74,39 +82,50 @@ func (r *AuthRepository) FindSessionByToken(tokenHash string) (*entity.Session, 
 	}
 
 	var session entity.Session
-	err = r.repo.DB.Where("token_hash = ? AND is_active = ? AND expires_at > ?",
-		tokenHash, true, time.Now()).First(&session).Error
+	err = r.repo.DB.WithContext(ctx).
+		Where("token_hash = ? AND is_active = ? AND expires_at > ?", tokenHash, true, time.Now()).
+		First(&session).Error
 
 	if err == nil {
 		sessionJSON, _ := json.Marshal(session)
-		r.repo.SessionDB.Set(ctx, key, sessionJSON, time.Until(session.ExpiresAt))
+		ttl := time.Until(session.ExpiresAt)
+		if ttl > 0 {
+			r.repo.SessionDB.Set(ctx, key, sessionJSON, ttl)
+		}
 	}
 
 	return &session, err
 }
 
-func (r *AuthRepository) InvalidateSession(tokenHash string) error {
-	ctx := context.Background()
+func (r *AuthRepository) InvalidateSession(ctx context.Context, tokenHash string) error {
 	key := "session:" + tokenHash
-	r.repo.SessionDB.Del(ctx, key)
+	if err := r.repo.SessionDB.Del(ctx, key).Err(); err != nil {
+		utils.Warn("Failed to delete session from Redis", zap.Error(err))
+	}
 
-	return r.repo.DB.Model(&entity.Session{}).
+	return r.repo.DB.WithContext(ctx).
+		Model(&entity.Session{}).
 		Where("token_hash = ?", tokenHash).
 		Update("is_active", false).Error
 }
 
-func (r *AuthRepository) InvalidateAllUserSessions(userID string) error {
-	ctx := context.Background()
-
+func (r *AuthRepository) InvalidateAllUserSessions(ctx context.Context, userID string) error {
 	var sessions []entity.Session
-	r.repo.DB.Where("user_id = ? AND is_active = ?", userID, true).Find(&sessions)
+	if err := r.repo.DB.WithContext(ctx).
+		Where("user_id = ? AND is_active = ?", userID, true).
+		Find(&sessions).Error; err != nil {
+		return err
+	}
 
 	for _, session := range sessions {
 		key := "session:" + session.TokenHash
-		r.repo.SessionDB.Del(ctx, key)
+		if err := r.repo.SessionDB.Del(ctx, key).Err(); err != nil {
+			utils.Warn("Failed to delete session from Redis", zap.String("key", key), zap.Error(err))
+		}
 	}
 
-	return r.repo.DB.Model(&entity.Session{}).
+	return r.repo.DB.WithContext(ctx).
+		Model(&entity.Session{}).
 		Where("user_id = ?", userID).
 		Update("is_active", false).Error
 }
@@ -117,9 +136,8 @@ func (r *AuthRepository) CreatePasswordResetToken(token *entity.PasswordResetTok
 
 func (r *AuthRepository) FindPasswordResetToken(tokenHash string) (*entity.PasswordResetToken, error) {
 	var token entity.PasswordResetToken
-	err := r.repo.DB.Preload("User").
-		Where("token_hash = ? AND is_used = ? AND expires_at > ?",
-			tokenHash, false, time.Now()).
+	err := r.repo.DB.Preload("User.Role").
+		Where("token_hash = ? AND is_used = ? AND expires_at > ?", tokenHash, false, time.Now()).
 		First(&token).Error
 	return &token, err
 }

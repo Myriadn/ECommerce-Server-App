@@ -112,7 +112,7 @@ func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 		// category.PUT("/:id", adaptors.Category.UpdateCategory)    // TODO: Add admin middleware
 		// category.DELETE("/:id", adaptors.Category.DeleteCategory) // TODO: Add admin middleware
 
-		category.Use(middleware.Auth(cfg, authRepo), middleware.CheckRole("ADM"))
+		category.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM"))
 		{
 			category.POST("", adaptors.Category.CreateCategory)
 			category.PUT("/:id", adaptors.Category.UpdateCategory)

@@ -41,6 +41,7 @@ func (uc *AuthUseCase) Register(ctx context.Context, req *dto.RegisterRequest) (
 
 	customerRole, err := uc.repo.FindRoleByCode("CUST")
 	if err != nil {
+		utils.Error("Customer role not found", zap.Error(err))
 		return nil, errors.New("customer role not found")
 	}
 
@@ -65,43 +66,7 @@ func (uc *AuthUseCase) Register(ctx context.Context, req *dto.RegisterRequest) (
 
 	user.Role = customerRole
 
-	// accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
-	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.Role.Code, uc.config)
-	if err != nil {
-		return nil, errors.New("failed to generate access token")
-	}
-
-	refreshToken, err := utils.GenerateRefreshToken(user.ID, uc.config)
-	if err != nil {
-		return nil, errors.New("failed to generate refresh token")
-	}
-
-	ipAddress := ""
-	if ip := ctx.Value("ip"); ip != nil {
-		ipAddress = ip.(string)
-	}
-
-	tokenHash := repository.HashToken(refreshToken)
-	session := &entity.Session{
-		ID:             uuid.New().String(),
-		UserID:         user.ID,
-		TokenHash:      tokenHash,
-		IPAddress:      ipAddress,
-		IsActive:       true,
-		ExpiresAt:      time.Now().Add(uc.config.JWT.RefreshTokenExpire),
-		LastActivityAt: time.Now(),
-		CreatedAt:      time.Now(),
-	}
-
-	if err := uc.repo.CreateSession(session); err != nil {
-		utils.Error("Failed to create session", zap.Error(err))
-	}
-
-	return &dto.AuthResponse{
-		AccessToken:  accessToken,
-		RefreshToken: refreshToken,
-		User:         mapUserToDTO(user),
-	}, nil
+	return uc.generateAuthResponse(ctx, user)
 }
 
 func (uc *AuthUseCase) Login(ctx context.Context, req *dto.LoginRequest) (*dto.AuthResponse, error) {
@@ -121,53 +86,18 @@ func (uc *AuthUseCase) Login(ctx context.Context, req *dto.LoginRequest) (*dto.A
 		return nil, errors.New("invalid email or password")
 	}
 
-	// accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
-	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.Role.Code, uc.config)
-	if err != nil {
-		return nil, errors.New("failed to generate access token")
-	}
-
-	refreshToken, err := utils.GenerateRefreshToken(user.ID, uc.config)
-	if err != nil {
-		return nil, errors.New("failed to generate refresh token")
-	}
-
-	ipAddress := ""
-	if ip := ctx.Value("ip"); ip != nil {
-		ipAddress = ip.(string)
-	}
-
-	tokenHash := repository.HashToken(refreshToken)
-	session := &entity.Session{
-		ID:             uuid.New().String(),
-		UserID:         user.ID,
-		TokenHash:      tokenHash,
-		IPAddress:      ipAddress,
-		IsActive:       true,
-		ExpiresAt:      time.Now().Add(uc.config.JWT.RefreshTokenExpire),
-		LastActivityAt: time.Now(),
-		CreatedAt:      time.Now(),
-	}
-
-	if err := uc.repo.CreateSession(session); err != nil {
-		utils.Error("Failed to create session", zap.Error(err))
-	}
-
 	if err := uc.repo.UpdateLastLogin(user.ID); err != nil {
 		utils.Warn("Failed to update last login", zap.Error(err))
 	}
 
-	return &dto.AuthResponse{
-		AccessToken:  accessToken,
-		RefreshToken: refreshToken,
-		User:         mapUserToDTO(user),
-	}, nil
+	return uc.generateAuthResponse(ctx, user)
 }
 
 func (uc *AuthUseCase) Logout(ctx context.Context, refreshToken string) error {
 	tokenHash := repository.HashToken(refreshToken)
 
-	if err := uc.repo.InvalidateSession(tokenHash); err != nil {
+	if err := uc.repo.InvalidateSession(ctx, tokenHash); err != nil {
+		utils.Error("Failed to invalidate session", zap.Error(err))
 		return err
 	}
 
@@ -179,13 +109,16 @@ func (uc *AuthUseCase) Logout(ctx context.Context, refreshToken string) error {
 }
 
 func (uc *AuthUseCase) LogoutAllSessions(ctx context.Context, userID string) error {
-	return uc.repo.InvalidateAllUserSessions(userID)
+	return uc.repo.InvalidateAllUserSessions(ctx, userID)
 }
 
 func (uc *AuthUseCase) RefreshToken(ctx context.Context, refreshToken string) (*dto.AuthResponse, error) {
-	tokenHash := repository.HashToken(refreshToken)
+	if uc.repo.IsTokenBlacklisted(ctx, refreshToken) {
+		return nil, errors.New("token has been revoked")
+	}
 
-	session, err := uc.repo.FindSessionByToken(tokenHash)
+	tokenHash := repository.HashToken(refreshToken)
+	session, err := uc.repo.FindSessionByToken(ctx, tokenHash)
 	if err != nil {
 		return nil, errors.New("invalid or expired refresh token")
 	}
@@ -199,8 +132,14 @@ func (uc *AuthUseCase) RefreshToken(ctx context.Context, refreshToken string) (*
 		return nil, errors.New("account is deactivated")
 	}
 
-	// newAccessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
-	newAccessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.Role.Code, uc.config)
+	roleID := ""
+	roleCode := ""
+	if user.Role != nil {
+		roleID = user.RoleID
+		roleCode = user.Role.Code
+	}
+
+	newAccessToken, err := utils.GenerateAccessToken(user.ID, user.Email, roleID, roleCode, uc.config)
 	if err != nil {
 		return nil, errors.New("failed to generate access token")
 	}
@@ -231,6 +170,7 @@ func (uc *AuthUseCase) ForgotPassword(ctx context.Context, req *dto.ForgotPasswo
 	}
 
 	if err := uc.repo.CreatePasswordResetToken(resetToken); err != nil {
+		utils.Error("Failed to create reset token", zap.Error(err))
 		return errors.New("failed to create reset token")
 	}
 
@@ -263,10 +203,12 @@ func (uc *AuthUseCase) ResetPassword(ctx context.Context, req *dto.ResetPassword
 
 	hashedPassword, err := utils.HashPassword(req.NewPassword)
 	if err != nil {
+		utils.Error("Failed to hash new password", zap.Error(err))
 		return errors.New("failed to process password")
 	}
 
 	if err := uc.repo.UpdatePassword(resetToken.UserID, hashedPassword); err != nil {
+		utils.Error("Failed to update password", zap.Error(err))
 		return errors.New("failed to update password")
 	}
 
@@ -274,7 +216,7 @@ func (uc *AuthUseCase) ResetPassword(ctx context.Context, req *dto.ResetPassword
 		utils.Warn("Failed to mark token as used", zap.Error(err))
 	}
 
-	if err := uc.repo.InvalidateAllUserSessions(resetToken.UserID); err != nil {
+	if err := uc.repo.InvalidateAllUserSessions(ctx, resetToken.UserID); err != nil {
 		utils.Warn("Failed to invalidate sessions", zap.Error(err))
 	}
 
@@ -290,6 +232,54 @@ func (uc *AuthUseCase) CheckEmail(ctx context.Context, email string) (bool, erro
 		return false, err
 	}
 	return true, nil
+}
+
+func (uc *AuthUseCase) generateAuthResponse(ctx context.Context, user *entity.User) (*dto.AuthResponse, error) {
+	roleID := ""
+	roleCode := ""
+	if user.Role != nil {
+		roleID = user.RoleID
+		roleCode = user.Role.Code
+	}
+
+	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, roleID, roleCode, uc.config)
+	if err != nil {
+		utils.Error("Failed to generate access token", zap.Error(err))
+		return nil, errors.New("failed to generate access token")
+	}
+
+	refreshToken, err := utils.GenerateRefreshToken(user.ID, uc.config)
+	if err != nil {
+		utils.Error("Failed to generate refresh token", zap.Error(err))
+		return nil, errors.New("failed to generate refresh token")
+	}
+
+	ipAddress := ""
+	if ip := ctx.Value("ip"); ip != nil {
+		ipAddress = ip.(string)
+	}
+
+	tokenHash := repository.HashToken(refreshToken)
+	session := &entity.Session{
+		ID:             uuid.New().String(),
+		UserID:         user.ID,
+		TokenHash:      tokenHash,
+		IPAddress:      ipAddress,
+		IsActive:       true,
+		ExpiresAt:      time.Now().Add(uc.config.JWT.RefreshTokenExpire),
+		LastActivityAt: time.Now(),
+		CreatedAt:      time.Now(),
+	}
+
+	if err := uc.repo.CreateSession(ctx, session); err != nil {
+		utils.Error("Failed to create session", zap.Error(err))
+	}
+
+	return &dto.AuthResponse{
+		AccessToken:  accessToken,
+		RefreshToken: refreshToken,
+		User:         mapUserToDTO(user),
+	}, nil
 }
 
 func mapUserToDTO(user *entity.User) *dto.UserData {
