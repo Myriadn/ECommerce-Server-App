@@ -93,17 +93,21 @@ func (uc *AuthUseCase) Login(ctx context.Context, req *dto.LoginRequest) (*dto.A
 	return uc.generateAuthResponse(ctx, user)
 }
 
-func (uc *AuthUseCase) Logout(ctx context.Context, refreshToken string) error {
-	tokenHash := repository.HashToken(refreshToken)
+func (uc *AuthUseCase) Logout(ctx context.Context, accessToken, refreshToken string) error {
+	refreshTokenHash := repository.HashToken(refreshToken)
 
-	if err := uc.repo.InvalidateSession(ctx, tokenHash); err != nil {
+	if err := uc.repo.InvalidateSession(ctx, refreshTokenHash); err != nil {
 		utils.Error("Failed to invalidate session", zap.Error(err))
 		return err
 	}
 
-	if err := uc.repo.BlacklistToken(ctx, refreshToken, uc.config.JWT.RefreshTokenExpire); err != nil {
-		utils.Warn("Failed to blacklist token", zap.Error(err))
+	if err := uc.repo.BlacklistToken(ctx, accessToken, uc.config.JWT.AccessTokenExpire); err != nil {
+		utils.Warn("Failed to blacklist access token", zap.Error(err))
 	}
+
+	// if err := uc.repo.BlacklistToken(ctx, refreshToken, uc.config.JWT.RefreshTokenExpire); err != nil {
+	// 	utils.Warn("Failed to blacklist refresh token", zap.Error(err))
+	// }
 
 	return nil
 }
@@ -113,9 +117,9 @@ func (uc *AuthUseCase) LogoutAllSessions(ctx context.Context, userID string) err
 }
 
 func (uc *AuthUseCase) RefreshToken(ctx context.Context, refreshToken string) (*dto.AuthResponse, error) {
-	if uc.repo.IsTokenBlacklisted(ctx, refreshToken) {
-		return nil, errors.New("token has been revoked")
-	}
+	// if uc.repo.IsTokenBlacklisted(ctx, refreshToken) {
+	// 	return nil, errors.New("token has been revoked")
+	// }
 
 	tokenHash := repository.HashToken(refreshToken)
 	session, err := uc.repo.FindSessionByToken(ctx, tokenHash)

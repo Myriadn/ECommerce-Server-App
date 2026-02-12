@@ -3,6 +3,7 @@ package adaptor
 import (
 	"context"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"go.uber.org/zap"
@@ -14,10 +15,14 @@ import (
 
 type AuthHandler struct {
 	usecase *usecase.AuthUseCase
+	config  *utils.Config
 }
 
-func NewAuthHandler(usecase *usecase.AuthUseCase) *AuthHandler {
-	return &AuthHandler{usecase: usecase}
+func NewAuthHandler(usecase *usecase.AuthUseCase, config *utils.Config) *AuthHandler {
+	return &AuthHandler{
+		usecase: usecase,
+		config:  config,
+	}
 }
 
 func (h *AuthHandler) Register(c *gin.Context) {
@@ -36,7 +41,11 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 
-	utils.SuccessResponse(c, http.StatusCreated, "User registered successfully", response)
+	h.setAuthCookies(c, response.AccessToken, response.RefreshToken)
+
+	utils.SuccessResponse(c, http.StatusCreated, "User registered successfully", gin.H{
+		"user": response.User,
+	})
 }
 
 func (h *AuthHandler) Login(c *gin.Context) {
@@ -55,44 +64,71 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		return
 	}
 
+	h.setAuthCookies(c, response.AccessToken, response.RefreshToken)
+
 	utils.Info("User logged in", zap.String("email", req.Email))
-	utils.SuccessResponse(c, http.StatusOK, "Login successful", response)
+	utils.SuccessResponse(c, http.StatusOK, "Login successful", gin.H{
+		"user": response.User,
+	})
 }
 
 func (h *AuthHandler) Logout(c *gin.Context) {
-	userID, exists := c.Get("user_id")
-	if !exists {
-		utils.UnauthorizedResponse(c, "User not found in context")
+	accessToken := h.getAccessTokenFromCookie(c)
+	if accessToken == "" {
+		authHeader := c.GetHeader("Authorization")
+		if authHeader != "" {
+			accessToken = strings.TrimPrefix(authHeader, "Bearer ")
+		}
+	}
+
+	if accessToken == "" {
+		utils.UnauthorizedResponse(c, "Access token required")
+		return
+	}
+
+	refreshToken := h.getRefreshTokenFromCookie(c)
+	if refreshToken == "" {
+		utils.BadRequestResponse(c, "Refresh token required", nil)
 		return
 	}
 
 	ctx := context.Background()
 
-	if err := h.usecase.LogoutAllSessions(ctx, userID.(string)); err != nil {
+	if err := h.usecase.Logout(ctx, accessToken, refreshToken); err != nil {
 		utils.Error("Logout failed", zap.Error(err))
 		utils.InternalServerErrorResponse(c, "Failed to logout", nil)
 		return
 	}
 
+	h.clearAuthCookies(c)
+
 	utils.SuccessResponse(c, http.StatusOK, "Logout successful", nil)
 }
 
 func (h *AuthHandler) RefreshToken(c *gin.Context) {
-	var req dto.RefreshTokenRequest
-	if err := c.ShouldBindJSON(&req); err != nil {
-		utils.BadRequestResponse(c, "Invalid request body", err.Error())
-		return
+	refreshToken := h.getRefreshTokenFromCookie(c)
+	if refreshToken == "" {
+		var req dto.RefreshTokenRequest
+		if err := c.ShouldBindJSON(&req); err != nil {
+			utils.BadRequestResponse(c, "Refresh token required", err.Error())
+			return
+		}
+		refreshToken = req.RefreshToken
 	}
 
 	ctx := context.Background()
 
-	response, err := h.usecase.RefreshToken(ctx, req.RefreshToken)
+	response, err := h.usecase.RefreshToken(ctx, refreshToken)
 	if err != nil {
 		utils.UnauthorizedResponse(c, err.Error())
 		return
 	}
 
-	utils.SuccessResponse(c, http.StatusOK, "Token refreshed successfully", response)
+	h.setAuthCookies(c, response.AccessToken, response.RefreshToken)
+
+	utils.SuccessResponse(c, http.StatusOK, "Token refreshed successfully", gin.H{
+		"user": response.User,
+	})
 }
 
 func (h *AuthHandler) ForgotPassword(c *gin.Context) {
@@ -147,4 +183,51 @@ func (h *AuthHandler) CheckEmail(c *gin.Context) {
 	utils.SuccessResponse(c, http.StatusOK, "Email check successful", gin.H{
 		"exists": exists,
 	})
+}
+
+func (h *AuthHandler) setAuthCookies(c *gin.Context, accessToken, refreshToken string) {
+	domain := ""
+	if h.config.App.Env == "production" {
+		domain = ".yourdomain.com"
+	}
+
+	c.SetCookie(
+		"access_token",
+		accessToken,
+		int(h.config.JWT.AccessTokenExpire.Seconds()),
+		"/",
+		domain,
+		h.config.App.Env == "production",
+		true,
+	)
+
+	c.SetCookie(
+		"refresh_token",
+		refreshToken,
+		int(h.config.JWT.RefreshTokenExpire.Seconds()),
+		"/",
+		domain,
+		h.config.App.Env == "production",
+		true,
+	)
+}
+
+func (h *AuthHandler) clearAuthCookies(c *gin.Context) {
+	domain := ""
+	if h.config.App.Env == "production" {
+		domain = ".yourdomain.com"
+	}
+
+	c.SetCookie("access_token", "", -1, "/", domain, h.config.App.Env == "production", true)
+	c.SetCookie("refresh_token", "", -1, "/", domain, h.config.App.Env == "production", true)
+}
+
+func (h *AuthHandler) getAccessTokenFromCookie(c *gin.Context) string {
+	token, _ := c.Cookie("access_token")
+	return token
+}
+
+func (h *AuthHandler) getRefreshTokenFromCookie(c *gin.Context) string {
+	token, _ := c.Cookie("refresh_token")
+	return token
 }

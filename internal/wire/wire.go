@@ -65,15 +65,15 @@ func wireHealth(router *gin.Engine) {
 	router.GET("/ping", handler.Ping)
 }
 
-func wireAuth(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, authRepo *repository.AuthRepository) {
+func wireAuth(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, _ *repository.AuthRepository) { // unused typeshit repo
 	authUseCase := usecase.NewAuthUseCase(repo, cfg)
-	authHandler := adaptor.NewAuthHandler(authUseCase)
+	authHandler := adaptor.NewAuthHandler(authUseCase, cfg)
 
 	auth := router.Group("/auth")
 	{
 		auth.POST("/register", authHandler.Register)
 		auth.POST("/login", authHandler.Login)
-		auth.POST("/logout", middleware.Auth(cfg, authRepo), authHandler.Logout)
+		auth.POST("/logout", authHandler.Logout)
 		auth.POST("/refresh", authHandler.RefreshToken)
 		auth.POST("/forgot-password", authHandler.ForgotPassword)
 		auth.POST("/reset-password", authHandler.ResetPassword)

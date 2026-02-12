@@ -13,18 +13,17 @@ import (
 
 func Auth(config *utils.Config, repo *repository.AuthRepository) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		authHeader := c.GetHeader("Authorization")
-		if authHeader == "" {
-			utils.UnauthorizedResponse(c, "Authorization header required")
-			c.Abort()
-			return
-		}
+		var tokenString string
 
-		tokenString := strings.TrimPrefix(authHeader, "Bearer ")
-		if tokenString == authHeader {
-			utils.UnauthorizedResponse(c, "Invalid authorization format")
-			c.Abort()
-			return
+		tokenString, err := c.Cookie("access_token")
+		if err != nil || tokenString == "" {
+			authHeader := c.GetHeader("Authorization")
+			if authHeader == "" {
+				utils.UnauthorizedResponse(c, "Authorization required")
+				c.Abort()
+				return
+			}
+			tokenString = strings.TrimPrefix(authHeader, "Bearer ")
 		}
 
 		ctx := context.Background()
