@@ -108,17 +108,16 @@ func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 		category.GET("", adaptors.Category.GetAllCategory)
 
 		// admin only
-		category.POST("", adaptors.Category.CreateCategory)       // TODO: Add admin middleware
-		category.PUT("/:id", adaptors.Category.UpdateCategory)    // TODO: Add admin middleware
-		category.DELETE("/:id", adaptors.Category.DeleteCategory) // TODO: Add admin middleware
+		// category.POST("", adaptors.Category.CreateCategory)       // TODO: Add admin middleware
+		// category.PUT("/:id", adaptors.Category.UpdateCategory)    // TODO: Add admin middleware
+		// category.DELETE("/:id", adaptors.Category.DeleteCategory) // TODO: Add admin middleware
 
-		// // coba middleware yang ini mas
-		// category.Use(middleware.Auth(cfg, authRepo))
-		// {
-		// 	category.POST("", adaptors.Category.CreateCategory)
-		// 	category.PUT("/:id", adaptors.Category.UpdateCategory)
-		// 	category.DELETE("/:id", adaptors.Category.DeleteCategory)
-		// }
+		category.Use(middleware.Auth(cfg, authRepo), middleware.CheckRole("ADM"))
+		{
+			category.POST("", adaptors.Category.CreateCategory)
+			category.PUT("/:id", adaptors.Category.UpdateCategory)
+			category.DELETE("/:id", adaptors.Category.DeleteCategory)
+		}
 	}
 
 	utils.Info("Category endpoint wired successfully",

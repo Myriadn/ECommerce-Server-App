@@ -1401,3 +1401,375 @@
 {"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T11:48:05.933+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
 {"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T11:48:05.941+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
 {"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T11:48:05.951+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:27.972+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:28.067+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:28.124+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:28.126+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:28.127+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.362+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.363+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.367+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.367+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.369+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.478+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.480+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.482+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.483+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.483+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.484+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:29.486+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.487+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.488+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.488+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.488+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.489+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.489+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.490+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.494+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.494+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:29.494+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:44.135+0700","caller":"utils/logger.go:99","message":"Get all category endpoint called","method":"GET","path":"/api/v1/category","query":"page=1&limit=5","client_ip":"::1"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:44.136+0700","caller":"utils/logger.go:99","message":"Get all category request validated","page":1,"limit":5}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:49:44.137+0700","caller":"utils/logger.go:99","message":"Getting all category in usecase"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:44.141+0700","caller":"utils/logger.go:95","message":"Category list retrieved successfully","page":1,"limit":5,"total_items":5,"total_pages":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:49:44.143+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"GET","path":"/api/v1/category","query":"page=1&limit=5","ip":"::1","latency":0.0076073,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:07.333+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:07.341+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.2273766,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.678+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.679+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.680+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.684+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.707+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.712+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.740+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:53:57.742+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:43.878+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:43.969+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:44.069+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:44.070+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:44.071+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.131+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.131+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.133+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.134+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.134+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.229+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.230+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.232+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.233+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.234+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.235+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T14:58:45.237+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.238+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.238+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.238+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.238+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.239+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.239+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.240+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.242+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.243+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:58:45.243+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T14:59:33.341+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":401,"method":"POST","path":"/api/v1/category","query":"","ip":"::1","latency":0,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:00:10.945+0700","caller":"utils/logger.go:99","message":"Create category request validated","name":"testing admin","description":"test admin","icon_url":"www.google.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:00:10.946+0700","caller":"utils/logger.go:95","message":"Creating category in usecase","name":"testing admin"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:00:10.956+0700","caller":"utils/logger.go:95","message":"Category created successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing admin"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:00:10.956+0700","caller":"utils/logger.go:95","message":"Category created successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing admin","description":"test admin","icon_url":"www.google.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:00:10.957+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":201,"method":"POST","path":"/api/v1/category","query":"","ip":"::1","latency":0.0157768,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:01:21.392+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":401,"method":"PUT","path":"/api/v1/category/84b7f5e3-6783-4880-a1e2-d44a2f7c76c1","query":"","ip":"::1","latency":0,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:02:07.900+0700","caller":"utils/logger.go:95","message":"Update category endpoint called","method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","staff_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:02:07.901+0700","caller":"utils/logger.go:99","message":"Update category request validated","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:02:07.914+0700","caller":"utils/logger.go:95","message":"Updating category in usecase","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:02:07.959+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing admin"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:02:08.463+0700","caller":"utils/logger.go:95","message":"Category updated successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","rows_affected":1}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:02:08.500+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing update data admin"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:02:08.515+0700","caller":"utils/logger.go:95","message":"category updated successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:02:08.518+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.6335888,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:03:37.548+0700","caller":"utils/logger.go:95","message":"User logged in","email":"staff@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:03:37.552+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.1864478,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:17.700+0700","caller":"utils/logger.go:95","message":"Update category endpoint called","method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","staff_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:04:17.701+0700","caller":"utils/logger.go:99","message":"Update category request validated","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:17.701+0700","caller":"utils/logger.go:95","message":"Updating category in usecase","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:04:17.704+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing update data admin"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:17.706+0700","caller":"utils/logger.go:95","message":"Category updated successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","rows_affected":1}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:04:17.736+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing update staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:17.738+0700","caller":"utils/logger.go:95","message":"category updated successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:17.739+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.048488,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.801+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.802+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.803+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.803+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.815+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.833+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.837+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:04:46.838+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:35.407+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:35.505+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:35.581+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:35.582+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:35.583+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.519+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.519+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.521+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.521+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.522+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.619+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.620+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.621+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.622+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.623+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.623+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T15:51:36.624+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.624+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.624+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.624+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.625+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.626+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.626+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.627+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.628+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.628+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:51:36.629+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:52:00.296+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":401,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0025701,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:53:05.480+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:53:05.481+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.3403612,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:53:44.892+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0049377,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.229+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.231+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.232+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.232+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.236+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.245+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.255+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T15:55:02.259+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:52.210+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:52.290+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:52.352+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:52.353+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:52.354+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.340+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.341+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.342+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.343+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.343+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.446+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.447+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.448+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.449+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.449+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.450+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:08:53.452+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.452+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.452+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.453+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.453+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.453+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.454+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.457+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.457+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.457+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:08:53.459+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:09:23.396+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":401,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0028437,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:09:36.340+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:09:36.342+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.3945796,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:09:55.745+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0192347,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:10:36.357+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0027097,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.489+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.491+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.491+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.492+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.521+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.529+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.530+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:12:48.531+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:55.189+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:55.282+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:55.330+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:55.331+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:55.331+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.281+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.282+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.283+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.284+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.285+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.497+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.498+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.500+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.501+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.502+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.503+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:19:56.504+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.504+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.504+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.504+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.505+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.505+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.506+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.507+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.508+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.509+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:19:56.510+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:20:09.470+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:20:09.470+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.1814964,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:20:27.649+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0030762,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.314+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.314+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.315+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.315+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.323+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.327+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.342+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:21:15.347+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:58.443+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:58.532+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:58.603+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:58.604+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:58.605+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.610+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.610+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.612+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.613+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.613+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.712+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.713+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.714+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.716+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.717+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.717+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:25:59.719+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.719+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.719+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.719+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.720+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.720+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.720+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.722+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.724+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.724+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:25:59.725+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:26:12.067+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:26:12.071+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.1818793,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:26:34.033+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0037672,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.019+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.021+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.023+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.023+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.028+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.043+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.049+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:30.052+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:39.369+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:39.563+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:39.616+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:39.617+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:39.617+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.571+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.571+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.572+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.573+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.574+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.671+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.672+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.674+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.675+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.676+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.676+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:29:40.678+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.678+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.678+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.679+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.679+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.679+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.680+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.680+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.681+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.681+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:29:40.682+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:05.532+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:05.532+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.1746842,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:19.867+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.003199,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.508+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.509+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.509+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.509+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.516+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.536+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.547+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:30:25.550+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:18.950+0700","caller":"utils/logger.go:95","message":"Starting application","name":"E-Commerce API","env":"development","port":"8080"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:19.064+0700","caller":"utils/logger.go:95","message":"PostgreSQL connected","host":"localhost","database":"ecommerce_db"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:19.128+0700","caller":"utils/logger.go:95","message":"Redis connected successfully","main_db":0,"session_db":1}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:19.129+0700","caller":"utils/logger.go:95","message":"All database connections are healthy"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:19.129+0700","caller":"utils/logger.go:95","message":"Starting database auto-migration"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.146+0700","caller":"utils/logger.go:95","message":"Database auto-migration completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.146+0700","caller":"utils/logger.go:95","message":"Starting database seeding"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.148+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"ADM"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.148+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"STF"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.149+0700","caller":"utils/logger.go:99","message":"Role already exists","code":"CUST"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.249+0700","caller":"utils/logger.go:99","message":"User already exists","email":"admin@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.250+0700","caller":"utils/logger.go:99","message":"User already exists","email":"staff@ecommerce.com"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.252+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"electronics"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.255+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"fashion"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.256+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"home-living"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.257+0700","caller":"utils/logger.go:99","message":"Category already exists","slug":"sports"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:20.258+0700","caller":"utils/logger.go:99","message":"Banner already exists","title":"Welcome to Our Store"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.258+0700","caller":"utils/logger.go:95","message":"Database seeding completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.258+0700","caller":"utils/logger.go:95","message":"Starting route wiring process"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.259+0700","caller":"utils/logger.go:95","message":"Gin mode set to debug"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.259+0700","caller":"utils/logger.go:95","message":"Initializing use cases"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.259+0700","caller":"utils/logger.go:95","message":"Initializing adaptors"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.259+0700","caller":"utils/logger.go:95","message":"Wiring API v1 endpoints"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.260+0700","caller":"utils/logger.go:95","message":"Staff endpoints wired successfully","total_routes":5,"base_path":"/api/v1/staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.261+0700","caller":"utils/logger.go:95","message":"Category endpoint wired successfully","total_routes":4,"base_path":"/api/v1/category"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.261+0700","caller":"utils/logger.go:95","message":"Route wiring completed successfully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:20.261+0700","caller":"utils/logger.go:95","message":"Starting HTTP server","address":":8080","env":"development"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:31.923+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:31.926+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.209644,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:49.235+0700","caller":"utils/logger.go:95","message":"Update category endpoint called","method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","staff_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:49.237+0700","caller":"utils/logger.go:99","message":"Update category request validated","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:49.238+0700","caller":"utils/logger.go:95","message":"Updating category in usecase","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:49.240+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing update staff"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:49.276+0700","caller":"utils/logger.go:95","message":"Category updated successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","rows_affected":1}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:35:49.284+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3","name":"testing admin"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:49.285+0700","caller":"utils/logger.go:95","message":"category updated successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:35:49.286+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0540915,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:36:25.772+0700","caller":"utils/logger.go:95","message":"User logged in","email":"staff@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:36:25.775+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":0.3162858,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:36:56.713+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"PUT","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0021929,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:37:14.446+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"POST","path":"/api/v1/category","query":"","ip":"::1","latency":0.0125525,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:37:59.648+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":403,"method":"DELETE","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0025121,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:38:20.813+0700","caller":"utils/logger.go:95","message":"User logged in","email":"admin@ecommerce.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:38:20.838+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"POST","path":"/api/v1/auth/login","query":"","ip":"::1","latency":5.6285228,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:38:46.661+0700","caller":"utils/logger.go:99","message":"Create category request validated","name":"testing admin2","description":"test admin","icon_url":"www.google.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:38:46.662+0700","caller":"utils/logger.go:95","message":"Creating category in usecase","name":"testing admin2"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:38:46.672+0700","caller":"utils/logger.go:95","message":"Category created successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347","name":"testing admin2"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:38:46.673+0700","caller":"utils/logger.go:95","message":"Category created successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347","name":"testing admin2","description":"test admin","icon_url":"www.google.com"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:38:46.674+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":201,"method":"POST","path":"/api/v1/category","query":"","ip":"::1","latency":0.0158291,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:21.686+0700","caller":"utils/logger.go:95","message":"Update category endpoint called","method":"PUT","path":"/api/v1/category/ec5f242e-2cae-4226-ad3c-75cdf223e347","staff_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:39:21.687+0700","caller":"utils/logger.go:99","message":"Update category request validated","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:21.688+0700","caller":"utils/logger.go:95","message":"Updating category in usecase","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:39:21.731+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347","name":"testing admin2"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:21.811+0700","caller":"utils/logger.go:95","message":"Category updated successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347","rows_affected":1}
+{"level":"\u001b[35mDEBUG\u001b[0m","timestamp":"2026-02-12T16:39:22.342+0700","caller":"utils/logger.go:99","message":"Category detail fetched successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347","name":"testing admin baru"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:22.350+0700","caller":"utils/logger.go:95","message":"category updated successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:22.357+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"PUT","path":"/api/v1/category/ec5f242e-2cae-4226-ad3c-75cdf223e347","query":"","ip":"::1","latency":0.6740159,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:58.215+0700","caller":"utils/logger.go:95","message":"Delete category endpoint called","method":"DELETE","path":"/api/v1/category/ec5f242e-2cae-4226-ad3c-75cdf223e347","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:58.216+0700","caller":"utils/logger.go:95","message":"Deleting category in usecase","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:58.224+0700","caller":"utils/logger.go:95","message":"Category deleted successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:58.253+0700","caller":"utils/logger.go:95","message":"Category deleted successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:58.263+0700","caller":"utils/logger.go:95","message":"Category deleted successfully","category_id":"ec5f242e-2cae-4226-ad3c-75cdf223e347"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:39:58.303+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"DELETE","path":"/api/v1/category/ec5f242e-2cae-4226-ad3c-75cdf223e347","query":"","ip":"::1","latency":0.0902945,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:17.370+0700","caller":"utils/logger.go:95","message":"Delete category endpoint called","method":"DELETE","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:17.370+0700","caller":"utils/logger.go:95","message":"Deleting category in usecase","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:17.377+0700","caller":"utils/logger.go:95","message":"Category deleted successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:17.377+0700","caller":"utils/logger.go:95","message":"Category deleted successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:17.379+0700","caller":"utils/logger.go:95","message":"Category deleted successfully","category_id":"ae85376d-6a48-4aba-9024-1e7afc7191d3"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:17.379+0700","caller":"utils/logger.go:95","message":"HTTP Request","status":200,"method":"DELETE","path":"/api/v1/category/ae85376d-6a48-4aba-9024-1e7afc7191d3","query":"","ip":"::1","latency":0.0108826,"user_agent":"PostmanRuntime/7.51.1"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.323+0700","caller":"utils/logger.go:95","message":"Shutting down application"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.324+0700","caller":"utils/logger.go:95","message":"Shutting down HTTP server gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.325+0700","caller":"utils/logger.go:95","message":"HTTP server stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.325+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.329+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.347+0700","caller":"utils/logger.go:95","message":"Application stopped gracefully"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.365+0700","caller":"utils/logger.go:95","message":"Closing PostgreSQL connection"}
+{"level":"\u001b[34mINFO\u001b[0m","timestamp":"2026-02-12T16:40:39.370+0700","caller":"utils/logger.go:95","message":"Closing Redis connections"}

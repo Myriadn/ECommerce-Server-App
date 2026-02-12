@@ -43,6 +43,7 @@ func Auth(config *utils.Config, repo *repository.AuthRepository) gin.HandlerFunc
 		c.Set("user_id", claims.UserID)
 		c.Set("email", claims.Email)
 		c.Set("role_id", claims.RoleID)
+		c.Set("role", claims.RoleCode)
 
 		c.Next()
 	}
@@ -74,4 +75,33 @@ func RequireRole(allowedRoles ...string) gin.HandlerFunc {
 
 		c.Next()
 	}
+}
+
+func CheckRole(allowedRoles ...string) gin.HandlerFunc {
+    return func(c *gin.Context) {
+        userRoleInterface, exists := c.Get("role")
+        if !exists {
+            utils.ForbiddenResponse(c, "Role not found in context")
+            c.Abort()
+            return
+        }
+
+        userRole := userRoleInterface.(string)
+
+        allowed := false
+        for _, role := range allowedRoles {
+            if role == userRole {
+                allowed = true
+                break
+            }
+        }
+
+        if !allowed {
+            utils.ForbiddenResponse(c, "You don't have access to this resource")
+            c.Abort()
+            return
+        }
+
+        c.Next()
+    }
 }

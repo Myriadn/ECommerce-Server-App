@@ -8,17 +8,19 @@ import (
 )
 
 type JWTClaims struct {
-	UserID string `json:"user_id"`
-	Email  string `json:"email"`
-	RoleID string `json:"role_id"`
+	UserID   string `json:"user_id"`
+	Email    string `json:"email"`
+	RoleID   string `json:"role_id"`
+	RoleCode string `json:"role"`
 	jwt.RegisteredClaims
 }
 
-func GenerateAccessToken(userID, email, roleID string, cfg *Config) (string, error) {
+func GenerateAccessToken(userID, email, roleID, roleCode string, cfg *Config) (string, error) {
 	claims := JWTClaims{
 		UserID: userID,
 		Email:  email,
 		RoleID: roleID,
+		RoleCode: roleCode,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(cfg.JWT.AccessTokenExpire)),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),

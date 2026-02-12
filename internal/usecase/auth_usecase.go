@@ -65,7 +65,8 @@ func (uc *AuthUseCase) Register(ctx context.Context, req *dto.RegisterRequest) (
 
 	user.Role = customerRole
 
-	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
+	// accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
+	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.Role.Code, uc.config)
 	if err != nil {
 		return nil, errors.New("failed to generate access token")
 	}
@@ -120,7 +121,8 @@ func (uc *AuthUseCase) Login(ctx context.Context, req *dto.LoginRequest) (*dto.A
 		return nil, errors.New("invalid email or password")
 	}
 
-	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
+	// accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
+	accessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.Role.Code, uc.config)
 	if err != nil {
 		return nil, errors.New("failed to generate access token")
 	}
@@ -197,7 +199,8 @@ func (uc *AuthUseCase) RefreshToken(ctx context.Context, refreshToken string) (*
 		return nil, errors.New("account is deactivated")
 	}
 
-	newAccessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
+	// newAccessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.RoleID, uc.config)
+	newAccessToken, err := utils.GenerateAccessToken(user.ID, user.Email, user.Role.Code, uc.config)
 	if err != nil {
 		return nil, errors.New("failed to generate access token")
 	}
