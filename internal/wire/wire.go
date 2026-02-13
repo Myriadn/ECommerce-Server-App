@@ -53,6 +53,7 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	wireStaff(apiV1, adaptors)
 	wireAuth(apiV1, repo, cfg, authRepo)
 	wireCategory(apiV1, adaptors, cfg, authRepo)
+	wireBanner(apiV1, repo, cfg, authRepo)
 
 	utils.Info("Route wiring completed successfully")
 	return router
@@ -123,6 +124,32 @@ func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 	utils.Info("Category endpoint wired successfully",
 		zap.Int("total_routes", 4),
 		zap.String("base_path", "/api/v1/category"))
+}
+
+func wireBanner(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	uploadService, err := utils.NewUploadService(cfg)
+	if err != nil {
+		utils.Warn("CDN upload service not available", zap.Error(err))
+	}
+
+	bannerUseCase := usecase.NewBannerUseCase(repo)
+	bannerHandler := adaptor.NewBannerHandler(bannerUseCase, uploadService)
+
+	banners := router.Group("/banners")
+	{
+		banners.GET("/active", bannerHandler.GetActiveBanners)
+		banners.GET("", bannerHandler.GetAll)
+		banners.GET("/:id", bannerHandler.GetByID)
+
+		adminBanners := banners.Group("")
+		adminBanners.Use(middleware.Auth(cfg, authRepo))
+		adminBanners.Use(middleware.RequireRole("ADM"))
+		{
+			adminBanners.POST("", bannerHandler.Create)
+			adminBanners.PUT("/:id", bannerHandler.Update)
+			adminBanners.DELETE("/:id", bannerHandler.Delete)
+		}
+	}
 }
 
 // notImplemented is a temporary handler for routes not yet implemented

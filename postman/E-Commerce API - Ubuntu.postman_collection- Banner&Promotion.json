@@ -1,0 +1,661 @@
+{
+  "info": {
+    "_postman_id": "banner-promotion-002",
+    "name": "E-Commerce API - Banner & Promotion",
+    "description": "Banner & Promotion Module with CDN Image Upload Support",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Banner",
+      "item": [
+        {
+          "name": "Public - Get Active Banners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/active",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners", "active"]
+            },
+            "description": "Get all active banners for homepage. No authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Public - Get All Banners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners?page=1&page_size=10&is_active=true",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "Items per page (default: 10, max: 100)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "description": "Filter by active status (optional)"
+                }
+              ]
+            },
+            "description": "Get all banners with pagination and optional filter by active status."
+          },
+          "response": []
+        },
+        {
+          "name": "Public - Get Banner by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners", "{{banner_id}}"]
+            },
+            "description": "Get banner details by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Create Banner (with Image Upload)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"banner_id\", jsonData.data.id);",
+                  "    console.log(\"Banner ID saved:\", jsonData.data.id);",
+                  "    console.log(\"Image URL:\", jsonData.data.image_url);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Banner image file (required)"
+                },
+                {
+                  "key": "title",
+                  "value": "Summer Sale 2025",
+                  "type": "text",
+                  "description": "Banner title (required, min 3 chars)"
+                },
+                {
+                  "key": "subtitle",
+                  "value": "Get up to 50% off on selected items",
+                  "type": "text",
+                  "description": "Banner subtitle (optional)"
+                },
+                {
+                  "key": "path",
+                  "value": "/products/sale",
+                  "type": "text",
+                  "description": "Redirect path when banner clicked (optional)"
+                },
+                {
+                  "key": "sequence",
+                  "value": "1",
+                  "type": "text",
+                  "description": "Display order (default: maxSequence + 1 / 0)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Active status (default: true)"
+                },
+                {
+                  "key": "start_date",
+                  "value": "2025-06-01T00:00:00Z",
+                  "type": "text",
+                  "description": "Start date (ISO 8601 format, optional)"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2025-08-31T23:59:59Z",
+                  "type": "text",
+                  "description": "End date (ISO 8601 format, optional)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners"]
+            },
+            "description": "Create a new banner with image upload via CDN.\n\n**Required fields:**\n- image (file)\n- title (min 3 chars)\n\n**Image Requirements:**\n- Max size: 5MB\n- Formats: JPG, PNG, WebP\n- Recommended: 1200x400px"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Update Banner (with Image Upload)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "New banner image (optional, only if changing image)"
+                },
+                {
+                  "key": "title",
+                  "value": "Summer Sale 2025 - Extended",
+                  "type": "text",
+                  "description": "Updated title (optional)"
+                },
+                {
+                  "key": "subtitle",
+                  "value": "Get up to 70% off on selected items",
+                  "type": "text",
+                  "description": "Updated subtitle (optional)"
+                },
+                {
+                  "key": "path",
+                  "value": "/products/sale",
+                  "type": "text",
+                  "description": "Updated path (optional)"
+                },
+                {
+                  "key": "sequence",
+                  "value": "0",
+                  "type": "text",
+                  "description": "Updated sequence (optional)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Updated active status (optional)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners", "{{banner_id}}"]
+            },
+            "description": "Update existing banner. Can update image and/or other fields.\n\nAll fields are optional. Only send fields you want to update."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Update Banner (without Image)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Summer Sale 2025 - Last Day\",\n    \"is_active\": true,\n    \"sequence\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners", "{{banner_id}}"]
+            },
+            "description": "Update banner metadata only (without changing image). Use JSON body."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Delete Banner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners", "{{banner_id}}"]
+            },
+            "description": "Delete banner (soft delete). Requires admin authentication."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Deactivate Banner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "banners", "{{banner_id}}"]
+            },
+            "description": "Deactivate banner without deleting it."
+          },
+          "response": []
+        }
+      ],
+      "description": "CRUD operations for Banner management with CDN image upload support."
+    },
+    {
+      "name": "Promotion",
+      "item": [
+        {
+          "name": "Public - Get Active Promotions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/promotions/active",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "promotions", "active"]
+            },
+            "description": "[TODO] Get all active promotions."
+          },
+          "response": []
+        },
+        {
+          "name": "Public - Get All Promotions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/promotions?page=1&page_size=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "promotions"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "[TODO] Get all promotions with pagination."
+          },
+          "response": []
+        },
+        {
+          "name": "Public - Get Promotion by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "promotions", "{{promotion_id}}"]
+            },
+            "description": "[TODO] Get promotion details."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Create Promotion (with Banner Image)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "banner_image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Promotion banner image (optional)"
+                },
+                {
+                  "key": "name",
+                  "value": "Flash Sale Weekend",
+                  "type": "text",
+                  "description": "Promotion name (required)"
+                },
+                {
+                  "key": "code",
+                  "value": "FLASH50",
+                  "type": "text",
+                  "description": "Promo code (optional, for voucher type)"
+                },
+                {
+                  "key": "type",
+                  "value": "PERCENTAGE",
+                  "type": "text",
+                  "description": "PERCENTAGE or FIXED_AMOUNT (required)"
+                },
+                {
+                  "key": "scope",
+                  "value": "SPECIFIC_PRODUCTS",
+                  "type": "text",
+                  "description": "ALL_PRODUCTS or SPECIFIC_PRODUCTS (required)"
+                },
+                {
+                  "key": "discount_value",
+                  "value": "50",
+                  "type": "text",
+                  "description": "Discount value (percentage or amount, required)"
+                },
+                {
+                  "key": "min_purchase",
+                  "value": "100000",
+                  "type": "text",
+                  "description": "Minimum purchase amount (optional)"
+                },
+                {
+                  "key": "max_discount",
+                  "value": "200000",
+                  "type": "text",
+                  "description": "Maximum discount cap (optional, for percentage)"
+                },
+                {
+                  "key": "usage_limit",
+                  "value": "100",
+                  "type": "text",
+                  "description": "Total usage limit (optional)"
+                },
+                {
+                  "key": "usage_per_user",
+                  "value": "1",
+                  "type": "text",
+                  "description": "Usage limit per user (default: 1)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Active status"
+                },
+                {
+                  "key": "start_date",
+                  "value": "2025-02-14T00:00:00Z",
+                  "type": "text",
+                  "description": "Start date (ISO 8601)"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2025-02-16T23:59:59Z",
+                  "type": "text",
+                  "description": "End date (ISO 8601)"
+                },
+                {
+                  "key": "product_ids",
+                  "value": "[\"product-uuid-1\", \"product-uuid-2\"]",
+                  "type": "text",
+                  "description": "Array of product IDs (JSON array, for SPECIFIC_PRODUCTS)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/promotions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "promotions"]
+            },
+            "description": "[TODO] Create promotion with optional banner image upload."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Update Promotion",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"discount_value\": 60,\n    \"usage_limit\": 200\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "promotions", "{{promotion_id}}"]
+            },
+            "description": "[TODO] Update promotion."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Delete Promotion",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "promotions", "{{promotion_id}}"]
+            },
+            "description": "[TODO] Delete promotion."
+          },
+          "response": []
+        }
+      ],
+      "description": "[TODO] Promotion CRUD with optional banner image upload support."
+    },
+    {
+      "name": "Upload",
+      "item": [
+        {
+          "name": "Test - Upload Image to CDN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"uploaded_image_url\", jsonData.data.url);",
+                  "    console.log(\"Image URL:\", jsonData.data.url);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Image file to upload"
+                },
+                {
+                  "key": "folder",
+                  "value": "banners",
+                  "type": "text",
+                  "description": "CDN folder (banners, products, promotions, etc)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/upload/image",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "upload", "image"]
+            },
+            "description": "Test endpoint to upload image directly to CDN and get URL.\n\nSupported formats: JPG, PNG, WebP, GIF\nMax size: 5MB"
+          },
+          "response": []
+        }
+      ],
+      "description": "Helper endpoints for testing CDN image upload functionality."
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "banner_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "promotion_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "product_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "uploaded_image_url",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

@@ -59,7 +59,7 @@ func (h *AuthHandler) Login(c *gin.Context) {
 
 	response, err := h.usecase.Login(ctx, &req)
 	if err != nil {
-		utils.Error("Login failed", zap.Error(err), zap.String("email", req.Email))
+		utils.Warn("Login failed", zap.String("email", req.Email), zap.String("reason", err.Error()))
 		utils.UnauthorizedResponse(c, err.Error())
 		return
 	}
