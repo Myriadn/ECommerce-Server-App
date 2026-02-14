@@ -1,22 +1,30 @@
 package adaptor
 
 import (
+	"fmt"
 	"net/http"
 	"strconv"
 	"time"
 
 	"project-app-ecommerce-golang-tim-ubuntu/internal/usecase"
+	"project-app-ecommerce-golang-tim-ubuntu/pkg/exporter"
 
 	"github.com/gin-gonic/gin"
 )
 
 type DashboardAdminHandler struct {
 	dashboardUseCase usecase.DashboardAdminUseCaseInterface
+	exportService    *usecase.DashboardExportService
+	csvExporter      *exporter.CSVExporter
+	excelExporter    *exporter.ExcelExporter
 }
 
 func NewDashboardAdminHandler(dashboardUseCase usecase.DashboardAdminUseCaseInterface) *DashboardAdminHandler {
 	return &DashboardAdminHandler{
 		dashboardUseCase: dashboardUseCase,
+		exportService:    usecase.NewDashboardExportService(),
+		csvExporter:      exporter.NewCSVExporter(),
+		excelExporter:    exporter.NewExcelExporter(),
 	}
 }
 
@@ -482,4 +490,128 @@ func (h *DashboardAdminHandler) GetLowStockProducts(c *gin.Context) {
 		"success": true,
 		"data":    products,
 	})
+}
+
+// ExportDashboardData godoc
+// @Summary Export dashboard data
+// @Description Export dashboard data to CSV or Excel format
+// @Tags Admin Dashboard
+// @Accept json
+// @Produce application/octet-stream
+// @Param format query string true "Export format (csv or excel)"
+// @Param start_date query string false "Start date (YYYY-MM-DD)"
+// @Param end_date query string false "End date (YYYY-MM-DD)"
+// @Success 200 {file} file
+// @Failure 400 {object} map[string]interface{}
+// @Failure 500 {object} map[string]interface{}
+// @Router /admin/dashboard/export [get]
+func (h *DashboardAdminHandler) ExportDashboardData(c *gin.Context) {
+	// Get format parameter
+	format := c.Query("format")
+	if format == "" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "Missing format parameter",
+			"message": "Please specify format as 'csv' or 'excel'",
+		})
+		return
+	}
+
+	// Validate format
+	if format != "csv" && format != "excel" {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "Invalid format",
+			"message": "Format must be 'csv' or 'excel'",
+		})
+		return
+	}
+
+	// Parse date range
+	startDateStr := c.Query("start_date")
+	endDateStr := c.Query("end_date")
+
+	// Default to last 30 days if not specified
+	endDate := time.Now()
+	startDate := endDate.AddDate(0, 0, -30)
+
+	if startDateStr != "" {
+		parsed, err := time.Parse("2006-01-02", startDateStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{
+				"error":   "Invalid start_date format",
+				"message": "Please use YYYY-MM-DD format",
+			})
+			return
+		}
+		startDate = parsed
+	}
+
+	if endDateStr != "" {
+		parsed, err := time.Parse("2006-01-02", endDateStr)
+		if err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{
+				"error":   "Invalid end_date format",
+				"message": "Please use YYYY-MM-DD format",
+			})
+			return
+		}
+		endDate = parsed
+	}
+
+	// Validate date range
+	if startDate.After(endDate) {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error":   "Invalid date range",
+			"message": "Start date must be before end date",
+		})
+		return
+	}
+
+	// Get export data
+	data, err := h.exportService.GetExportData(c.Request.Context(), startDate, endDate)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error":   "Failed to get export data",
+			"message": err.Error(),
+		})
+		return
+	}
+
+	// Generate filename
+	timestamp := time.Now().Format("20060102_150405")
+	var filename string
+	var contentType string
+
+	switch format {
+	case "csv":
+		filename = fmt.Sprintf("dashboard_export_%s.csv", timestamp)
+		contentType = "text/csv"
+
+		// Set headers for CSV
+		c.Header("Content-Type", contentType)
+		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%s", filename))
+		c.Header("Content-Transfer-Encoding", "binary")
+
+		// Export to CSV
+		if err := h.csvExporter.ExportDashboardData(c.Writer, data); err != nil {
+			// Cannot send JSON error after headers are set, log it instead
+			c.Status(http.StatusInternalServerError)
+			return
+		}
+
+	case "excel":
+		filename = fmt.Sprintf("dashboard_export_%s.xlsx", timestamp)
+		contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+		// Set headers for Excel
+		c.Header("Content-Type", contentType)
+		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%s", filename))
+		c.Header("Content-Transfer-Encoding", "binary")
+
+		// Export to Excel
+		if err := h.excelExporter.ExportDashboardData(c.Writer, data); err != nil {
+			// Cannot send JSON error after headers are set, log it instead
+			c.Status(http.StatusInternalServerError)
+			return
+		}
+	}
 }

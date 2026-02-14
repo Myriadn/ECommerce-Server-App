@@ -1,0 +1,698 @@
+{
+	"info": {
+		"_postman_id": "dashboard-export-collection-001",
+		"name": "Dashboard Export API",
+		"description": "Collection for testing Dashboard Export Feature - CSV and Excel export endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "dashboard-export-v1"
+	},
+	"item": [
+		{
+			"name": "Export Dashboard",
+			"item": [
+				{
+					"name": "Export CSV - Default (Last 30 Days)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv",
+									"description": "Export format: csv or excel"
+								}
+							]
+						},
+						"description": "Export dashboard data to CSV format with default date range (last 30 days)"
+					},
+					"response": []
+				},
+				{
+					"name": "Export Excel - Default (Last 30 Days)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=excel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "excel",
+									"description": "Export format: csv or excel"
+								}
+							]
+						},
+						"description": "Export dashboard data to Excel format (.xlsx) with default date range (last 30 days)"
+					},
+					"response": []
+				},
+				{
+					"name": "Export CSV - Custom Date Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date=2024-01-01&end_date=2024-01-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv",
+									"description": "Export format"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-01-01",
+									"description": "Start date (YYYY-MM-DD)"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-01-31",
+									"description": "End date (YYYY-MM-DD)"
+								}
+							]
+						},
+						"description": "Export dashboard data to CSV with custom date range (January 2024)"
+					},
+					"response": []
+				},
+				{
+					"name": "Export Excel - Custom Date Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=excel&start_date=2024-01-01&end_date=2024-12-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "excel",
+									"description": "Export format"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-01-01",
+									"description": "Start date (YYYY-MM-DD)"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-12-31",
+									"description": "End date (YYYY-MM-DD)"
+								}
+							]
+						},
+						"description": "Export dashboard data to Excel with custom date range (Full year 2024)"
+					},
+					"response": []
+				},
+				{
+					"name": "Export Excel - Quarterly Report Q1 2024",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=excel&start_date=2024-01-01&end_date=2024-03-31",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "excel"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-03-31"
+								}
+							]
+						},
+						"description": "Export quarterly report for Q1 2024 in Excel format"
+					},
+					"response": []
+				},
+				{
+					"name": "Export CSV - Monthly Report",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date={{current_month_start}}&end_date={{current_month_end}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								},
+								{
+									"key": "start_date",
+									"value": "{{current_month_start}}"
+								},
+								{
+									"key": "end_date",
+									"value": "{{current_month_end}}"
+								}
+							]
+						},
+						"description": "Export current month report using environment variables"
+					},
+					"response": []
+				}
+			],
+			"description": "Dashboard export endpoints with various date ranges and formats"
+		},
+		{
+			"name": "Error Cases",
+			"item": [
+				{
+					"name": "Error - Missing Format Parameter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							]
+						},
+						"description": "Test error handling when format parameter is missing. Expected: 400 Bad Request"
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Invalid Format",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=pdf",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf",
+									"description": "Invalid format"
+								}
+							]
+						},
+						"description": "Test error handling for invalid format. Expected: 400 Bad Request"
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Invalid Date Format",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date=01-01-2024&end_date=31-01-2024",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								},
+								{
+									"key": "start_date",
+									"value": "01-01-2024",
+									"description": "Wrong format (should be YYYY-MM-DD)"
+								},
+								{
+									"key": "end_date",
+									"value": "31-01-2024",
+									"description": "Wrong format (should be YYYY-MM-DD)"
+								}
+							]
+						},
+						"description": "Test error handling for invalid date format. Expected: 400 Bad Request"
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Invalid Date Range",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date=2024-12-31&end_date=2024-01-01",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-12-31",
+									"description": "Start date after end date"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-01-01",
+									"description": "End date before start date"
+								}
+							]
+						},
+						"description": "Test error handling for invalid date range (start > end). Expected: 400 Bad Request"
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Unauthorized (No Token)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						},
+						"description": "Test authentication requirement. Expected: 401 Unauthorized"
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Forbidden (Non-Admin User)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{customer_token}}",
+								"type": "text",
+								"description": "Using customer token instead of admin"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"dashboard",
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						},
+						"description": "Test authorization requirement (admin role). Expected: 403 Forbidden"
+					},
+					"response": []
+				}
+			],
+			"description": "Error handling test cases"
+		},
+		{
+			"name": "Demo Server (Standalone)",
+			"item": [
+				{
+					"name": "Demo - Export CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/export?format=csv",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "csv"
+								}
+							]
+						},
+						"description": "Export CSV using standalone demo server (no authentication required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Demo - Export Excel",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/export?format=excel",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "excel"
+								}
+							]
+						},
+						"description": "Export Excel using standalone demo server (no authentication required)"
+					},
+					"response": []
+				},
+				{
+					"name": "Demo - Export with Custom Date",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/export?format=excel&start_date=2024-01-01&end_date=2024-01-31",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"export"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "excel"
+								},
+								{
+									"key": "start_date",
+									"value": "2024-01-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2024-01-31"
+								}
+							]
+						},
+						"description": "Export with custom date range using demo server"
+					},
+					"response": []
+				},
+				{
+					"name": "Demo - Home Page",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								""
+							]
+						},
+						"description": "Access demo server home page with documentation"
+					},
+					"response": []
+				}
+			],
+			"description": "Test endpoints for standalone demo server (cmd/export-demo/main.go)"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set dynamic dates",
+					"const now = new Date();",
+					"",
+					"// Current month start",
+					"const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);",
+					"pm.environment.set('current_month_start', monthStart.toISOString().split('T')[0]);",
+					"",
+					"// Current month end",
+					"const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);",
+					"pm.environment.set('current_month_end', monthEnd.toISOString().split('T')[0]);",
+					"",
+					"// 30 days ago",
+					"const thirtyDaysAgo = new Date(now.getTime() - (30 * 24 * 60 * 60 * 1000));",
+					"pm.environment.set('thirty_days_ago', thirtyDaysAgo.toISOString().split('T')[0]);",
+					"",
+					"// Today",
+					"pm.environment.set('today', now.toISOString().split('T')[0]);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Test for successful export",
+					"if (pm.request.url.toString().includes('/export') && !pm.request.url.toString().includes('Error')) {",
+					"    pm.test('Status code is 200', function () {",
+					"        pm.response.to.have.status(200);",
+					"    });",
+					"    ",
+					"    pm.test('Content-Disposition header is set', function () {",
+					"        pm.response.to.have.header('Content-Disposition');",
+					"        pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment');",
+					"    });",
+					"    ",
+					"    const format = pm.request.url.query.get('format');",
+					"    if (format === 'csv') {",
+					"        pm.test('Content-Type is CSV', function () {",
+					"            pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv');",
+					"        });",
+					"    } else if (format === 'excel') {",
+					"        pm.test('Content-Type is Excel', function () {",
+					"            pm.expect(pm.response.headers.get('Content-Type')).to.include('spreadsheetml');",
+					"        });",
+					"    }",
+					"}",
+					"",
+					"// Test for error cases",
+					"if (pm.request.name.includes('Error -')) {",
+					"    pm.test('Request should return error status', function () {",
+					"        pm.expect(pm.response.code).to.be.oneOf([400, 401, 403, 500]);",
+					"    });",
+					"    ",
+					"    pm.test('Response should be JSON', function () {",
+					"        pm.response.to.be.json;",
+					"    });",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "your_admin_jwt_token_here",
+			"type": "string"
+		},
+		{
+			"key": "customer_token",
+			"value": "your_customer_jwt_token_here",
+			"type": "string"
+		},
+		{
+			"key": "current_month_start",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "current_month_end",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "thirty_days_ago",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "today",
+			"value": "",
+			"type": "string"
+		}
+	]
+}

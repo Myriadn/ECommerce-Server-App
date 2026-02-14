@@ -238,10 +238,11 @@ func wireDashboardAdmin(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *
 		dashboard.GET("/order-status", adaptors.DashboardAdmin.GetOrderStatusCount)
 		dashboard.GET("/recent-orders", adaptors.DashboardAdmin.GetRecentOrders)
 		dashboard.GET("/low-stock", adaptors.DashboardAdmin.GetLowStockProducts)
+		dashboard.GET("/export", adaptors.DashboardAdmin.ExportDashboardData)
 	}
 
 	utils.Info("Dashboard admin endpoints wired successfully",
-		zap.Int("total_routes", 9),
+		zap.Int("total_routes", 10),
 		zap.String("base_path", "/api/v1/admin/dashboard"))
 
 }
