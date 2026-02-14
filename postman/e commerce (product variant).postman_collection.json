@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "bc74ba6f-54a7-42ff-a67c-2ff4fc2281ff",
+    "name": "e commerce (product variant)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45274281"
+  },
+  "item": [
+    {
+      "name": "create product variant",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"title\": \"Warna\",\r\n    \"type\": \"biru muda\",\r\n    \"is_active\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/variant",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135",
+            "variant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get all product variant",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/variant",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135",
+            "variant"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete product variant",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/variant/5c8a74ad-8b47-4d62-b99b-d2df744bbdda",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135",
+            "variant",
+            "5c8a74ad-8b47-4d62-b99b-d2df744bbdda"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

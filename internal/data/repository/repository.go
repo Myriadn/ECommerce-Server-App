@@ -12,6 +12,10 @@ type Repository struct {
 	SessionDB           *redis.Client
 	StaffManagementRepo StaffManagementRepoInterface
 	CategoryRepo        CategoryRepoInterface
+	ProductRepo         ProductRepoInterface
+	ProductVariantRepo  ProductVariantRepoInterface
+	ProductImageRepo    ProductImageRepoInterface
+	CartRepo            CartRepoInterface
 	DashboardAdminRepo  DashboardAdminRepoInterface
 }
 
@@ -23,6 +27,10 @@ func NewRepository(db *gorm.DB, redisClient *redis.Client, sessionDB *redis.Clie
 		SessionDB:           sessionDB,
 		StaffManagementRepo: NewStaffManagementRepo(db),
 		CategoryRepo:        NewCategoryRepo(db),
+		ProductRepo:         NewProductRepo(db),
+		ProductVariantRepo:  NewProductVariantRepo(db),
+		ProductImageRepo:    NewProductImageRepo(db),
+		CartRepo:            NewCartRepo(db),
 		DashboardAdminRepo:  NewDashboardAdminRepo(db),
 	}
 }

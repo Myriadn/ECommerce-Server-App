@@ -53,6 +53,10 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	wireStaff(apiV1, adaptors)
 	wireAuth(apiV1, repo, cfg, authRepo)
 	wireCategory(apiV1, adaptors, cfg, authRepo)
+	wireProduct(apiV1, adaptors, cfg, authRepo)
+	wireProductVariant(apiV1, adaptors)
+	wireProductImage(apiV1, adaptors)
+	wireCart(apiV1, adaptors, cfg, authRepo)
 	wireBanner(apiV1, repo, cfg, authRepo)
 	wireDashboardAdmin(apiV1, adaptors, cfg, authRepo)
 
@@ -110,10 +114,6 @@ func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 		category.GET("", adaptors.Category.GetAllCategory)
 
 		// admin only
-		// category.POST("", adaptors.Category.CreateCategory)       // TODO: Add admin middleware
-		// category.PUT("/:id", adaptors.Category.UpdateCategory)    // TODO: Add admin middleware
-		// category.DELETE("/:id", adaptors.Category.DeleteCategory) // TODO: Add admin middleware
-
 		category.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM"))
 		{
 			category.POST("", adaptors.Category.CreateCategory)
@@ -126,6 +126,76 @@ func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 		zap.Int("total_routes", 4),
 		zap.String("base_path", "/api/v1/category"))
 }
+
+// wireProduct wires product management endpoints
+func wireProduct(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	product := router.Group("/product")
+	{
+		// public routes
+		product.GET("", adaptors.Product.GetAllProduct)
+		product.POST("", adaptors.Product.CreateProduct)
+		product.GET("/:id", adaptors.Product.GetProductByID)
+		product.PUT("/:id", adaptors.Product.UpdateProduct)
+
+		// admin only
+		product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM"))
+		{
+			product.DELETE("/:id", adaptors.Product.DeleteProduct)
+		}
+	}
+
+	utils.Info("Product endpoint wired successfully",
+		zap.Int("total_routes", 5),
+		zap.String("base_path", "/api/v1/product"))
+}
+
+// wireProduct wires product variant management endpoints
+func wireProductVariant(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
+	product := router.Group("/product/:id/variant")
+	{
+		// public routes
+		product.GET("", adaptors.ProductVariant.GetAllProductVariant)
+		product.POST("", adaptors.ProductVariant.CreateProductVariant)
+		product.DELETE("/:productVariantId", adaptors.ProductVariant.DeleteProductVariant)
+	}
+
+	utils.Info("Product variant endpoint wired successfully",
+		zap.Int("total_routes", 3),
+		zap.String("base_path", "/api/v1/product/:id/variant"))
+}
+
+// wireProduct wires product image management endpoints
+func wireProductImage(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
+	product := router.Group("/product/:id/image")
+	{
+		// public routes
+		product.GET("", adaptors.ProductImage.GetAllProductImage)
+		product.POST("", adaptors.ProductImage.CreateProductImage)
+		product.DELETE("/:productImageId", adaptors.ProductImage.DeleteProductImage)
+	}
+
+	utils.Info("Product image endpoint wired successfully",
+		zap.Int("total_routes", 3),
+		zap.String("base_path", "/api/v1/product/:id/image"))
+}
+
+// wireCart wires cart management endpoints
+func wireCart(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	product := router.Group("/cart")
+	{
+		// admin only
+		product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF", "CUST"))
+		{
+			product.GET("", adaptors.Cart.GetAllCart)
+			product.POST("", adaptors.Cart.CreateCart)
+			product.PUT("/:id", adaptors.Cart.UpdateCart)
+			product.DELETE("/:id", adaptors.Cart.DeleteCart)
+		}
+	}
+
+	utils.Info("Product endpoint wired successfully",
+		zap.Int("total_routes", 4),
+		zap.String("base_path", "/api/v1/cart"))
 
 func wireBanner(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, authRepo *repository.AuthRepository) {
 	uploadService, err := utils.NewUploadService(cfg)
@@ -172,6 +242,7 @@ func wireDashboardAdmin(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *
 	utils.Info("Dashboard admin endpoints wired successfully",
 		zap.Int("total_routes", 9),
 		zap.String("base_path", "/api/v1/admin/dashboard"))
+
 }
 
 // notImplemented is a temporary handler for routes not yet implemented

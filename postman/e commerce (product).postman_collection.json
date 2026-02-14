@@ -1,0 +1,197 @@
+{
+  "info": {
+    "_postman_id": "cee55b39-7646-4d79-abfe-8cdb4ad1bf67",
+    "name": "e commerce (product)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45274281"
+  },
+  "item": [
+    {
+      "name": "create product",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"baju muslim\",\r\n    \"category_id\":\"750e8400-e29b-41d4-a716-446655440002\",\r\n    \"sku\":\"baju-muslim-12434\",\r\n    \"stock\":20,\r\n    \"description\":\"baju muslim untuk pria\",\r\n    \"base_price\": 150000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/product",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update product",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"category_id\":\"750e8400-e29b-41d4-a716-446655440002\",\r\n    \"sku\":\"baju-cihuy-12434\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/product/8958a89c-8b5b-4e18-a27b-1e531899bc8e",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "8958a89c-8b5b-4e18-a27b-1e531899bc8e"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete product",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjUwZTg0MDAtZTI5Yi00MWQ0LWE3MTYtNDQ2NjU1NDQwMDAxIiwiZW1haWwiOiJhZG1pbkBlY29tbWVyY2UuY29tIiwicm9sZV9pZCI6IjU1MGU4NDAwLWUyOWItNDFkNC1hNzE2LTQ0NjY1NTQ0MDAwMSIsInJvbGVfY29kZSI6IkFETSIsImV4cCI6MTc3MTAwMzk5MCwibmJmIjoxNzcxMDAzMDkwLCJpYXQiOjE3NzEwMDMwOTB9.ThzRgrJLxUPXjC-yjXObx4O8kk6G183WWkaXvSyII2E",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/product/8958a89c-8b5b-4e18-a27b-1e531899bc8e",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "8958a89c-8b5b-4e18-a27b-1e531899bc8e"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get all product",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/product?category=750e8400-e29b-41d4-a716-446655440002",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "disabled": true
+            },
+            {
+              "key": "limit",
+              "value": "2",
+              "disabled": true
+            },
+            {
+              "key": "search",
+              "value": "s",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "category",
+              "value": "750e8400-e29b-41d4-a716-446655440002",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get product detail by id",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

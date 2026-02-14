@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "65628c56-5fc4-4b4d-a234-00d4771a1f6e",
+    "name": "e commerce (product image)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45274281"
+  },
+  "item": [
+    {
+      "name": "create product image",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"image_url\": \"www.google.com\",\r\n   \"alt_text\": \"tampak-atas\",\r\n   \"is_primary\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/image",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135",
+            "image"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get all product image",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/image",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135",
+            "image"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete product image",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/image/537745d9-f297-4854-9a4f-f7d48b18f213",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "product",
+            "40868ed6-277c-441e-9b78-023f2ee83135",
+            "image",
+            "537745d9-f297-4854-9a4f-f7d48b18f213"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

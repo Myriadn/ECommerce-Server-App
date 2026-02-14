@@ -14,6 +14,10 @@ type UseCase struct {
 	DB                    *gorm.DB
 	StaffUseCase          StaffUseCaseInterface
 	CategoryUsecase       CategoryUsecaseInterface
+	ProductUsecase        ProductUsecaseInterface
+	ProductVariantUsecase ProductVariantUsecaseInterface
+	ProductImageUsecase   ProductImageUsecaseInterface
+	CartUsecase           CartUsecaseInterface
 	DashboardAdminUseCase DashboardAdminUseCaseInterface
 }
 
@@ -25,6 +29,10 @@ func NewUseCase(repo repository.Repository, cfg *utils.Config, db *gorm.DB) UseC
 		DB:                    db,
 		StaffUseCase:          NewStaffUseCase(repo.StaffManagementRepo, cfg, db),
 		CategoryUsecase:       NewCategoryUsecase(repo.CategoryRepo, cfg),
+		ProductUsecase:        NewProductUsecase(repo.ProductRepo, cfg),
+		ProductVariantUsecase: NewProductVariantUsecase(repo.ProductVariantRepo, cfg),
+		ProductImageUsecase:   NewProductImageUsecase(repo.ProductImageRepo, cfg),
+		CartUsecase:           NewCartUsecase(repo.CartRepo, cfg),
 		DashboardAdminUseCase: NewDashboardAdminUseCase(repo.DashboardAdminRepo),
 	}
 }

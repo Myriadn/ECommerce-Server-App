@@ -7,6 +7,10 @@ type Adaptor struct {
 	Health         *HealthHandler
 	Staff          *StaffHandler
 	Category       *CategoryHandler
+	Product        *ProductHandler
+	ProductVariant *ProductVariantHandler
+	ProductImage   *ProductImageHandler
+	Cart           *CartHandler
 	DashboardAdmin *DashboardAdminHandler
 }
 
@@ -16,6 +20,10 @@ func NewAdaptor(usecases usecase.UseCase) Adaptor {
 		Health:         NewHealthHandler(),
 		Staff:          NewStaffHandler(usecases.StaffUseCase),
 		Category:       NewCategoryHandler(usecases.CategoryUsecase),
+		Product:        NewProductHandler(usecases.ProductUsecase),
+		ProductVariant: NewProductVariantHandler(usecases.ProductVariantUsecase),
+		ProductImage:   NewProductImageHandler(usecases.ProductImageUsecase),
+		Cart:           NewCartHandler(usecases.CartUsecase),
 		DashboardAdmin: NewDashboardAdminHandler(usecases.DashboardAdminUseCase),
 	}
 }

@@ -55,6 +55,7 @@ func GetMigrator(db *gorm.DB) gorm.Migrator {
 func createSequences(db *gorm.DB) error {
 	sequences := []string{
 		"category_sequence",
+		"product_image_sequence",
 	}
 
 	for _, seq := range sequences {
