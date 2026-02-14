@@ -54,6 +54,7 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	wireAuth(apiV1, repo, cfg, authRepo)
 	wireCategory(apiV1, adaptors, cfg, authRepo)
 	wireBanner(apiV1, repo, cfg, authRepo)
+	wireDashboardAdmin(apiV1, adaptors, cfg, authRepo)
 
 	utils.Info("Route wiring completed successfully")
 	return router
@@ -150,6 +151,27 @@ func wireBanner(router *gin.RouterGroup, repo repository.Repository, cfg *utils.
 			adminBanners.DELETE("/:id", bannerHandler.Delete)
 		}
 	}
+}
+
+// wireDashboardAdmin wires dashboard admin endpoints
+func wireDashboardAdmin(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	dashboard := router.Group("/admin/dashboard")
+	dashboard.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM"))
+	{
+		dashboard.GET("/summary", adaptors.DashboardAdmin.GetDashboardSummary)
+		dashboard.GET("/daily-sales", adaptors.DashboardAdmin.GetDailySalesSummary)
+		dashboard.GET("/monthly-sales", adaptors.DashboardAdmin.GetMonthlySalesSummary)
+		dashboard.GET("/revenue", adaptors.DashboardAdmin.GetTotalRevenue)
+		dashboard.GET("/best-selling", adaptors.DashboardAdmin.GetBestSellingProducts)
+		dashboard.GET("/monthly-revenue", adaptors.DashboardAdmin.GetMonthlyRevenueSummary)
+		dashboard.GET("/order-status", adaptors.DashboardAdmin.GetOrderStatusCount)
+		dashboard.GET("/recent-orders", adaptors.DashboardAdmin.GetRecentOrders)
+		dashboard.GET("/low-stock", adaptors.DashboardAdmin.GetLowStockProducts)
+	}
+
+	utils.Info("Dashboard admin endpoints wired successfully",
+		zap.Int("total_routes", 9),
+		zap.String("base_path", "/api/v1/admin/dashboard"))
 }
 
 // notImplemented is a temporary handler for routes not yet implemented

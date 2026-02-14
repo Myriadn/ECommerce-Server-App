@@ -1,794 +1,836 @@
 {
-	"info": {
-		"_postman_id": "02faa016-fe14-445b-ab67-9f0087b1b666",
-		"name": "E-Commerce API - Ubuntu",
-		"description": "Complete API collection for Staff Management endpoints including CRUD operations, sorting, pagination, and filtering. Import this file to Postman and set the role IDs in collection variables.",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "50992172"
-	},
-	"item": [
-		{
-			"name": "Health Check",
-			"item": [
-				{
-					"name": "Health Check",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/health",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"health"
-							]
-						},
-						"description": "Check if the service is healthy and running"
-					},
-					"response": []
-				},
-				{
-					"name": "Ping",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/ping",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"ping"
-							]
-						},
-						"description": "Simple ping endpoint to test connectivity"
-					},
-					"response": []
-				}
-			],
-			"description": "Health check endpoints to verify service availability"
-		},
-		{
-			"name": "Staff Management",
-			"item": [
-				{
-					"name": "Create Staff - Admin Role",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"if (pm.response.code === 201) {",
-									"    var jsonData = pm.response.json();",
-									"    if (jsonData.data && jsonData.data.id) {",
-									"        pm.collectionVariables.set(\"admin_staff_id\", jsonData.data.id);",
-									"        console.log(\"Admin Staff ID saved: \" + jsonData.data.id);",
-									"    }",
-									"}"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"Admin User\",\n    \"email\": \"admin.user@example.com\",\n    \"role_id\": \"{{admin_role_id}}\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							]
-						},
-						"description": "Create staff with admin role"
-					},
-					"response": []
-				},
-				{
-					"name": "Create Staff - Staff Role",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"if (pm.response.code === 201) {",
-									"    var jsonData = pm.response.json();",
-									"    if (jsonData.data && jsonData.data.id) {",
-									"        pm.collectionVariables.set(\"staff_id\", jsonData.data.id);",
-									"        console.log(\"Staff ID saved: \" + jsonData.data.id);",
-									"    }",
-									"}"
-								],
-								"type": "text/javascript"
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"Staff User\",\n    \"email\": \"staff.user@example.com\",\n    \"role_id\": \"{{staff_role_id}}\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							]
-						},
-						"description": "Create staff with staff role"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - With Pagination",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?page=1&limit=20",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "page",
-									"value": "1",
-									"description": "Page number"
-								},
-								{
-									"key": "limit",
-									"value": "20",
-									"description": "Items per page"
-								}
-							]
-						},
-						"description": "Get staff list with custom pagination"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Sort by Name Ascending",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?sort_by=name_asc&limit=10",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "sort_by",
-									"value": "name_asc",
-									"description": "Sort by name ascending"
-								},
-								{
-									"key": "limit",
-									"value": "10"
-								}
-							]
-						},
-						"description": "Get staff list sorted by name in ascending order"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Sort by Name Descending",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?sort_by=name_desc&limit=10",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "sort_by",
-									"value": "name_desc",
-									"description": "Sort by name descending"
-								},
-								{
-									"key": "limit",
-									"value": "10"
-								}
-							]
-						},
-						"description": "Get staff list sorted by name in descending order"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Sort by Email Ascending",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?sort_by=email_asc&limit=10",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "sort_by",
-									"value": "email_asc",
-									"description": "Sort by email ascending"
-								},
-								{
-									"key": "limit",
-									"value": "10"
-								}
-							]
-						},
-						"description": "Get staff list sorted by email in ascending order"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Sort by Created Date",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?sort_by=created_at_desc&limit=10",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "sort_by",
-									"value": "created_at_desc",
-									"description": "Sort by created date descending"
-								},
-								{
-									"key": "limit",
-									"value": "10"
-								}
-							]
-						},
-						"description": "Get staff list sorted by creation date (newest first)"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Sort by Last Login",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?sort_by=last_login_desc&limit=10",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "sort_by",
-									"value": "last_login_desc",
-									"description": "Sort by last login descending"
-								},
-								{
-									"key": "limit",
-									"value": "10"
-								}
-							]
-						},
-						"description": "Get staff list sorted by last login date"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Search by Name or Email",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?search=john",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "search",
-									"value": "john",
-									"description": "Search keyword for name or email"
-								}
-							]
-						},
-						"description": "Search staff by name or email containing the keyword"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Filter by Status Active",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?status=active",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "status",
-									"value": "active",
-									"description": "Filter by active status"
-								}
-							]
-						},
-						"description": "Get only active staff members"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Filter by Status Inactive",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?status=inactive",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "status",
-									"value": "inactive",
-									"description": "Filter by inactive status"
-								}
-							]
-						},
-						"description": "Get only inactive staff members"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Filter by Admin Role",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?value=admin",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "value",
-									"value": "admin",
-									"description": "Filter by role name"
-								}
-							]
-						},
-						"description": "Get staff members with admin role"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Filter by Staff Role",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?value=staff",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "value",
-									"value": "staff",
-									"description": "Filter by role name"
-								}
-							]
-						},
-						"description": "Get staff members with staff role"
-					},
-					"response": []
-				},
-				{
-					"name": "Get All Staff - Combined Filters",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff?page=1&limit=10&sort_by=name_asc&search=john&status=active&value=admin",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff"
-							],
-							"query": [
-								{
-									"key": "page",
-									"value": "1",
-									"description": "Page number"
-								},
-								{
-									"key": "limit",
-									"value": "10",
-									"description": "Items per page"
-								},
-								{
-									"key": "sort_by",
-									"value": "name_asc",
-									"description": "Sort order"
-								},
-								{
-									"key": "search",
-									"value": "john",
-									"description": "Search keyword"
-								},
-								{
-									"key": "status",
-									"value": "active",
-									"description": "Active status filter"
-								},
-								{
-									"key": "value",
-									"value": "admin",
-									"description": "Role filter"
-								}
-							]
-						},
-						"description": "Get staff list with multiple filters combined"
-					},
-					"response": []
-				},
-				{
-					"name": "Get Staff Detail",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Get detailed information of a specific staff member by ID"
-					},
-					"response": []
-				},
-				{
-					"name": "Update Staff",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"Azwin Rifai\",\n    \"email\": \"azwinrifai123@gmail.com\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Update staff information. Only admin can access this endpoint."
-					},
-					"response": []
-				},
-				{
-					"name": "Update Staff - Change Role",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"role_id\": \"{{admin_role_id}}\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Update staff role to admin or staff"
-					},
-					"response": []
-				},
-				{
-					"name": "Update Staff - Deactivate",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"is_active\": false\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Deactivate a staff account"
-					},
-					"response": []
-				},
-				{
-					"name": "Update Staff - Activate",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"is_active\": true\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Activate a staff account"
-					},
-					"response": []
-				},
-				{
-					"name": "Update Staff - Update Avatar",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"avatar_url\": \"https://example.com/avatars/john-doe.jpg\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Update staff avatar URL"
-					},
-					"response": []
-				},
-				{
-					"name": "Update Staff - Complete Update",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"name\": \"John Doe Complete\",\n    \"email\": \"john.complete@example.com\",\n    \"role_id\": \"{{admin_role_id}}\",\n    \"is_active\": true,\n    \"avatar_url\": \"https://example.com/avatars/john-complete.jpg\"\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Update all staff fields at once"
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Staff",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"staff",
-								"{{staff_id}}"
-							]
-						},
-						"description": "Delete a staff account. Only admin role can access this endpoint."
-					},
-					"response": []
-				}
-			],
-			"description": "Staff management endpoints for CRUD operations with pagination, sorting, and filtering capabilities"
-		}
-	],
-	"event": [
-		{
-			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"exec": [
-					""
-				]
-			}
-		},
-		{
-			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"exec": [
-					""
-				]
-			}
-		}
-	],
-	"variable": [
-		{
-			"key": "base_url",
-			"value": "http://localhost:8080",
-			"type": "string"
-		},
-		{
-			"key": "staff_id",
-			"value": "76bf1bcb-3b18-4665-adeb-c361f1085d75",
-			"type": "string"
-		},
-		{
-			"key": "admin_staff_id",
-			"value": "",
-			"type": "string"
-		},
-		{
-			"key": "admin_role_id",
-			"value": "550e8400-e29b-41d4-a716-446655440001",
-			"type": "string"
-		},
-		{
-			"key": "staff_role_id",
-			"value": "550e8400-e29b-41d4-a716-446655440002",
-			"type": "string"
-		}
-	]
+  "info": {
+    "_postman_id": "02faa016-fe14-445b-ab67-9f0087b1b666",
+    "name": "E-Commerce API - Ubuntu",
+    "description": "Complete API collection for Staff Management and Dashboard Admin endpoints including CRUD operations, sorting, pagination, and filtering. Import this file to Postman and set the role IDs in collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50992172"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the service is healthy and running"
+          },
+          "response": []
+        },
+        {
+          "name": "Ping",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ping",
+              "host": ["{{base_url}}"],
+              "path": ["ping"]
+            },
+            "description": "Simple ping endpoint to test connectivity"
+          },
+          "response": []
+        }
+      ],
+      "description": "Health check endpoints to verify service availability"
+    },
+    {
+      "name": "Staff Management",
+      "item": [
+        {
+          "name": "Create Staff - Admin Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.id) {",
+                  "        pm.collectionVariables.set(\"admin_staff_id\", jsonData.data.id);",
+                  "        console.log(\"Admin Staff ID saved: \" + jsonData.data.id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Admin User\",\n    \"email\": \"admin.user@example.com\",\n    \"role_id\": \"{{admin_role_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"]
+            },
+            "description": "Create staff with admin role"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Staff - Staff Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.id) {",
+                  "        pm.collectionVariables.set(\"staff_id\", jsonData.data.id);",
+                  "        console.log(\"Staff ID saved: \" + jsonData.data.id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Staff User\",\n    \"email\": \"staff.user@example.com\",\n    \"role_id\": \"{{staff_role_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"]
+            },
+            "description": "Create staff with staff role"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - With Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Items per page"
+                }
+              ]
+            },
+            "description": "Get staff list with custom pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Name Ascending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=name_asc&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "name_asc",
+                  "description": "Sort by name ascending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by name in ascending order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Name Descending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=name_desc&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "name_desc",
+                  "description": "Sort by name descending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by name in descending order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Email Ascending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=email_asc&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "email_asc",
+                  "description": "Sort by email ascending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by email in ascending order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Created Date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=created_at_desc&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "created_at_desc",
+                  "description": "Sort by created date descending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by creation date (newest first)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Last Login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=last_login_desc&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "last_login_desc",
+                  "description": "Sort by last login descending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by last login date"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Search by Name or Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?search=john",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "john",
+                  "description": "Search keyword for name or email"
+                }
+              ]
+            },
+            "description": "Search staff by name or email containing the keyword"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Status Active",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?status=active",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "Filter by active status"
+                }
+              ]
+            },
+            "description": "Get only active staff members"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Status Inactive",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?status=inactive",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "inactive",
+                  "description": "Filter by inactive status"
+                }
+              ]
+            },
+            "description": "Get only inactive staff members"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Admin Role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?value=admin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "admin",
+                  "description": "Filter by role name"
+                }
+              ]
+            },
+            "description": "Get staff members with admin role"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Staff Role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?value=staff",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "staff",
+                  "description": "Filter by role name"
+                }
+              ]
+            },
+            "description": "Get staff members with staff role"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Combined Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?page=1&limit=10&sort_by=name_asc&search=john&status=active&value=admin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "name_asc",
+                  "description": "Sort order"
+                },
+                {
+                  "key": "search",
+                  "value": "john",
+                  "description": "Search keyword"
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "Active status filter"
+                },
+                {
+                  "key": "value",
+                  "value": "admin",
+                  "description": "Role filter"
+                }
+              ]
+            },
+            "description": "Get staff list with multiple filters combined"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Staff Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Get detailed information of a specific staff member by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Azwin Rifai\",\n    \"email\": \"azwinrifai123@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Update staff information. Only admin can access this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Change Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"role_id\": \"{{admin_role_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Update staff role to admin or staff"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Deactivate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Deactivate a staff account"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Activate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Activate a staff account"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Update Avatar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"avatar_url\": \"https://example.com/avatars/john-doe.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Update staff avatar URL"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Complete Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe Complete\",\n    \"email\": \"john.complete@example.com\",\n    \"role_id\": \"{{admin_role_id}}\",\n    \"is_active\": true,\n    \"avatar_url\": \"https://example.com/avatars/john-complete.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Update all staff fields at once"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Staff",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "staff", "{{staff_id}}"]
+            },
+            "description": "Delete a staff account. Only admin role can access this endpoint."
+          },
+          "response": []
+        }
+      ],
+      "description": "Staff management endpoints for CRUD operations with pagination, sorting, and filtering capabilities"
+    },
+    {
+      "name": "Dashboard Admin",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/summary?start_date=2024-01-01&end_date=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "summary"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2024-01-01",
+                  "description": "Start date in YYYY-MM-DD format (optional, default: 30 days ago)"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2024-12-31",
+                  "description": "End date in YYYY-MM-DD format (optional, default: today)"
+                }
+              ]
+            },
+            "description": "Get overall dashboard statistics for admin including total orders, revenue, customers, and products"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Daily Sales Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/daily-sales?date=2024-01-15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "daily-sales"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2024-01-15",
+                  "description": "Date in YYYY-MM-DD format (optional, default: today)"
+                }
+              ]
+            },
+            "description": "Get sales summary for a specific date including total sales, orders count, and average order value"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Monthly Sales Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/monthly-sales?year=2024&month=1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "monthly-sales"],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "2024",
+                  "description": "Year (optional, default: current year)"
+                },
+                {
+                  "key": "month",
+                  "value": "1",
+                  "description": "Month 1-12 (optional, default: current month)"
+                }
+              ]
+            },
+            "description": "Get sales summary for a specific month with daily breakdown"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Total Revenue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/revenue?start_date=2024-01-01&end_date=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "revenue"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2024-01-01",
+                  "description": "Start date in YYYY-MM-DD format (optional, default: 30 days ago)"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2024-12-31",
+                  "description": "End date in YYYY-MM-DD format (optional, default: today)"
+                }
+              ]
+            },
+            "description": "Get revenue statistics for a date range including total revenue, paid orders, and average order value"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Best Selling Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/best-selling?limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "best-selling"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Number of products to return (1-100, default: 10)"
+                }
+              ]
+            },
+            "description": "Get top selling products with statistics including product name, total sold, and revenue"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Monthly Revenue Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/monthly-revenue?year=2024",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "monthly-revenue"],
+              "query": [
+                {
+                  "key": "year",
+                  "value": "2024",
+                  "description": "Year (optional, default: current year)"
+                }
+              ]
+            },
+            "description": "Get revenue summary for each month in a year with monthly breakdown"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Order Status Count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/order-status?start_date=2024-01-01&end_date=2024-12-31",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "order-status"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2024-01-01",
+                  "description": "Start date in YYYY-MM-DD format (optional, default: 30 days ago)"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2024-12-31",
+                  "description": "End date in YYYY-MM-DD format (optional, default: today)"
+                }
+              ]
+            },
+            "description": "Get count of orders by status (pending, paid, shipped, completed, cancelled)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recent Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/dashboard/recent-orders?limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "dashboard", "recent-orders"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Number of recent orders to return (1-100, default: 10)"
+                }
+              ]
+            },
+            "description": "Get list of recent orders with order details, customer info, and status"
+          },
+          "response": []
+        }
+      ],
+      "description": "Dashboard Admin endpoints for getting various statistics and analytics data including sales, revenue, products, and orders"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "staff_id",
+      "value": "76bf1bcb-3b18-4665-adeb-c361f1085d75",
+      "type": "string"
+    },
+    {
+      "key": "admin_staff_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_role_id",
+      "value": "550e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "staff_role_id",
+      "value": "550e8400-e29b-41d4-a716-446655440002",
+      "type": "string"
+    }
+  ]
 }
