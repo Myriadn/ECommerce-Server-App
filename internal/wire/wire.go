@@ -196,6 +196,7 @@ func wireCart(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Conf
 	utils.Info("Product endpoint wired successfully",
 		zap.Int("total_routes", 4),
 		zap.String("base_path", "/api/v1/cart"))
+}
 
 func wireBanner(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, authRepo *repository.AuthRepository) {
 	uploadService, err := utils.NewUploadService(cfg)
