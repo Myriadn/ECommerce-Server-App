@@ -58,6 +58,7 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	wireProductImage(apiV1, adaptors)
 	wireCart(apiV1, adaptors, cfg, authRepo)
 	wireBanner(apiV1, repo, cfg, authRepo)
+	wirePromotion(apiV1, adaptors, cfg, authRepo)
 	wireDashboardAdmin(apiV1, adaptors, cfg, authRepo)
 
 	utils.Info("Route wiring completed successfully")
@@ -245,6 +246,33 @@ func wireDashboardAdmin(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *
 		zap.Int("total_routes", 10),
 		zap.String("base_path", "/api/v1/admin/dashboard"))
 
+}
+
+func wirePromotion(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	promotions := router.Group("/promotions")
+	{
+		// Public routes
+		promotions.GET("/active", adaptors.Promotion.GetActivePromotions)
+		promotions.GET("/products-discount", adaptors.Promotion.GetProductsWithDiscount)
+		promotions.GET("", adaptors.Promotion.GetAll)
+		promotions.GET("/:id", adaptors.Promotion.GetByID)
+
+		// Admin only routes
+		adminPromotions := promotions.Group("")
+		adminPromotions.Use(middleware.Auth(cfg, authRepo))
+		adminPromotions.Use(middleware.RequireRole("ADM"))
+		{
+			adminPromotions.POST("", adaptors.Promotion.Create)
+			adminPromotions.PUT("/:id", adaptors.Promotion.Update)
+			adminPromotions.DELETE("/:id", adaptors.Promotion.Delete)
+			adminPromotions.POST("/:id/products", adaptors.Promotion.AddProducts)
+			adminPromotions.DELETE("/:id/products", adaptors.Promotion.RemoveProducts)
+		}
+	}
+
+	utils.Info("Promotion endpoints wired successfully",
+		zap.Int("total_routes", 9),
+		zap.String("base_path", "/api/v1/promotions"))
 }
 
 // notImplemented is a temporary handler for routes not yet implemented

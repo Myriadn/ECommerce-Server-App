@@ -12,6 +12,7 @@ type Adaptor struct {
 	ProductImage   *ProductImageHandler
 	Cart           *CartHandler
 	DashboardAdmin *DashboardAdminHandler
+	Promotion      *PromotionHandler
 }
 
 // NewAdaptor creates a new adaptor instance with all dependencies
@@ -25,5 +26,6 @@ func NewAdaptor(usecases usecase.UseCase) Adaptor {
 		ProductImage:   NewProductImageHandler(usecases.ProductImageUsecase),
 		Cart:           NewCartHandler(usecases.CartUsecase),
 		DashboardAdmin: NewDashboardAdminHandler(usecases.DashboardAdminUseCase),
+		Promotion:      NewPromotionHandler(usecases.PromotionUseCase),
 	}
 }

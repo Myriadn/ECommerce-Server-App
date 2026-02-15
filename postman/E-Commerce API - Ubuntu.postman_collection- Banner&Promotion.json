@@ -1,9 +1,10 @@
 {
   "info": {
-    "_postman_id": "banner-promotion-002",
+    "_postman_id": "dfe77281-9bd5-4063-bc7a-b59b82c8a661",
     "name": "E-Commerce API - Banner & Promotion",
     "description": "Banner & Promotion Module with CDN Image Upload Support",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43384067"
   },
   "item": [
     {
@@ -82,7 +83,9 @@
                   "    console.log(\"Image URL:\", jsonData.data.image_url);",
                   "}"
                 ],
-                "type": "text/javascript"
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -105,8 +108,8 @@
                 {
                   "key": "image",
                   "type": "file",
-                  "src": [],
-                  "description": "Banner image file (required)"
+                  "description": "Banner image file (required)",
+                  "value": null
                 },
                 {
                   "key": "title",
@@ -130,7 +133,7 @@
                   "key": "sequence",
                   "value": "1",
                   "type": "text",
-                  "description": "Display order (default: maxSequence + 1 / 0)"
+                  "description": "Display order (default: 0)"
                 },
                 {
                   "key": "is_active",
@@ -142,13 +145,15 @@
                   "key": "start_date",
                   "value": "2025-06-01T00:00:00Z",
                   "type": "text",
-                  "description": "Start date (ISO 8601 format, optional)"
+                  "description": "Start date (ISO 8601 format, optional)",
+                  "disabled": true
                 },
                 {
                   "key": "end_date",
                   "value": "2025-08-31T23:59:59Z",
                   "type": "text",
-                  "description": "End date (ISO 8601 format, optional)"
+                  "description": "End date (ISO 8601 format, optional)",
+                  "disabled": true
                 }
               ]
             },
@@ -182,8 +187,8 @@
                 {
                   "key": "image",
                   "type": "file",
-                  "src": [],
-                  "description": "New banner image (optional, only if changing image)"
+                  "description": "New banner image (optional, only if changing image)",
+                  "value": null
                 },
                 {
                   "key": "title",
@@ -323,226 +328,369 @@
       "name": "Promotion",
       "item": [
         {
-          "name": "Public - Get Active Promotions",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/promotions/active",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "promotions", "active"]
+          "name": "Public Endpoints",
+          "item": [
+            {
+              "name": "Get Active Promotions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/active",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions", "active"]
+                },
+                "description": "Get all currently active promotions (within start and end date range)"
+              },
+              "response": []
             },
-            "description": "[TODO] Get all active promotions."
-          },
-          "response": []
+            {
+              "name": "Get Products with Discount",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/products-discount?page=1&page_size=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions", "products-discount"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "10",
+                      "description": "Items per page (default: 10, max: 100)"
+                    }
+                  ]
+                },
+                "description": "Get all products that have active promotions with discount information (original price, discounted price, discount amount)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get All Promotions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions?page=1&page_size=10",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions"],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "10",
+                      "description": "Items per page"
+                    },
+                    {
+                      "key": "is_active",
+                      "value": "true",
+                      "description": "Filter by active status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "scope",
+                      "value": "product",
+                      "description": "Filter by scope (global, product, category)",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Get all promotions with pagination and optional filters"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Promotion by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions", "{{promotion_id}}"]
+                },
+                "description": "Get promotion details by ID including associated products"
+              },
+              "response": []
+            }
+          ],
+          "description": "Publicly accessible promotion endpoints"
         },
         {
-          "name": "Public - Get All Promotions",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/promotions?page=1&page_size=10",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "promotions"],
-              "query": [
+          "name": "Admin Only",
+          "item": [
+            {
+              "name": "Create Promotion - Percentage Discount",
+              "event": [
                 {
-                  "key": "page",
-                  "value": "1"
-                },
-                {
-                  "key": "page_size",
-                  "value": "10"
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    var jsonData = pm.response.json();",
+                      "    if (jsonData.data && jsonData.data.id) {",
+                      "        pm.collectionVariables.set(\"promotion_id\", jsonData.data.id);",
+                      "        console.log(\"Promotion ID saved: \" + jsonData.data.id);",
+                      "    }",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
                 }
-              ]
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Flash Sale Electronics\",\n    \"code\": \"FLASH20\",\n    \"type\": \"percentage\",\n    \"scope\": \"product\",\n    \"discount_value\": 20.0,\n    \"min_purchase\": 100000,\n    \"max_discount\": 50000,\n    \"usage_limit\": 100,\n    \"usage_per_user\": 1,\n    \"is_active\": true,\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-12-31T23:59:59Z\",\n    \"product_ids\": []\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions"]
+                },
+                "description": "Create a new promotion with percentage discount.\n\nFields:\n- name: Promotion name (required, 3-200 chars)\n- code: Unique promo code (optional, 3-50 chars)\n- type: \"percentage\" or \"fixed\" (required)\n- scope: \"global\", \"product\", or \"category\" (required)\n- discount_value: Discount amount (required, >0)\n- min_purchase: Minimum purchase amount (optional, >=0)\n- max_discount: Maximum discount cap for percentage (optional, >=0)\n- usage_limit: Total usage limit (optional, >=0, 0=unlimited)\n- usage_per_user: Usage limit per user (optional, >=1)\n- is_active: Active status (optional, default: false)\n- start_date: Start date (required, RFC3339 format)\n- end_date: End date (required, RFC3339 format)\n- product_ids: Array of product UUIDs (required if scope=product)"
+              },
+              "response": []
             },
-            "description": "[TODO] Get all promotions with pagination."
-          },
-          "response": []
-        },
-        {
-          "name": "Public - Get Promotion by ID",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "promotions", "{{promotion_id}}"]
+            {
+              "name": "Create Promotion - Fixed Discount",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"New Year Special\",\n    \"code\": \"NEWYEAR50\",\n    \"type\": \"fixed\",\n    \"scope\": \"global\",\n    \"discount_value\": 50000,\n    \"min_purchase\": 250000,\n    \"max_discount\": 0,\n    \"usage_limit\": 0,\n    \"usage_per_user\": 1,\n    \"is_active\": true,\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-12-31T23:59:59Z\",\n    \"product_ids\": []\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions"]
+                },
+                "description": "Create a new promotion with fixed discount amount.\n\nFor fixed type:\n- discount_value: Fixed amount to discount (e.g., 50000 = Rp 50.000)\n- max_discount: Not used for fixed discount"
+              },
+              "response": []
             },
-            "description": "[TODO] Get promotion details."
-          },
-          "response": []
-        },
-        {
-          "name": "Admin - Create Promotion (with Banner Image)",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{access_token}}",
-                  "type": "string"
-                }
-              ]
+            {
+              "name": "Create Promotion - Product Specific",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Selected Products Sale\",\n    \"code\": \"PRODSEL30\",\n    \"type\": \"percentage\",\n    \"scope\": \"product\",\n    \"discount_value\": 30.0,\n    \"min_purchase\": 0,\n    \"max_discount\": 100000,\n    \"usage_limit\": 200,\n    \"usage_per_user\": 2,\n    \"is_active\": true,\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-06-30T23:59:59Z\",\n    \"product_ids\": [\n        \"product-uuid-1\",\n        \"product-uuid-2\"\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions"]
+                },
+                "description": "Create a product-specific promotion.\n\nFor product scope:\n- product_ids: Required, array of product UUIDs to apply promotion\n- Promotion will only apply to specified products"
+              },
+              "response": []
             },
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "banner_image",
-                  "type": "file",
-                  "src": [],
-                  "description": "Promotion banner image (optional)"
+            {
+              "name": "Update Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
                 },
-                {
-                  "key": "name",
-                  "value": "Flash Sale Weekend",
-                  "type": "text",
-                  "description": "Promotion name (required)"
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Flash Sale Electronics - Updated\",\n    \"discount_value\": 25.0,\n    \"is_active\": true\n}"
                 },
-                {
-                  "key": "code",
-                  "value": "FLASH50",
-                  "type": "text",
-                  "description": "Promo code (optional, for voucher type)"
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions", "{{promotion_id}}"]
                 },
-                {
-                  "key": "type",
-                  "value": "PERCENTAGE",
-                  "type": "text",
-                  "description": "PERCENTAGE or FIXED_AMOUNT (required)"
-                },
-                {
-                  "key": "scope",
-                  "value": "SPECIFIC_PRODUCTS",
-                  "type": "text",
-                  "description": "ALL_PRODUCTS or SPECIFIC_PRODUCTS (required)"
-                },
-                {
-                  "key": "discount_value",
-                  "value": "50",
-                  "type": "text",
-                  "description": "Discount value (percentage or amount, required)"
-                },
-                {
-                  "key": "min_purchase",
-                  "value": "100000",
-                  "type": "text",
-                  "description": "Minimum purchase amount (optional)"
-                },
-                {
-                  "key": "max_discount",
-                  "value": "200000",
-                  "type": "text",
-                  "description": "Maximum discount cap (optional, for percentage)"
-                },
-                {
-                  "key": "usage_limit",
-                  "value": "100",
-                  "type": "text",
-                  "description": "Total usage limit (optional)"
-                },
-                {
-                  "key": "usage_per_user",
-                  "value": "1",
-                  "type": "text",
-                  "description": "Usage limit per user (default: 1)"
-                },
-                {
-                  "key": "is_active",
-                  "value": "true",
-                  "type": "text",
-                  "description": "Active status"
-                },
-                {
-                  "key": "start_date",
-                  "value": "2025-02-14T00:00:00Z",
-                  "type": "text",
-                  "description": "Start date (ISO 8601)"
-                },
-                {
-                  "key": "end_date",
-                  "value": "2025-02-16T23:59:59Z",
-                  "type": "text",
-                  "description": "End date (ISO 8601)"
-                },
-                {
-                  "key": "product_ids",
-                  "value": "[\"product-uuid-1\", \"product-uuid-2\"]",
-                  "type": "text",
-                  "description": "Array of product IDs (JSON array, for SPECIFIC_PRODUCTS)"
-                }
-              ]
+                "description": "Update promotion details. All fields are optional.\n\nNote: If updating product_ids, it will replace all existing product associations."
+              },
+              "response": []
             },
-            "url": {
-              "raw": "{{base_url}}/api/v1/promotions",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "promotions"]
+            {
+              "name": "Delete Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["api", "v1", "promotions", "{{promotion_id}}"]
+                },
+                "description": "Delete a promotion and all its product associations"
+              },
+              "response": []
             },
-            "description": "[TODO] Create promotion with optional banner image upload."
-          },
-          "response": []
-        },
-        {
-          "name": "Admin - Update Promotion",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{access_token}}",
-                  "type": "string"
-                }
-              ]
+            {
+              "name": "Add Products to Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product_ids\": [\n        \"product-uuid-3\",\n        \"product-uuid-4\"\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}/products",
+                  "host": ["{{base_url}}"],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}",
+                    "products"
+                  ]
+                },
+                "description": "Add products to an existing product-scoped promotion.\n\nRequirements:\n- Promotion scope must be \"product\"\n- Product IDs must be valid UUIDs of existing products\n- Duplicate products are automatically handled"
+              },
+              "response": []
             },
-            "method": "PUT",
-            "header": [
+            {
+              "name": "Remove Products from Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product_ids\": [\n        \"product-uuid-1\"\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}/products",
+                  "host": ["{{base_url}}"],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}",
+                    "products"
+                  ]
+                },
+                "description": "Remove specific products from a product-scoped promotion.\n\nRequirements:\n- Promotion scope must be \"product\""
+              },
+              "response": []
+            }
+          ],
+          "description": "Admin-only promotion management endpoints (requires ADM role)",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
               {
-                "key": "Content-Type",
-                "value": "application/json"
+                "key": "token",
+                "value": "{{access_token}}",
+                "type": "string"
               }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"discount_value\": 60,\n    \"usage_limit\": 200\n}"
-            },
-            "url": {
-              "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "promotions", "{{promotion_id}}"]
-            },
-            "description": "[TODO] Update promotion."
-          },
-          "response": []
-        },
-        {
-          "name": "Admin - Delete Promotion",
-          "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{access_token}}",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["api", "v1", "promotions", "{{promotion_id}}"]
-            },
-            "description": "[TODO] Delete promotion."
-          },
-          "response": []
+            ]
+          }
         }
       ],
       "description": "[TODO] Promotion CRUD with optional banner image upload support."
@@ -586,8 +734,8 @@
                 {
                   "key": "image",
                   "type": "file",
-                  "src": [],
-                  "description": "Image file to upload"
+                  "description": "Image file to upload",
+                  "value": null
                 },
                 {
                   "key": "folder",

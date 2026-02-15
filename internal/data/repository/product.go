@@ -29,6 +29,51 @@ func NewProductRepo(db *gorm.DB) ProductRepoInterface {
 	}
 }
 
+type ProductRepository struct {
+	repo Repository
+}
+
+func NewProductRepository(repo Repository) *ProductRepository {
+	return &ProductRepository{repo: repo}
+}
+
+func (r *ProductRepository) FindByID(ctx context.Context, id string) (*entity.Product, error) {
+	var product entity.Product
+	err := r.repo.DB.WithContext(ctx).
+		Preload("Category").
+		Preload("Variants").
+		Preload("Images", func(db *gorm.DB) *gorm.DB {
+			return db.Order("sequence ASC")
+		}).
+		Where("id = ?", id).
+		First(&product).Error
+	return &product, err
+}
+
+func (r *ProductRepository) FindByIDs(ctx context.Context, ids []string, page, pageSize int) ([]entity.Product, int64, error) {
+	var products []entity.Product
+	var total int64
+
+	query := r.repo.DB.WithContext(ctx).Model(&entity.Product{})
+	query = query.Where("id IN ? AND is_published = ?", ids, true)
+
+	if err := query.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	offset := (page - 1) * pageSize
+	err := query.
+		Preload("Images", func(db *gorm.DB) *gorm.DB {
+			return db.Where("is_primary = ?", true).Order("sequence ASC").Limit(1)
+		}).
+		Order("created_at DESC").
+		Offset(offset).
+		Limit(pageSize).
+		Find(&products).Error
+
+	return products, total, err
+}
+
 func (r *ProductRepo) GetAllProduct(ctx context.Context, f dto.FilterRequest) ([]*entity.Product, int64, error) {
 	var products []*entity.Product
 	var totalItems int64
