@@ -40,6 +40,14 @@ func Seed(db *gorm.DB) error {
 		return err
 	}
 
+	if err := SeedProductVariants(db); err != nil {
+		return err
+	}
+
+	if err := SeedProductReviews(db); err != nil {
+		return err
+	}
+
 	utils.Info("Database seeding completed successfully")
 	return nil
 }
@@ -92,11 +100,14 @@ func SeedUsers(db *gorm.DB) error {
 		return err
 	}
 
-	var adminRole, staffRole entity.Role
+	var adminRole, staffRole, customerRole entity.Role
 	if err := db.Where("code = ?", "ADM").First(&adminRole).Error; err != nil {
 		return err
 	}
 	if err := db.Where("code = ?", "STF").First(&staffRole).Error; err != nil {
+		return err
+	}
+	if err := db.Where("code = ?", "CUST").First(&customerRole).Error; err != nil {
 		return err
 	}
 
@@ -123,6 +134,370 @@ func SeedUsers(db *gorm.DB) error {
 			RoleID:       staffRole.ID,
 			Name:         "Staff User",
 			Email:        "staff@ecommerce.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Budi Santoso",
+			Email:        "budi.santoso@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Siti Nurhaliza",
+			Email:        "siti.nurhaliza@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Ahmad Rizki",
+			Email:        "ahmad.rizki@yahoo.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Dewi Lestari",
+			Email:        "dewi.lestari@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Andi Wijaya",
+			Email:        "andi.wijaya@outlook.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Rini Kusuma",
+			Email:        "rini.kusuma@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Bambang Suprianto",
+			Email:        "bambang.suprianto@yahoo.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Lina Hartono",
+			Email:        "lina.hartono@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Eko Prasetyo",
+			Email:        "eko.prasetyo@outlook.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Maya Sari",
+			Email:        "maya.sari@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Rudi Hartono",
+			Email:        "rudi.hartono@yahoo.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Putri Wulandari",
+			Email:        "putri.wulandari@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Hendra Gunawan",
+			Email:        "hendra.gunawan@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Ratna Sari",
+			Email:        "ratna.sari@outlook.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Agus Setiawan",
+			Email:        "agus.setiawan@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Indah Permata",
+			Email:        "indah.permata@yahoo.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Fajar Nugroho",
+			Email:        "fajar.nugroho@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Wulan Dari",
+			Email:        "wulan.dari@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Dani Firmansyah",
+			Email:        "dani.firmansyah@outlook.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Nina Rahayu",
+			Email:        "nina.rahayu@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Irfan Hakim",
+			Email:        "irfan.hakim@yahoo.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Lia Amelia",
+			Email:        "lia.amelia@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Tono Sukirman",
+			Email:        "tono.sukirman@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Yuni Astuti",
+			Email:        "yuni.astuti@outlook.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Bayu Kurniawan",
+			Email:        "bayu.kurniawan@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Fitri Handayani",
+			Email:        "fitri.handayani@yahoo.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Joko Widodo",
+			Email:        "joko.widodo@gmail.com",
+			PasswordHash: hashedPassword,
+			IsActive:     true,
+			IsVerified:   true,
+		},
+		{
+			BaseModel: entity.BaseModel{
+				ID:        uuid.New().String(),
+				CreatedAt: time.Now(),
+				UpdatedAt: time.Now(),
+			},
+			RoleID:       customerRole.ID,
+			Name:         "Sari Dewi",
+			Email:        "sari.dewi@gmail.com",
 			PasswordHash: hashedPassword,
 			IsActive:     true,
 			IsVerified:   true,
@@ -400,10 +775,6 @@ func SeedProducts(db *gorm.DB) error {
 	}
 
 	productCount := 0
-	imageBaseURLs := []string{
-		"https://images.unsplash.com/photo-",
-		"https://via.placeholder.com/800x800/",
-	}
 
 	for _, category := range categories {
 		templates, exists := productTemplates[category.Name]
@@ -446,17 +817,11 @@ func SeedProducts(db *gorm.DB) error {
 			imageCount := rand.Intn(3) + 2
 			for i := range imageCount {
 				imageID := uuid.New().String()
-				var imageURL string
-				if rand.Float32() > 0.5 {
-					imageURL = fmt.Sprintf("%s%d?text=%s", imageBaseURLs[1], rand.Intn(900000)+100000, product.SKU)
-				} else {
-					imageURL = fmt.Sprintf("%s%d", imageBaseURLs[0], rand.Int63n(9999999999)+1000000000)
-				}
 
 				productImage := entity.ProductImage{
 					ID:        imageID,
 					ProductID: productID,
-					ImageURL:  imageURL,
+					ImageURL:  "https://placehold.co/360x360",
 					AltText:   fmt.Sprintf("%s - Image %d", product.Name, i+1),
 					IsPrimary: i == 0,
 					CreatedAt: now,
@@ -507,5 +872,284 @@ func SeedProducts(db *gorm.DB) error {
 		}
 	}
 
+	return nil
+}
+
+func SeedProductVariants(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.ProductVariant{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Product variants already seeded, skipping")
+		return nil
+	}
+
+	rand.New(rand.NewSource(time.Now().UnixNano()))
+
+	var products []entity.Product
+	if err := db.Find(&products).Error; err != nil {
+		utils.Error("Failed to fetch products for seeding variants", zap.Error(err))
+		return err
+	}
+
+	if len(products) == 0 {
+		utils.Warn("No products found, skipping product variant seeding")
+		return nil
+	}
+
+	colors := []string{"Black", "White", "Red", "Blue", "Green", "Yellow", "Gray", "Navy", "Brown", "Pink"}
+	sizes := []string{"S", "M", "L", "XL", "XXL"}
+
+	variantCount := 0
+	now := time.Now()
+
+	for _, product := range products {
+		numVariants := rand.Intn(3) + 2
+
+		variantTypes := []string{"color", "size", "color-size"}
+		variantType := variantTypes[rand.Intn(len(variantTypes))]
+
+		if variantType == "color" {
+			shuffledColors := make([]string, len(colors))
+			copy(shuffledColors, colors)
+			rand.Shuffle(len(shuffledColors), func(i, j int) {
+				shuffledColors[i], shuffledColors[j] = shuffledColors[j], shuffledColors[i]
+			})
+
+			for i := 0; i < numVariants && i < len(shuffledColors); i++ {
+				color := shuffledColors[i]
+				variant := entity.ProductVariant{
+					BaseModel: entity.BaseModel{
+						ID:        uuid.New().String(),
+						CreatedAt: now,
+						UpdatedAt: now,
+					},
+					ProductID:       product.ID,
+					Name:            fmt.Sprintf("%s - %s", product.Name, color),
+					SKU:             fmt.Sprintf("%s-COLOR-%s-%d", product.SKU, color, i+1),
+					Stock:           rand.Intn(100) + 10,
+					PriceAdjustment: 0,
+					Color:           color,
+					Title:           color,
+					Type:            "color",
+					IsActive:        true,
+				}
+
+				if err := db.Create(&variant).Error; err != nil {
+					utils.Error("Failed to seed product variant", zap.String("product", product.Name), zap.Error(err))
+					continue
+				}
+
+				variantCount++
+			}
+		} else if variantType == "size" {
+			for i := 0; i < numVariants && i < len(sizes); i++ {
+				size := sizes[i]
+				variant := entity.ProductVariant{
+					BaseModel: entity.BaseModel{
+						ID:        uuid.New().String(),
+						CreatedAt: now,
+						UpdatedAt: now,
+					},
+					ProductID:       product.ID,
+					Name:            fmt.Sprintf("%s - Size %s", product.Name, size),
+					SKU:             fmt.Sprintf("%s-SIZE-%s", product.SKU, size),
+					Stock:           rand.Intn(100) + 10,
+					PriceAdjustment: 0,
+					Size:            size,
+					Title:           size,
+					Type:            "size",
+					IsActive:        true,
+				}
+
+				if err := db.Create(&variant).Error; err != nil {
+					utils.Error("Failed to seed product variant", zap.String("product", product.Name), zap.Error(err))
+					continue
+				}
+
+				variantCount++
+			}
+		} else {
+			shuffledColors := make([]string, len(colors))
+			copy(shuffledColors, colors)
+			rand.Shuffle(len(shuffledColors), func(i, j int) {
+				shuffledColors[i], shuffledColors[j] = shuffledColors[j], shuffledColors[i]
+			})
+
+			numColors := min(2, len(shuffledColors))
+			numSizes := min(3, len(sizes))
+
+			for i := 0; i < numColors; i++ {
+				for j := 0; j < numSizes; j++ {
+					color := shuffledColors[i]
+					size := sizes[j]
+					variant := entity.ProductVariant{
+						BaseModel: entity.BaseModel{
+							ID:        uuid.New().String(),
+							CreatedAt: now,
+							UpdatedAt: now,
+						},
+						ProductID:       product.ID,
+						Name:            fmt.Sprintf("%s - %s %s", product.Name, color, size),
+						SKU:             fmt.Sprintf("%s-%s-%s", product.SKU, color, size),
+						Stock:           rand.Intn(100) + 10,
+						PriceAdjustment: float64(rand.Intn(50000)),
+						Color:           color,
+						Size:            size,
+						Title:           fmt.Sprintf("%s - %s", color, size),
+						Type:            "color-size",
+						IsActive:        true,
+					}
+
+					if err := db.Create(&variant).Error; err != nil {
+						utils.Error("Failed to seed product variant", zap.String("product", product.Name), zap.Error(err))
+						continue
+					}
+
+					variantCount++
+				}
+			}
+		}
+
+		utils.Debug("Product variants seeded", zap.String("product", product.Name), zap.Int("count", numVariants))
+	}
+
+	utils.Info("Product variants seeded successfully", zap.Int("count", variantCount))
+	return nil
+}
+
+func SeedProductReviews(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.ProductReview{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Product reviews already seeded, skipping")
+		return nil
+	}
+
+	rand.New(rand.NewSource(time.Now().UnixNano()))
+
+	var users []entity.User
+	if err := db.Where("role_id = ?", "550e8400-e29b-41d4-a716-446655440003").Find(&users).Error; err != nil {
+		utils.Error("Failed to fetch users for seeding reviews", zap.Error(err))
+		return err
+	}
+
+	if len(users) == 0 {
+		utils.Warn("No users found, skipping product review seeding")
+		return nil
+	}
+
+	var products []entity.Product
+	if err := db.Where("is_published = ?", true).Find(&products).Error; err != nil {
+		utils.Error("Failed to fetch products for seeding reviews", zap.Error(err))
+		return err
+	}
+
+	if len(products) == 0 {
+		utils.Warn("No products found, skipping product review seeding")
+		return nil
+	}
+
+	reviewComments := []string{
+		"Produk sangat bagus, sesuai dengan deskripsi. Pengiriman cepat dan packaging rapi.",
+		"Kualitas produk mantap, worth it banget untuk harganya. Recommended!",
+		"Barang sudah sampai dengan selamat. Kualitas oke, sesuai ekspektasi.",
+		"Puas dengan pembelian ini. Produk original dan berkualitas tinggi.",
+		"Pengiriman cepat, packaging aman. Produk sesuai gambar dan deskripsi.",
+		"Sangat puas dengan produk ini. Kualitas premium dan harga terjangkau.",
+		"Barang bagus, seller responsif. Terima kasih, pasti order lagi!",
+		"Produk original, kualitas terjamin. Pengalaman berbelanja yang menyenangkan.",
+		"Sesuai ekspektasi, bahkan lebih bagus dari foto. Highly recommended!",
+		"Kualitas produk excellent. Packaging rapi dan pengiriman tepat waktu.",
+		"Barang sesuai deskripsi. Harga worth it untuk kualitas sebagus ini.",
+		"Produk berkualitas, pelayanan memuaskan. Will definitely buy again!",
+		"Sangat recommended! Produk bagus, harga oke, pengiriman cepat.",
+		"Puas banget sama produknya. Kualitas premium dengan harga yang reasonable.",
+		"Produk original dan berkualitas. Packaging sangat rapi dan aman.",
+		"Bagus sekali! Sesuai dengan ekspektasi, bahkan melebihi.",
+		"Kualitas produk mantap jiwa! Pengiriman juga cepat banget.",
+		"Produk memuaskan, seller fast response. Terima kasih banyak!",
+		"Worth the price! Kualitas bagus dan authentic. Recommended seller.",
+		"Barang sampai dengan kondisi sempurna. Produk sesuai deskripsi.",
+		"Produknya bagus banget, tidak mengecewakan. Pasti repeat order!",
+		"Sangat puas dengan kualitas produk. Pengiriman juga sangat cepat.",
+		"Excellent product! Kualitas terbaik untuk harga segini.",
+		"Barang original, kualitas oke punya. Packaging juga aman banget.",
+		"Produk sesuai harapan. Pelayanan cepat dan memuaskan.",
+	}
+
+	reviewCount := 0
+	now := time.Now()
+
+	for _, product := range products {
+		numReviews := rand.Intn(8) + 2
+
+		if numReviews > len(users) {
+			numReviews = len(users)
+		}
+
+		shuffledUsers := make([]entity.User, len(users))
+		copy(shuffledUsers, users)
+		rand.Shuffle(len(shuffledUsers), func(i, j int) {
+			shuffledUsers[i], shuffledUsers[j] = shuffledUsers[j], shuffledUsers[i]
+		})
+
+		for i := 0; i < numReviews; i++ {
+			user := shuffledUsers[i]
+
+			rating := rand.Intn(3) + 3
+			if rand.Float32() > 0.8 {
+				rating = rand.Intn(5) + 1
+			}
+
+			var comment string
+			if rand.Float32() > 0.2 {
+				comment = reviewComments[rand.Intn(len(reviewComments))]
+			}
+
+			review := entity.ProductReview{
+				BaseModel: entity.BaseModel{
+					ID:        uuid.New().String(),
+					CreatedAt: now.AddDate(0, 0, -rand.Intn(60)),
+					UpdatedAt: now,
+				},
+				ProductID:  product.ID,
+				UserID:     user.ID,
+				Rating:     rating,
+				Comment:    comment,
+				IsVerified: rand.Float32() > 0.3,
+			}
+
+			if err := db.Create(&review).Error; err != nil {
+				utils.Error("Failed to seed product review",
+					zap.String("product", product.Name),
+					zap.String("user", user.Name),
+					zap.Error(err))
+				continue
+			}
+
+			reviewCount++
+		}
+
+		totalReviews := int64(numReviews)
+		var avgRating float64
+		db.Model(&entity.ProductReview{}).
+			Where("product_id = ?", product.ID).
+			Select("COALESCE(AVG(rating), 0)").
+			Scan(&avgRating)
+
+		db.Model(&entity.Product{}).
+			Where("id = ?", product.ID).
+			Updates(map[string]interface{}{
+				"review_count": totalReviews,
+				"avg_rating":   avgRating,
+			})
+
+		utils.Debug("Product reviews seeded",
+			zap.String("product", product.Name),
+			zap.Int("count", numReviews),
+			zap.Float64("avg_rating", avgRating))
+	}
+
+	utils.Info("Product reviews seeded successfully", zap.Int("count", reviewCount))
 	return nil
 }
