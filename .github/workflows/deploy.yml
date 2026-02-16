@@ -3,6 +3,9 @@ name: Deploy Go App
 on:
   push:
     branches: [master]
+    paths:
+      - "*.go"
+      - "go.mod"
 
 jobs:
   build-and-deploy:
