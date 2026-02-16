@@ -14,7 +14,7 @@ type Order struct {
 	ShippingCost          float64    `gorm:"type:decimal(15,2);default:0" json:"shipping_cost"`
 	FinalAmount           float64    `gorm:"type:decimal(15,2);not null" json:"final_amount"`
 	Status                string     `gorm:"type:varchar(50);not null;index" json:"status"`
-	PaymentMethod         string     `gorm:"type:varchar(50)" json:"payment_method"`
+	PaymentMethodID       string     `gorm:"type:uuid;not null;index" json:"payment_method_id"`
 	PaymentStatus         string     `gorm:"type:varchar(50);not null" json:"payment_status"`
 	PaymentURL            *string    `gorm:"type:varchar(255)" json:"payment_url,omitempty"`
 	TrackingNumber        *string    `gorm:"type:varchar(100)" json:"tracking_number,omitempty"`
@@ -25,10 +25,11 @@ type Order struct {
 	ShippedAt             *time.Time `gorm:"type:timestamp" json:"shipped_at,omitempty"`
 	DeliveredAt           *time.Time `gorm:"type:timestamp" json:"delivered_at,omitempty"`
 
-	User      *User       `gorm:"foreignKey:UserID;references:ID" json:"user,omitempty"`
-	Address   *Address    `gorm:"foreignKey:AddressID;references:ID" json:"address,omitempty"`
-	Promotion *Promotion  `gorm:"foreignKey:PromotionID;references:ID" json:"promotion,omitempty"`
-	Items     []OrderItem `gorm:"foreignKey:OrderID" json:"items,omitempty"`
+	User          *User          `gorm:"foreignKey:UserID;references:ID" json:"user,omitempty"`
+	Address       *Address       `gorm:"foreignKey:AddressID;references:ID" json:"address,omitempty"`
+	Promotion     *Promotion     `gorm:"foreignKey:PromotionID;references:ID" json:"promotion,omitempty"`
+	PaymentMethod *PaymentMethod `gorm:"foreignKey:PaymentMethodID;references:ID" json:"payment_method,omitempty"`
+	Items         []OrderItem    `gorm:"foreignKey:OrderID" json:"items,omitempty"`
 }
 
 func (Order) TableName() string {

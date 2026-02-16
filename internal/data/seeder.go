@@ -24,6 +24,10 @@ func Seed(db *gorm.DB) error {
 		return err
 	}
 
+	if err := SeedPaymentMethods(db); err != nil {
+		return err
+	}
+
 	if err := SeedCategories(db); err != nil {
 		return err
 	}
@@ -45,6 +49,30 @@ func Seed(db *gorm.DB) error {
 	}
 
 	if err := SeedProductReviews(db); err != nil {
+		return err
+	}
+
+	if err := SeedAddresses(db); err != nil {
+		return err
+	}
+
+	if err := SeedOrders(db); err != nil {
+		return err
+	}
+
+	if err := SeedCarts(db); err != nil {
+		return err
+	}
+
+	if err := SeedWishlists(db); err != nil {
+		return err
+	}
+
+	if err := SeedInventoryLogs(db); err != nil {
+		return err
+	}
+
+	if err := SeedActivityLogs(db); err != nil {
 		return err
 	}
 
@@ -1151,5 +1179,908 @@ func SeedProductReviews(db *gorm.DB) error {
 	}
 
 	utils.Info("Product reviews seeded successfully", zap.Int("count", reviewCount))
+	return nil
+}
+
+func SeedPaymentMethods(db *gorm.DB) error {
+	paymentMethods := []entity.PaymentMethod{
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440001",
+			Code:        "BCA_VA",
+			Name:        "BCA Virtual Account",
+			Description: "Transfer melalui Virtual Account BCA",
+			IconURL:     "/assets/payment-methods/bca.png",
+			IsActive:    true,
+			Sequence:    1,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440002",
+			Code:        "MANDIRI_VA",
+			Name:        "Mandiri Virtual Account",
+			Description: "Transfer melalui Virtual Account Mandiri",
+			IconURL:     "/assets/payment-methods/mandiri.png",
+			IsActive:    true,
+			Sequence:    2,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440003",
+			Code:        "BNI_VA",
+			Name:        "BNI Virtual Account",
+			Description: "Transfer melalui Virtual Account BNI",
+			IconURL:     "/assets/payment-methods/bni.png",
+			IsActive:    true,
+			Sequence:    3,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440004",
+			Code:        "BRI_VA",
+			Name:        "BRI Virtual Account",
+			Description: "Transfer melalui Virtual Account BRI",
+			IconURL:     "/assets/payment-methods/bri.png",
+			IsActive:    true,
+			Sequence:    4,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440005",
+			Code:        "PERMATA_VA",
+			Name:        "Permata Virtual Account",
+			Description: "Transfer melalui Virtual Account Permata Bank",
+			IconURL:     "/assets/payment-methods/permata.png",
+			IsActive:    true,
+			Sequence:    5,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440006",
+			Code:        "GOPAY",
+			Name:        "GoPay",
+			Description: "Pembayaran melalui GoPay E-Wallet",
+			IconURL:     "/assets/payment-methods/gopay.png",
+			IsActive:    true,
+			Sequence:    6,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440007",
+			Code:        "OVO",
+			Name:        "OVO",
+			Description: "Pembayaran melalui OVO E-Wallet",
+			IconURL:     "/assets/payment-methods/ovo.png",
+			IsActive:    true,
+			Sequence:    7,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440008",
+			Code:        "DANA",
+			Name:        "DANA",
+			Description: "Pembayaran melalui DANA E-Wallet",
+			IconURL:     "/assets/payment-methods/dana.png",
+			IsActive:    true,
+			Sequence:    8,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440009",
+			Code:        "SHOPEEPAY",
+			Name:        "ShopeePay",
+			Description: "Pembayaran melalui ShopeePay E-Wallet",
+			IconURL:     "/assets/payment-methods/shopeepay.png",
+			IsActive:    true,
+			Sequence:    9,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440010",
+			Code:        "LINKAJA",
+			Name:        "LinkAja",
+			Description: "Pembayaran melalui LinkAja E-Wallet",
+			IconURL:     "/assets/payment-methods/linkaja.png",
+			IsActive:    true,
+			Sequence:    10,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440011",
+			Code:        "QRIS",
+			Name:        "QRIS",
+			Description: "Pembayaran menggunakan QRIS (Quick Response Code Indonesian Standard)",
+			IconURL:     "/assets/payment-methods/qris.png",
+			IsActive:    true,
+			Sequence:    11,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440012",
+			Code:        "CREDIT_CARD",
+			Name:        "Credit Card",
+			Description: "Pembayaran menggunakan Kartu Kredit (Visa, Mastercard, JCB)",
+			IconURL:     "/assets/payment-methods/credit-card.png",
+			IsActive:    true,
+			Sequence:    12,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440013",
+			Code:        "DEBIT_CARD",
+			Name:        "Debit Card",
+			Description: "Pembayaran menggunakan Kartu Debit",
+			IconURL:     "/assets/payment-methods/debit-card.png",
+			IsActive:    true,
+			Sequence:    13,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440014",
+			Code:        "COD",
+			Name:        "Cash on Delivery",
+			Description: "Bayar di tempat saat barang diterima",
+			IconURL:     "/assets/payment-methods/cod.png",
+			IsActive:    true,
+			Sequence:    14,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440015",
+			Code:        "INDOMARET",
+			Name:        "Indomaret",
+			Description: "Pembayaran di Indomaret terdekat",
+			IconURL:     "/assets/payment-methods/indomaret.png",
+			IsActive:    true,
+			Sequence:    15,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+		{
+			ID:          "650e8400-e29b-41d4-a716-446655440016",
+			Code:        "ALFAMART",
+			Name:        "Alfamart",
+			Description: "Pembayaran di Alfamart terdekat",
+			IconURL:     "/assets/payment-methods/alfamart.png",
+			IsActive:    true,
+			Sequence:    16,
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+		},
+	}
+
+	for _, pm := range paymentMethods {
+		var existingPM entity.PaymentMethod
+		if err := db.Where("code = ?", pm.Code).First(&existingPM).Error; err == gorm.ErrRecordNotFound {
+			if err := db.Create(&pm).Error; err != nil {
+				utils.Error("Failed to seed payment method", zap.String("code", pm.Code), zap.Error(err))
+				return err
+			}
+			utils.Info("Payment method seeded", zap.String("code", pm.Code))
+		} else {
+			utils.Debug("Payment method already exists", zap.String("code", pm.Code))
+		}
+	}
+
+	utils.Info("Payment methods seeded successfully")
+	return nil
+}
+
+func SeedAddresses(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.Address{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Addresses already seeded, skipping")
+		return nil
+	}
+
+	// Get all customer users
+	var customers []entity.User
+	if err := db.Where("role_id = ?", "550e8400-e29b-41d4-a716-446655440003").Find(&customers).Error; err != nil {
+		utils.Error("Failed to fetch customers for seeding addresses", zap.Error(err))
+		return err
+	}
+
+	if len(customers) == 0 {
+		utils.Warn("No customers found, skipping address seeding")
+		return nil
+	}
+
+	addressLabels := []string{"Rumah", "Kantor", "Apartemen", "Kost", "Orang Tua"}
+	cities := []struct {
+		City     string
+		Province string
+	}{
+		{"Jakarta Selatan", "DKI Jakarta"},
+		{"Jakarta Barat", "DKI Jakarta"},
+		{"Jakarta Timur", "DKI Jakarta"},
+		{"Bandung", "Jawa Barat"},
+		{"Surabaya", "Jawa Timur"},
+		{"Medan", "Sumatera Utara"},
+		{"Semarang", "Jawa Tengah"},
+		{"Yogyakarta", "DI Yogyakarta"},
+		{"Tangerang", "Banten"},
+		{"Depok", "Jawa Barat"},
+	}
+
+	streetNames := []string{
+		"Jl. Merdeka", "Jl. Sudirman", "Jl. Thamrin", "Jl. Gatot Subroto",
+		"Jl. Ahmad Yani", "Jl. Diponegoro", "Jl. Veteran", "Jl. Imam Bonjol",
+	}
+
+	addressCount := 0
+	now := time.Now()
+
+	for _, customer := range customers {
+		// Each customer gets 1-3 addresses
+		numAddresses := rand.Intn(3) + 1
+
+		for i := 0; i < numAddresses; i++ {
+			city := cities[rand.Intn(len(cities))]
+			label := addressLabels[rand.Intn(len(addressLabels))]
+			street := streetNames[rand.Intn(len(streetNames))]
+			houseNumber := rand.Intn(200) + 1
+
+			address := entity.Address{
+				BaseModel: entity.BaseModel{
+					ID:        uuid.New().String(),
+					CreatedAt: now.AddDate(0, 0, -rand.Intn(90)),
+					UpdatedAt: now,
+				},
+				UserID:        customer.ID,
+				Label:         label,
+				RecipientName: customer.Name,
+				PhoneNumber:   fmt.Sprintf("08%d", 1000000000+rand.Intn(900000000)),
+				FullAddress:   fmt.Sprintf("%s No. %d, RT %02d/RW %02d", street, houseNumber, rand.Intn(20)+1, rand.Intn(20)+1),
+				City:          city.City,
+				Province:      city.Province,
+				PostalCode:    fmt.Sprintf("%d", 10000+rand.Intn(90000)),
+				IsDefault:     i == 0, // First address is default
+			}
+
+			if err := db.Create(&address).Error; err != nil {
+				utils.Error("Failed to seed address", zap.String("user", customer.Name), zap.Error(err))
+				continue
+			}
+
+			addressCount++
+		}
+
+		utils.Debug("Addresses seeded for customer",
+			zap.String("customer", customer.Name),
+			zap.Int("count", numAddresses))
+	}
+
+	utils.Info("Addresses seeded successfully", zap.Int("count", addressCount))
+	return nil
+}
+
+func SeedOrders(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.Order{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Orders already seeded, skipping")
+		return nil
+	}
+
+	// Get all customer users
+	var customers []entity.User
+	if err := db.Where("role_id = ?", "550e8400-e29b-41d4-a716-446655440003").Find(&customers).Error; err != nil {
+		utils.Error("Failed to fetch customers for seeding orders", zap.Error(err))
+		return err
+	}
+
+	if len(customers) == 0 {
+		utils.Warn("No customers found, skipping order seeding")
+		return nil
+	}
+
+	// Get payment methods
+	var paymentMethods []entity.PaymentMethod
+	if err := db.Where("is_active = ?", true).Find(&paymentMethods).Error; err != nil {
+		utils.Error("Failed to fetch payment methods for seeding orders", zap.Error(err))
+		return err
+	}
+
+	if len(paymentMethods) == 0 {
+		utils.Warn("No payment methods found, skipping order seeding")
+		return nil
+	}
+
+	// Get products with variants
+	var products []entity.Product
+	if err := db.Preload("Variants").Preload("Images").Where("is_published = ?", true).Find(&products).Error; err != nil {
+		utils.Error("Failed to fetch products for seeding orders", zap.Error(err))
+		return err
+	}
+
+	if len(products) == 0 {
+		utils.Warn("No products found, skipping order seeding")
+		return nil
+	}
+
+	statuses := []string{"Created", "Paid", "Processing", "Shipped", "Completed", "Canceled"}
+	paymentStatuses := []string{"Unpaid", "Paid", "Refunded"}
+
+	orderCount := 0
+	itemCount := 0
+	now := time.Now()
+
+	for _, customer := range customers {
+		// Get customer addresses
+		var addresses []entity.Address
+		if err := db.Where("user_id = ?", customer.ID).Find(&addresses).Error; err != nil {
+			utils.Warn("No addresses found for customer", zap.String("customer", customer.Name))
+			continue
+		}
+
+		if len(addresses) == 0 {
+			continue
+		}
+
+		// Each customer gets 1-5 orders
+		numOrders := rand.Intn(5) + 1
+
+		for i := 0; i < numOrders; i++ {
+			orderID := uuid.New().String()
+			orderNumber := fmt.Sprintf("ORD-%s-%d", time.Now().Format("20060102"), 1000+orderCount)
+			address := addresses[rand.Intn(len(addresses))]
+			paymentMethod := paymentMethods[rand.Intn(len(paymentMethods))]
+			status := statuses[rand.Intn(len(statuses))]
+			paymentStatus := paymentStatuses[0] // Unpaid
+
+			createdAt := now.AddDate(0, 0, -rand.Intn(90))
+
+			// Determine payment status based on order status
+			if status == "Paid" || status == "Processing" || status == "Shipped" || status == "Completed" {
+				paymentStatus = "Paid"
+			} else if status == "Canceled" {
+				if rand.Float32() > 0.5 {
+					paymentStatus = "Refunded"
+				}
+			}
+
+			// Select 1-5 random products for order items
+			numItems := rand.Intn(5) + 1
+			var orderItems []entity.OrderItem
+			subtotal := 0.0
+
+			for j := 0; j < numItems; j++ {
+				product := products[rand.Intn(len(products))]
+				quantity := rand.Intn(3) + 1
+				unitPrice := product.BasePrice
+				variantName := ""
+				var variantIDPtr *string
+
+				// Use variant price if available
+				if len(product.Variants) > 0 {
+					variant := product.Variants[rand.Intn(len(product.Variants))]
+					unitPrice = product.BasePrice + variant.PriceAdjustment
+					variantName = variant.Name
+					variantIDPtr = &variant.ID
+				}
+
+				itemSubtotal := unitPrice * float64(quantity)
+				subtotal += itemSubtotal
+
+				imageURL := ""
+				if len(product.Images) > 0 {
+					imageURL = product.Images[0].ImageURL
+				}
+
+				orderItem := entity.OrderItem{
+					ID:                  uuid.New().String(),
+					OrderID:             orderID,
+					ProductID:           product.ID,
+					ProductVariantID:    variantIDPtr,
+					ProductNameSnapshot: product.Name,
+					VariantNameSnapshot: variantName,
+					SKUSnapshot:         product.SKU,
+					ImageURLSnapshot:    imageURL,
+					Quantity:            quantity,
+					UnitPrice:           unitPrice,
+					Subtotal:            itemSubtotal,
+					DiscountAmount:      0,
+					CreatedAt:           createdAt,
+				}
+
+				orderItems = append(orderItems, orderItem)
+			}
+
+			shippingCost := float64(rand.Intn(5)+1) * 10000 // 10k-50k
+			discountAmount := 0.0
+			if rand.Float32() > 0.7 {
+				discountAmount = subtotal * 0.1 // 10% discount
+			}
+
+			finalAmount := subtotal + shippingCost - discountAmount
+
+			var paidAtPtr *time.Time
+			var shippedAtPtr *time.Time
+			var deliveredAtPtr *time.Time
+			trackingNumber := ""
+
+			if paymentStatus == "Paid" {
+				paidAt := createdAt.Add(time.Hour * time.Duration(rand.Intn(24)))
+				paidAtPtr = &paidAt
+
+				if status == "Shipped" || status == "Completed" {
+					shippedAt := paidAt.Add(time.Hour * time.Duration(24+rand.Intn(48)))
+					shippedAtPtr = &shippedAt
+					trackingNumber = fmt.Sprintf("JNE%d", 1000000000+rand.Intn(900000000))
+
+					if status == "Completed" {
+						deliveredAt := shippedAt.Add(time.Hour * time.Duration(48+rand.Intn(72)))
+						deliveredAtPtr = &deliveredAt
+					}
+				}
+			}
+
+			var trackingNumberPtr *string
+			if trackingNumber != "" {
+				trackingNumberPtr = &trackingNumber
+			}
+
+			carriers := []string{"JNE", "J&T", "SiCepat", "Ninja Express", "AnterAja"}
+			var shippingCarrierPtr *string
+			if status == "Shipped" || status == "Completed" {
+				carrier := carriers[rand.Intn(len(carriers))]
+				shippingCarrierPtr = &carrier
+			}
+
+			order := entity.Order{
+				BaseModel: entity.BaseModel{
+					ID:        orderID,
+					CreatedAt: createdAt,
+					UpdatedAt: now,
+				},
+				OrderNumber:     orderNumber,
+				UserID:          customer.ID,
+				AddressID:       address.ID,
+				PaymentMethodID: paymentMethod.ID,
+				Subtotal:        subtotal,
+				ShippingCost:    shippingCost,
+				DiscountAmount:  discountAmount,
+				FinalAmount:     finalAmount,
+				Status:          status,
+				PaymentStatus:   paymentStatus,
+				TrackingNumber:  trackingNumberPtr,
+				ShippingCarrier: shippingCarrierPtr,
+				PaidAt:          paidAtPtr,
+				ShippedAt:       shippedAtPtr,
+				DeliveredAt:     deliveredAtPtr,
+			}
+
+			// Create order
+			if err := db.Create(&order).Error; err != nil {
+				utils.Error("Failed to seed order",
+					zap.String("order_number", orderNumber),
+					zap.Error(err))
+				continue
+			}
+
+			// Create order items
+			for _, item := range orderItems {
+				if err := db.Create(&item).Error; err != nil {
+					utils.Error("Failed to seed order item",
+						zap.String("order_number", orderNumber),
+						zap.Error(err))
+					continue
+				}
+				itemCount++
+			}
+
+			orderCount++
+			utils.Debug("Order seeded",
+				zap.String("customer", customer.Name),
+				zap.String("order_number", orderNumber),
+				zap.String("status", status),
+				zap.Int("items", len(orderItems)))
+		}
+	}
+
+	utils.Info("Orders seeded successfully",
+		zap.Int("orders", orderCount),
+		zap.Int("items", itemCount))
+	return nil
+}
+
+func SeedCarts(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.Cart{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Carts already seeded, skipping")
+		return nil
+	}
+
+	// Get all customer users
+	var customers []entity.User
+	if err := db.Where("role_id = ?", "550e8400-e29b-41d4-a716-446655440003").Find(&customers).Error; err != nil {
+		utils.Error("Failed to fetch customers for seeding carts", zap.Error(err))
+		return err
+	}
+
+	if len(customers) == 0 {
+		utils.Warn("No customers found, skipping cart seeding")
+		return nil
+	}
+
+	// Get active products
+	var products []entity.Product
+	if err := db.Where("is_published = ?", true).Find(&products).Error; err != nil {
+		utils.Error("Failed to fetch products for seeding carts", zap.Error(err))
+		return err
+	}
+
+	if len(products) == 0 {
+		utils.Warn("No products found, skipping cart seeding")
+		return nil
+	}
+
+	cartCount := 0
+	now := time.Now()
+
+	// 50% customers have items in cart
+	// Get products with variants
+	var productsWithVariants []entity.Product
+	if err := db.Preload("Variants").Where("is_published = ?", true).Find(&productsWithVariants).Error; err != nil {
+		utils.Error("Failed to fetch products with variants for seeding carts", zap.Error(err))
+		return err
+	}
+
+	for _, customer := range customers {
+		if rand.Float32() > 0.5 {
+			continue
+		}
+
+		// Each customer gets 1-5 items in cart
+		numItems := rand.Intn(5) + 1
+
+		for i := 0; i < numItems; i++ {
+			product := productsWithVariants[rand.Intn(len(productsWithVariants))]
+			quantity := rand.Intn(3) + 1
+
+			var variantIDPtr *string
+			if len(product.Variants) > 0 {
+				variant := product.Variants[rand.Intn(len(product.Variants))]
+				variantIDPtr = &variant.ID
+			}
+
+			cart := entity.Cart{
+				BaseModel: entity.BaseModel{
+					ID:        uuid.New().String(),
+					CreatedAt: now.AddDate(0, 0, -rand.Intn(7)),
+					UpdatedAt: now,
+				},
+				UserID:           customer.ID,
+				ProductID:        product.ID,
+				ProductVariantID: variantIDPtr,
+				Quantity:         quantity,
+			}
+
+			if err := db.Create(&cart).Error; err != nil {
+				utils.Error("Failed to seed cart", zap.String("user", customer.Name), zap.Error(err))
+				continue
+			}
+
+			cartCount++
+		}
+
+		utils.Debug("Cart items seeded for customer",
+			zap.String("customer", customer.Name),
+			zap.Int("items", numItems))
+	}
+
+	utils.Info("Carts seeded successfully", zap.Int("count", cartCount))
+	return nil
+}
+
+func SeedWishlists(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.Wishlist{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Wishlists already seeded, skipping")
+		return nil
+	}
+
+	// Get all customer users
+	var customers []entity.User
+	if err := db.Where("role_id = ?", "550e8400-e29b-41d4-a716-446655440003").Find(&customers).Error; err != nil {
+		utils.Error("Failed to fetch customers for seeding wishlists", zap.Error(err))
+		return err
+	}
+
+	if len(customers) == 0 {
+		utils.Warn("No customers found, skipping wishlist seeding")
+		return nil
+	}
+
+	// Get active products
+	var products []entity.Product
+	if err := db.Where("is_published = ?", true).Find(&products).Error; err != nil {
+		utils.Error("Failed to fetch products for seeding wishlists", zap.Error(err))
+		return err
+	}
+
+	if len(products) == 0 {
+		utils.Warn("No products found, skipping wishlist seeding")
+		return nil
+	}
+
+	wishlistCount := 0
+	now := time.Now()
+
+	// 70% customers have wishlist items
+	for _, customer := range customers {
+		if rand.Float32() > 0.7 {
+			continue
+		}
+
+		// Each customer gets 1-10 items in wishlist
+		numItems := rand.Intn(10) + 1
+
+		// Track added products to avoid duplicates
+		addedProducts := make(map[string]bool)
+
+		for i := 0; i < numItems; i++ {
+			product := products[rand.Intn(len(products))]
+
+			// Skip if already added
+			if addedProducts[product.ID] {
+				continue
+			}
+
+			wishlist := entity.Wishlist{
+				ID:        uuid.New().String(),
+				UserID:    customer.ID,
+				ProductID: product.ID,
+				CreatedAt: now.AddDate(0, 0, -rand.Intn(30)),
+			}
+
+			if err := db.Create(&wishlist).Error; err != nil {
+				utils.Error("Failed to seed wishlist", zap.String("user", customer.Name), zap.Error(err))
+				continue
+			}
+
+			addedProducts[product.ID] = true
+			wishlistCount++
+		}
+
+		utils.Debug("Wishlist items seeded for customer",
+			zap.String("customer", customer.Name),
+			zap.Int("items", len(addedProducts)))
+	}
+
+	utils.Info("Wishlists seeded successfully", zap.Int("count", wishlistCount))
+	return nil
+}
+
+func SeedInventoryLogs(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.InventoryLog{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Inventory logs already seeded, skipping")
+		return nil
+	}
+
+	// Get all product variants
+	var variants []entity.ProductVariant
+	if err := db.Find(&variants).Error; err != nil {
+		utils.Error("Failed to fetch product variants for seeding inventory logs", zap.Error(err))
+		return err
+	}
+
+	if len(variants) == 0 {
+		utils.Warn("No product variants found, skipping inventory log seeding")
+		return nil
+	}
+
+	// Get admin/staff users for log entries
+	var adminUsers []entity.User
+	if err := db.Where("role_id IN ?", []string{
+		"550e8400-e29b-41d4-a716-446655440001", // Admin
+		"550e8400-e29b-41d4-a716-446655440002", // Staff
+	}).Find(&adminUsers).Error; err != nil {
+		utils.Error("Failed to fetch admin users for inventory logs", zap.Error(err))
+		return err
+	}
+
+	if len(adminUsers) == 0 {
+		utils.Warn("No admin users found, skipping inventory log seeding")
+		return nil
+	}
+
+	logTypes := []string{"INITIAL", "ADJUSTMENT", "RESTOCK", "SALE", "RETURN", "DAMAGE"}
+	logCount := 0
+	now := time.Now()
+
+	for _, variant := range variants {
+		// Create initial stock log
+		initialLog := entity.InventoryLog{
+			ID:               uuid.New().String(),
+			ProductVariantID: variant.ID,
+			UserID:           adminUsers[0].ID,
+			QuantityBefore:   0,
+			QuantityAfter:    variant.Stock,
+			QuantityChange:   variant.Stock,
+			Type:             "INITIAL",
+			ReferenceID:      fmt.Sprintf("INIT-%s", variant.ID[:8]),
+			Description:      "Initial stock entry",
+			CreatedAt:        now.AddDate(0, 0, -rand.Intn(180)),
+		}
+
+		if err := db.Create(&initialLog).Error; err != nil {
+			utils.Error("Failed to seed inventory log", zap.Error(err))
+			continue
+		}
+		logCount++
+
+		// Add 1-3 additional logs for some variants
+		if rand.Float32() > 0.6 {
+			numLogs := rand.Intn(3) + 1
+			currentStock := variant.Stock
+
+			for i := 0; i < numLogs; i++ {
+				logType := logTypes[rand.Intn(len(logTypes))]
+				var change int
+				var description string
+
+				switch logType {
+				case "ADJUSTMENT":
+					change = rand.Intn(20) - 10
+					description = "Stock adjustment by admin"
+				case "RESTOCK":
+					change = rand.Intn(50) + 10
+					description = fmt.Sprintf("Restock from supplier - PO-%d", rand.Intn(10000))
+				case "SALE":
+					change = -(rand.Intn(5) + 1)
+					description = fmt.Sprintf("Sold via order ORD-%d", rand.Intn(10000))
+				case "RETURN":
+					change = rand.Intn(3) + 1
+					description = "Customer return"
+				case "DAMAGE":
+					change = -(rand.Intn(5) + 1)
+					description = "Damaged goods write-off"
+				default:
+					change = 0
+					description = "Unknown adjustment"
+				}
+
+				before := currentStock
+				after := currentStock + change
+				if after < 0 {
+					after = 0
+				}
+
+				log := entity.InventoryLog{
+					ID:               uuid.New().String(),
+					ProductVariantID: variant.ID,
+					UserID:           adminUsers[rand.Intn(len(adminUsers))].ID,
+					QuantityBefore:   before,
+					QuantityAfter:    after,
+					QuantityChange:   change,
+					Type:             logType,
+					ReferenceID:      fmt.Sprintf("%s-%d", logType[:3], rand.Intn(100000)),
+					Description:      description,
+					CreatedAt:        initialLog.CreatedAt.Add(time.Hour * time.Duration(rand.Intn(24*(i+1)))),
+				}
+
+				if err := db.Create(&log).Error; err != nil {
+					utils.Error("Failed to seed inventory log", zap.Error(err))
+					continue
+				}
+
+				currentStock = after
+				logCount++
+			}
+		}
+	}
+
+	utils.Info("Inventory logs seeded successfully", zap.Int("count", logCount))
+	return nil
+}
+
+func SeedActivityLogs(db *gorm.DB) error {
+	var existingCount int64
+	db.Model(&entity.ActivityLog{}).Count(&existingCount)
+	if existingCount > 0 {
+		utils.Debug("Activity logs already seeded, skipping")
+		return nil
+	}
+
+	// Get all users
+	var users []entity.User
+	if err := db.Find(&users).Error; err != nil {
+		utils.Error("Failed to fetch users for seeding activity logs", zap.Error(err))
+		return err
+	}
+
+	if len(users) == 0 {
+		utils.Warn("No users found, skipping activity log seeding")
+		return nil
+	}
+
+	entityTypes := []string{"order", "product", "user", "cart", "wishlist", "address", "review"}
+	actions := []string{"create", "update", "delete", "view", "login", "logout"}
+	devices := []string{"Chrome Browser", "Firefox Browser", "Safari Browser", "Mobile App", "Edge Browser"}
+	locations := []string{"Jakarta", "Bandung", "Surabaya", "Medan", "Semarang", "Yogyakarta"}
+
+	logCount := 0
+	now := time.Now()
+
+	// Create 5-15 logs per user
+	for _, user := range users {
+		numLogs := rand.Intn(11) + 5
+
+		for i := 0; i < numLogs; i++ {
+			entityType := entityTypes[rand.Intn(len(entityTypes))]
+			action := actions[rand.Intn(len(actions))]
+
+			// Generate realistic old and new values
+			oldValues := "{}"
+			newValues := "{}"
+			description := ""
+
+			if action == "create" {
+				oldValues = "{}"
+				newValues = fmt.Sprintf(`{"status":"created","timestamp":"%s"}`, time.Now().Format(time.RFC3339))
+				description = fmt.Sprintf("User created new %s", entityType)
+			} else if action == "update" {
+				oldValues = `{"status":"old_value"}`
+				newValues = `{"status":"new_value"}`
+				description = fmt.Sprintf("User updated %s", entityType)
+			} else if action == "delete" {
+				oldValues = `{"status":"active"}`
+				newValues = `{"status":"deleted"}`
+				description = fmt.Sprintf("User deleted %s", entityType)
+			} else if action == "login" {
+				description = "User logged in"
+				entityType = "session"
+			} else if action == "logout" {
+				description = "User logged out"
+				entityType = "session"
+			} else {
+				description = fmt.Sprintf("User viewed %s", entityType)
+			}
+
+			log := entity.ActivityLog{
+				ID:          uuid.New().String(),
+				UserID:      user.ID,
+				EntityType:  entityType,
+				EntityID:    uuid.New().String(),
+				Action:      action,
+				OldValues:   oldValues,
+				NewValues:   newValues,
+				IPAddress:   fmt.Sprintf("192.168.%d.%d", rand.Intn(255), rand.Intn(255)),
+				UserAgent:   fmt.Sprintf("Mozilla/5.0 (%s)", devices[rand.Intn(len(devices))]),
+				DeviceName:  devices[rand.Intn(len(devices))],
+				Location:    locations[rand.Intn(len(locations))],
+				Description: description,
+				CreatedAt:   now.AddDate(0, 0, -rand.Intn(60)).Add(time.Hour * time.Duration(rand.Intn(24))),
+			}
+
+			if err := db.Create(&log).Error; err != nil {
+				utils.Error("Failed to seed activity log", zap.Error(err))
+				continue
+			}
+
+			logCount++
+		}
+	}
+
+	utils.Info("Activity logs seeded successfully", zap.Int("count", logCount))
 	return nil
 }

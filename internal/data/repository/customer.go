@@ -54,7 +54,7 @@ func (r *CustomerRepo) SetDefaultAddress(ctx context.Context, userID, addressID 
 		if err := tx.Model(&entity.Address{}).Where("user_id = ?", userID).Update("is_default", false).Error; err != nil {
 			return err
 		}
-		
+
 		if err := tx.Model(&entity.Address{}).Where("id = ? AND user_id = ?", addressID, userID).Update("is_default", true).Error; err != nil {
 			return err
 		}
@@ -79,6 +79,7 @@ func (r *CustomerRepo) GetCustomerOrders(ctx context.Context, userID string) ([]
 	var orders []*entity.Order
 	err := r.db.WithContext(ctx).
 		Preload("Items").
+		Preload("PaymentMethod").
 		Where("user_id = ?", userID).
 		Order("created_at DESC").
 		Find(&orders).Error

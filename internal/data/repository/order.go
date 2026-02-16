@@ -40,7 +40,7 @@ func (r *OrderRepo) GetAllOrder(ctx context.Context, f dto.FilterRequest) ([]*en
 		return nil, 0, err
 	}
 
-	result := query.Preload("User").Preload("Address").
+	result := query.Preload("User").Preload("Address").Preload("PaymentMethod").
 		Limit(f.Limit).Offset(offset).
 		Order("created_at DESC").
 		Find(&orders)
@@ -59,9 +59,10 @@ func (r *OrderRepo) GetOrderByID(ctx context.Context, id string) (*entity.Order,
 	result := r.db.WithContext(ctx).
 		Preload("User").
 		Preload("Address").
+		Preload("PaymentMethod").
 		Preload("Items").
 		First(&order, "id = ?", id)
-		
+
 	if result.Error != nil {
 		if errors.Is(result.Error, gorm.ErrRecordNotFound) {
 			utils.Warn("Order not found",

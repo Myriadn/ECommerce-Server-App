@@ -50,10 +50,15 @@ func (u *OrderUsecase) GetAllOrder(ctx context.Context, f dto.FilterRequest) (*d
 		if o.User != nil {
 			userName = o.User.Name
 		}
-		
+
 		address := "No Address"
 		if o.Address != nil {
 			address = o.Address.Label
+		}
+
+		paymentMethod := "Unknown"
+		if o.PaymentMethod != nil {
+			paymentMethod = o.PaymentMethod.Name
 		}
 
 		dataResponses = append(dataResponses, dto.OrderListResponse{
@@ -61,7 +66,7 @@ func (u *OrderUsecase) GetAllOrder(ctx context.Context, f dto.FilterRequest) (*d
 			OrderNumber:   o.OrderNumber,
 			UserName:      userName,
 			Address:       address,
-			PaymentMethod: o.PaymentMethod,
+			PaymentMethod: paymentMethod,
 			FinalAmount:   o.FinalAmount,
 			Status:        o.Status,
 		})
@@ -116,11 +121,16 @@ func (u *OrderUsecase) GetOrderDetail(ctx context.Context, id string) (*dto.Orde
 		trackingNumber = *order.TrackingNumber
 	}
 
+	paymentMethod := "Unknown"
+	if order.PaymentMethod != nil {
+		paymentMethod = order.PaymentMethod.Name
+	}
+
 	response := &dto.OrderDetailResponse{
 		ID:             order.ID,
 		OrderNumber:    order.OrderNumber,
 		Address:        address,
-		PaymentMethod:  order.PaymentMethod,
+		PaymentMethod:  paymentMethod,
 		Status:         order.Status,
 		TrackingNumber: trackingNumber,
 		SubTotal:       order.Subtotal,
@@ -148,8 +158,8 @@ func (u *OrderUsecase) ProcessOrder(ctx context.Context, id string, req dto.Proc
 			return errors.New("tracking number is required")
 		}
 		updateData["status"] = "Completed"
-		
-		updateData["tracking_number"] = &req.TrackingNumber 
+
+		updateData["tracking_number"] = &req.TrackingNumber
 	} else {
 		return errors.New("order cannot be processed from current status")
 	}
@@ -176,9 +186,9 @@ func (u *OrderUsecase) CancelOrder(ctx context.Context, id string, req dto.Cance
 
 	updateData := make(map[string]interface{})
 	updateData["status"] = "Canceled"
-	
+
 	if req.CancelReason != "" {
-		updateData["cancel_reason"] = &req.CancelReason 
+		updateData["cancel_reason"] = &req.CancelReason
 	}
 
 	if err := u.orderRepo.UpdateOrder(ctx, id, updateData); err != nil {

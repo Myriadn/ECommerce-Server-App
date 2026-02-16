@@ -117,7 +117,7 @@ func (u *CustomerUsecase) PreviewCheckout(ctx context.Context, userID string) (*
 
 		item := dto.CartItemResponse{
 			CartID:      c.ID,
-			VariantID:   c.ProductID, 
+			VariantID:   c.ProductID,
 			ProductName: c.Product.Name,
 			Quantity:    c.Quantity,
 			UnitPrice:   c.Product.BasePrice,
@@ -151,20 +151,20 @@ func (u *CustomerUsecase) CreateOrder(ctx context.Context, userID string, req dt
 	if req.Notes != "" {
 		notesPtr = &req.Notes
 	}
-	
+
 	order := &entity.Order{
-		BaseModel:      entity.BaseModel{ID: orderID},
-		OrderNumber:    orderNumber,
-		UserID:         userID,
-		AddressID:      req.AddressID,
-		Subtotal:       preview.SubTotal,
-		ShippingCost:   preview.ShippingCost,
-		DiscountAmount: preview.DiscountAmount,
-		FinalAmount:    preview.FinalAmount,
-		Status:         "Created",
-		PaymentMethod:  req.PaymentMethod,
-		PaymentStatus:  "Unpaid",
-		Notes:          notesPtr,
+		BaseModel:       entity.BaseModel{ID: orderID},
+		OrderNumber:     orderNumber,
+		UserID:          userID,
+		AddressID:       req.AddressID,
+		Subtotal:        preview.SubTotal,
+		ShippingCost:    preview.ShippingCost,
+		DiscountAmount:  preview.DiscountAmount,
+		FinalAmount:     preview.FinalAmount,
+		Status:          "Created",
+		PaymentMethodID: req.PaymentMethodID,
+		PaymentStatus:   "Unpaid",
+		Notes:           notesPtr,
 	}
 
 	var orderItems []*entity.OrderItem
@@ -176,7 +176,7 @@ func (u *CustomerUsecase) CreateOrder(ctx context.Context, userID string, req dt
 			OrderID:             orderID,
 			ProductID:           item.VariantID,
 			ProductNameSnapshot: item.ProductName,
-			SKUSnapshot:         "N/A", 
+			SKUSnapshot:         "N/A",
 			Quantity:            item.Quantity,
 			UnitPrice:           item.UnitPrice,
 			Subtotal:            item.SubTotal,
@@ -201,10 +201,15 @@ func (u *CustomerUsecase) GetMyOrderHistory(ctx context.Context, userID string) 
 
 	var res []dto.OrderListResponse
 	for _, o := range orders {
+		paymentMethod := "Unknown"
+		if o.PaymentMethod != nil {
+			paymentMethod = o.PaymentMethod.Name
+		}
+
 		res = append(res, dto.OrderListResponse{
 			ID:            o.ID,
 			OrderNumber:   o.OrderNumber,
-			PaymentMethod: o.PaymentMethod,
+			PaymentMethod: paymentMethod,
 			FinalAmount:   o.FinalAmount,
 			Status:        o.Status,
 		})
