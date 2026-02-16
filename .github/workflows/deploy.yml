@@ -46,5 +46,6 @@ jobs:
           username: ${{ secrets.USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            chmod +x ~/app/e-commerce-app
-            nohup ~/app/e-commerce-app > ~/app/app.log 2>&1 &
+            cd ~/app && \
+            chmod +x e-commerce-app && \
+            nohup ./e-commerce-app > app.log 2>&1 &
