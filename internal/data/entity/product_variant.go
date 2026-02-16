@@ -15,7 +15,6 @@ type ProductVariant struct {
 
 	Product       *Product       `gorm:"foreignKey:ProductID;references:ID" json:"product,omitempty"`
 	InventoryLogs []InventoryLog `gorm:"foreignKey:ProductVariantID" json:"-"`
-	OrderItems    []OrderItem    `gorm:"foreignKey:ProductVariantID" json:"-"`
 }
 
 func (ProductVariant) TableName() string {

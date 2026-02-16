@@ -28,6 +28,7 @@ type Product struct {
 	Wishlists         []Wishlist         `gorm:"foreignKey:ProductID" json:"-"`
 	PromotionProducts []PromotionProduct `gorm:"foreignKey:ProductID" json:"-"`
 	Carts             []Cart             `gorm:"foreignKey:ProductID" json:"-"`
+	OrderItems            []OrderItem            `gorm:"foreignKey:ProductID" json:"-"`
 }
 
 func (Product) TableName() string {

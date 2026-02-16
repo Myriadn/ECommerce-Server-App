@@ -17,10 +17,10 @@ type CartUsecase struct {
 }
 
 type CartUsecaseInterface interface {
-	GetAllCart(ctx context.Context) ([]dto.CartResponse, error)
+	GetAllCart(ctx context.Context, userId string) ([]dto.CartResponse, error)
 	CreateCart(ctx context.Context, userId string, req dto.CartCreateRequest) (*entity.Cart, error)
-	UpdateCart(ctx context.Context, id string, req dto.CartUpdateRequest) (*entity.Cart, error)
-	DeleteCart(ctx context.Context, id string) error
+	UpdateCart(ctx context.Context, id string, userId string, req dto.CartUpdateRequest) (*entity.Cart, error)
+	DeleteCart(ctx context.Context, id string, userId string) error
 }
 
 func NewCartUsecase(repo repository.CartRepoInterface, config *utils.Config) CartUsecaseInterface {
@@ -30,10 +30,10 @@ func NewCartUsecase(repo repository.CartRepoInterface, config *utils.Config) Car
 	}
 }
 
-func (u *CartUsecase) GetAllCart(ctx context.Context) ([]dto.CartResponse, error) {
-	utils.Debug("Getting all cart in usecase")
+func (u *CartUsecase) GetAllCart(ctx context.Context, userId string) ([]dto.CartResponse, error) {
+	utils.Debug("Getting all cart in usecase", zap.String("user_id", userId))
 
-	cartList, err := u.cartRepo.GetAllCart(ctx)
+	cartList, err := u.cartRepo.GetAllCart(ctx, userId)
 	if err != nil {
 		return nil, err
 	}
@@ -42,82 +42,51 @@ func (u *CartUsecase) GetAllCart(ctx context.Context) ([]dto.CartResponse, error
 	for _, c := range cartList {
 		item := dto.CartResponse{
 			ID:        c.ID,
-			UserID:    c.UserID,
+			UserID:    userId,
 			ProductID: c.ProductID,
 			Quantity:  c.Quantity,
 		}
-
 		responses = append(responses, item)
 	}
-
 	return responses, nil
 }
 
 func (u *CartUsecase) CreateCart(ctx context.Context, userId string, req dto.CartCreateRequest) (*entity.Cart, error) {
-	utils.Info("Creating cart in usecase",
-		zap.String("product_id", req.ProductID))
-
-	cartID := uuid.NewString()
+	utils.Info("Creating cart in usecase", zap.String("user_id", userId))
 
 	cart := &entity.Cart{
-		BaseModel: entity.BaseModel{
-			ID: cartID,
-		},
+		BaseModel: entity.BaseModel{ID: uuid.NewString()},
 		UserID:    userId,
 		ProductID: req.ProductID,
 		Quantity:  req.Quantity,
 	}
 
 	if err := u.cartRepo.CreateCart(ctx, cart); err != nil {
-		utils.Error("Failed to create cart in repository", zap.Error(err))
 		return nil, err
 	}
-
 	return cart, nil
 }
 
-func (u *CartUsecase) UpdateCart(ctx context.Context, id string, req dto.CartUpdateRequest) (*entity.Cart, error) {
-	utils.Info("Updating cart in usecase",
-		zap.String("cart_id", id))
-
-	existingCart, err := u.cartRepo.GetCartByID(ctx, id)
-	if err != nil {
-		return nil, err
-	}
+func (u *CartUsecase) UpdateCart(ctx context.Context, id string, userId string, req dto.CartUpdateRequest) (*entity.Cart, error) {
+	utils.Info("Updating cart in usecase", zap.String("cart_id", id))
 
 	updateData := make(map[string]interface{})
-
 	if req.Quantity != nil {
-		updateData["quantity"] = req.Quantity
+		updateData["quantity"] = *req.Quantity
 	}
 
-	if len(updateData) == 0 {
-		utils.Debug("No updates to perform", zap.String("cart_id", id))
-		return existingCart, nil
-	}
-
-	if err := u.cartRepo.UpdateCart(ctx, id, updateData); err != nil {
+	if err := u.cartRepo.UpdateCart(ctx, id, userId, updateData); err != nil {
 		return nil, err
 	}
 
 	updatedCart, err := u.cartRepo.GetCartByID(ctx, id)
 	if err != nil {
-		utils.Warn("Cart updated but failed to fetch detail", zap.Error(err))
 		return nil, err
 	}
-
 	return updatedCart, nil
 }
 
-func (u *CartUsecase) DeleteCart(ctx context.Context, id string) error {
-	utils.Info("Deleting cart in usecase",
-		zap.String("cart_id", id))
-
-	if err := u.cartRepo.DeleteCart(ctx, id); err != nil {
-		return err
-	}
-
-	utils.Info("Cart deleted successfully",
-		zap.String("cart_id", id))
-	return nil
+func (u *CartUsecase) DeleteCart(ctx context.Context, id string, userId string) error {
+	utils.Info("Deleting cart in usecase", zap.String("cart_id", id))
+	return u.cartRepo.DeleteCart(ctx, id, userId)
 }

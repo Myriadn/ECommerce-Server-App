@@ -7,8 +7,8 @@ type Order struct {
 	OrderNumber           string     `gorm:"type:varchar(50);uniqueIndex;not null" json:"order_number"`
 	UserID                string     `gorm:"type:uuid;not null;index" json:"user_id"`
 	AddressID             string     `gorm:"type:uuid;not null" json:"address_id"`
-	PromotionID           string     `gorm:"type:uuid;index" json:"promotion_id,omitempty"`
-	PromotionCodeSnapshot string     `gorm:"type:varchar(50)" json:"promotion_code_snapshot,omitempty"`
+	PromotionID           *string    `gorm:"type:uuid;index" json:"promotion_id,omitempty"`
+	PromotionCodeSnapshot *string    `gorm:"type:varchar(50)" json:"promotion_code_snapshot,omitempty"`
 	Subtotal              float64    `gorm:"type:decimal(15,2);not null" json:"subtotal"`
 	DiscountAmount        float64    `gorm:"type:decimal(15,2);default:0" json:"discount_amount"`
 	ShippingCost          float64    `gorm:"type:decimal(15,2);default:0" json:"shipping_cost"`
@@ -16,11 +16,11 @@ type Order struct {
 	Status                string     `gorm:"type:varchar(50);not null;index" json:"status"`
 	PaymentMethod         string     `gorm:"type:varchar(50)" json:"payment_method"`
 	PaymentStatus         string     `gorm:"type:varchar(50);not null" json:"payment_status"`
-	PaymentURL            string     `gorm:"type:varchar(255)" json:"payment_url,omitempty"`
-	TrackingNumber        string     `gorm:"type:varchar(100)" json:"tracking_number,omitempty"`
-	ShippingCarrier       string     `gorm:"type:varchar(100)" json:"shipping_carrier,omitempty"`
-	Notes                 string     `gorm:"type:text" json:"notes,omitempty"`
-	CancelReason          string     `gorm:"type:text" json:"cancel_reason,omitempty"`
+	PaymentURL            *string    `gorm:"type:varchar(255)" json:"payment_url,omitempty"`
+	TrackingNumber        *string    `gorm:"type:varchar(100)" json:"tracking_number,omitempty"`
+	ShippingCarrier       *string    `gorm:"type:varchar(100)" json:"shipping_carrier,omitempty"`
+	Notes                 *string    `gorm:"type:text" json:"notes,omitempty"`
+	CancelReason          *string    `gorm:"type:text" json:"cancel_reason,omitempty"`
 	PaidAt                *time.Time `gorm:"type:timestamp" json:"paid_at,omitempty"`
 	ShippedAt             *time.Time `gorm:"type:timestamp" json:"shipped_at,omitempty"`
 	DeliveredAt           *time.Time `gorm:"type:timestamp" json:"delivered_at,omitempty"`

@@ -1,0 +1,197 @@
+{
+  "info": {
+    "_postman_id": "bcd9909d-8044-401a-b59f-a6a790493666",
+    "name": "e commerce (order management)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45274281"
+  },
+  "item": [
+    {
+      "name": "get order lists",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440002",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/order?page=1&limit=2",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "order"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "limit",
+              "value": "2",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get detail order",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440002",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "order",
+            "7124fb5e-60a2-4a0d-b71f-12cea9a70be3"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update process order",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440002",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3/process",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "order",
+            "7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+            "process"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update completed order",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440002",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"tracking_number\": \"1234\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3/process",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "order",
+            "7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+            "process"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "cancel order",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440002",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"cancel_reason\": \"stock tidak cukup\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3/cancel",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "order",
+            "7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

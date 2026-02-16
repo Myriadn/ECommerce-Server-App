@@ -17,6 +17,8 @@ type Repository struct {
 	ProductImageRepo    ProductImageRepoInterface
 	CartRepo            CartRepoInterface
 	DashboardAdminRepo  DashboardAdminRepoInterface
+	OrderRepo           OrderRepoInterface
+	CustomerRepo        CustomerRepoInterface
 }
 
 // NewRepository creates a new repository instance
@@ -32,5 +34,7 @@ func NewRepository(db *gorm.DB, redisClient *redis.Client, sessionDB *redis.Clie
 		ProductImageRepo:    NewProductImageRepo(db),
 		CartRepo:            NewCartRepo(db),
 		DashboardAdminRepo:  NewDashboardAdminRepo(db),
+		OrderRepo:           NewOrderRepo(db),
+		CustomerRepo:        NewCustomerRepo(db),
 	}
 }

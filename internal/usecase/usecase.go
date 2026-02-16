@@ -20,6 +20,8 @@ type UseCase struct {
 	CartUsecase           CartUsecaseInterface
 	DashboardAdminUseCase DashboardAdminUseCaseInterface
 	PromotionUseCase      *PromotionUseCase
+	OrderUsecase          OrderUsecaseInterface
+	CustomerUsecase CustomerUsecaseInterface
 }
 
 // NewUseCase creates a new use case instance with all dependencies
@@ -36,5 +38,7 @@ func NewUseCase(repo repository.Repository, cfg *utils.Config, db *gorm.DB) UseC
 		CartUsecase:           NewCartUsecase(repo.CartRepo, cfg),
 		DashboardAdminUseCase: NewDashboardAdminUseCase(repo.DashboardAdminRepo),
 		PromotionUseCase:      NewPromotionUseCase(repo),
+		OrderUsecase:          NewOrderUsecase(repo.OrderRepo, cfg),
+		CustomerUsecase: NewCustomerUsecase(repo.CustomerRepo),
 	}
 }

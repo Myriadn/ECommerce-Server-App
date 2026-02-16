@@ -1,0 +1,217 @@
+package usecase
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"project-app-ecommerce-golang-tim-ubuntu/internal/data/entity"
+	"project-app-ecommerce-golang-tim-ubuntu/internal/data/repository"
+	"project-app-ecommerce-golang-tim-ubuntu/internal/dto"
+	"project-app-ecommerce-golang-tim-ubuntu/pkg/utils"
+
+	"github.com/google/uuid"
+	"go.uber.org/zap"
+)
+
+type CustomerUsecase struct {
+	customerRepo repository.CustomerRepoInterface
+}
+
+type CustomerUsecaseInterface interface {
+	AddAddress(ctx context.Context, userID string, req dto.AddressRequest) (*entity.Address, error)
+	GetMyAddresses(ctx context.Context, userID string) ([]dto.AddressResponse, error)
+	SetDefaultAddress(ctx context.Context, userID, addressID string) error
+
+	PreviewCheckout(ctx context.Context, userID string) (*dto.CheckoutPreviewResponse, error)
+	CreateOrder(ctx context.Context, userID string, req dto.CreateOrderRequest) (*entity.Order, error)
+	GetMyOrderHistory(ctx context.Context, userID string) ([]dto.OrderListResponse, error)
+}
+
+func NewCustomerUsecase(repo repository.CustomerRepoInterface) CustomerUsecaseInterface {
+	return &CustomerUsecase{
+		customerRepo: repo,
+	}
+}
+
+func (u *CustomerUsecase) AddAddress(ctx context.Context, userID string, req dto.AddressRequest) (*entity.Address, error) {
+	utils.Info("Adding address in usecase", zap.String("user_id", userID))
+
+	isDef := false
+	if req.IsDefault != nil {
+		isDef = *req.IsDefault
+	}
+
+	address := &entity.Address{
+		BaseModel:     entity.BaseModel{ID: uuid.NewString()},
+		UserID:        userID,
+		Label:         req.Label,
+		RecipientName: req.RecipientName,
+		PhoneNumber:   req.PhoneNumber,
+		FullAddress:   req.FullAddress,
+		City:          req.City,
+		Province:      req.Province,
+		PostalCode:    req.PostalCode,
+		IsDefault:     isDef,
+	}
+
+	if err := u.customerRepo.CreateAddress(ctx, address); err != nil {
+		return nil, err
+	}
+
+	return address, nil
+}
+
+func (u *CustomerUsecase) GetMyAddresses(ctx context.Context, userID string) ([]dto.AddressResponse, error) {
+	addresses, err := u.customerRepo.GetAddressesByUserID(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	var res []dto.AddressResponse
+	for _, a := range addresses {
+		res = append(res, dto.AddressResponse{
+			ID:            a.ID,
+			Label:         a.Label,
+			RecipientName: a.RecipientName,
+			PhoneNumber:   a.PhoneNumber,
+			FullAddress:   a.FullAddress,
+			City:          a.City,
+			IsDefault:     a.IsDefault,
+		})
+	}
+
+	if res == nil {
+		res = make([]dto.AddressResponse, 0)
+	}
+	return res, nil
+}
+
+func (u *CustomerUsecase) SetDefaultAddress(ctx context.Context, userID, addressID string) error {
+	utils.Info("Setting default address in usecase", zap.String("address_id", addressID))
+	return u.customerRepo.SetDefaultAddress(ctx, userID, addressID)
+}
+
+func (u *CustomerUsecase) PreviewCheckout(ctx context.Context, userID string) (*dto.CheckoutPreviewResponse, error) {
+	utils.Debug("Previewing checkout in usecase", zap.String("user_id", userID))
+
+	carts, err := u.customerRepo.GetCartItemsByUserID(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	if len(carts) == 0 {
+		return nil, errors.New("cart is empty")
+	}
+
+	response := &dto.CheckoutPreviewResponse{
+		Items: make([]dto.CartItemResponse, 0),
+	}
+
+	for _, c := range carts {
+		if c.Product == nil {
+			continue
+		}
+
+		subTotal := c.Product.BasePrice * float64(c.Quantity)
+
+		item := dto.CartItemResponse{
+			CartID:      c.ID,
+			VariantID:   c.ProductID, 
+			ProductName: c.Product.Name,
+			Quantity:    c.Quantity,
+			UnitPrice:   c.Product.BasePrice,
+			SubTotal:    subTotal,
+		}
+
+		response.Items = append(response.Items, item)
+		response.TotalItems += c.Quantity
+		response.SubTotal += subTotal
+	}
+
+	response.ShippingCost = 15000
+	response.DiscountAmount = 0
+	response.FinalAmount = response.SubTotal + response.ShippingCost - response.DiscountAmount
+
+	return response, nil
+}
+
+func (u *CustomerUsecase) CreateOrder(ctx context.Context, userID string, req dto.CreateOrderRequest) (*entity.Order, error) {
+	utils.Info("Creating order checkout in usecase", zap.String("user_id", userID))
+
+	preview, err := u.PreviewCheckout(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	orderID := uuid.NewString()
+	orderNumber := "ORD-" + time.Now().Format("20060102") + "-" + orderID[:6]
+
+	var notesPtr *string
+	if req.Notes != "" {
+		notesPtr = &req.Notes
+	}
+	
+	order := &entity.Order{
+		BaseModel:      entity.BaseModel{ID: orderID},
+		OrderNumber:    orderNumber,
+		UserID:         userID,
+		AddressID:      req.AddressID,
+		Subtotal:       preview.SubTotal,
+		ShippingCost:   preview.ShippingCost,
+		DiscountAmount: preview.DiscountAmount,
+		FinalAmount:    preview.FinalAmount,
+		Status:         "Created",
+		PaymentMethod:  req.PaymentMethod,
+		PaymentStatus:  "Unpaid",
+		Notes:          notesPtr,
+	}
+
+	var orderItems []*entity.OrderItem
+	var cartIDs []string
+
+	for _, item := range preview.Items {
+		orderItem := &entity.OrderItem{
+			ID:                  uuid.NewString(),
+			OrderID:             orderID,
+			ProductID:           item.VariantID,
+			ProductNameSnapshot: item.ProductName,
+			SKUSnapshot:         "N/A", 
+			Quantity:            item.Quantity,
+			UnitPrice:           item.UnitPrice,
+			Subtotal:            item.SubTotal,
+		}
+		orderItems = append(orderItems, orderItem)
+		cartIDs = append(cartIDs, item.CartID)
+	}
+
+	if err := u.customerRepo.CreateOrderTransaction(ctx, order, orderItems, cartIDs); err != nil {
+		utils.Error("Transaction failed to create order", zap.Error(err), zap.String("user_id", userID))
+		return nil, err
+	}
+
+	return order, nil
+}
+
+func (u *CustomerUsecase) GetMyOrderHistory(ctx context.Context, userID string) ([]dto.OrderListResponse, error) {
+	orders, err := u.customerRepo.GetCustomerOrders(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+
+	var res []dto.OrderListResponse
+	for _, o := range orders {
+		res = append(res, dto.OrderListResponse{
+			ID:            o.ID,
+			OrderNumber:   o.OrderNumber,
+			PaymentMethod: o.PaymentMethod,
+			FinalAmount:   o.FinalAmount,
+			Status:        o.Status,
+		})
+	}
+
+	if res == nil {
+		res = make([]dto.OrderListResponse, 0)
+	}
+	return res, nil
+}

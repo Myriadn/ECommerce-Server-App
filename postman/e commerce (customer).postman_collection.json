@@ -1,0 +1,237 @@
+{
+  "info": {
+    "_postman_id": "84ddb8a6-46cb-40a7-a963-26b5ed79e5b7",
+    "name": "e commerce (customer)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45274281"
+  },
+  "item": [
+    {
+      "name": "get address",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/addresses",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "addresses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create customer address",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"label\": \"Rumah User\",\r\n    \"recipient_name\": \"John Doe\",\r\n    \"phone_number\": \"081234567890\",\r\n    \"full_address\": \"Jl. Mawar No 12, Kel. Melati\",\r\n    \"city\": \"Jakarta Selatan\",\r\n    \"postal_code\": \"12345\",\r\n    \"is_default\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/addresses",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "addresses"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "set default address",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/addresses/313859be-ee78-48b9-88d3-08b12aa714c4/default",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "addresses",
+            "313859be-ee78-48b9-88d3-08b12aa714c4",
+            "default"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get preview checkout",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/checkout/preview",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "checkout",
+            "preview"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "checkout (create order)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"address_id\": \"313859be-ee78-48b9-88d3-08b12aa714c4\",\r\n    \"payment_method\": \"BCA Virtual Account\",\r\n    \"notes\": \"Tolong packing rapi\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/checkout",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "checkout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "order history",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/orders",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "customer",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

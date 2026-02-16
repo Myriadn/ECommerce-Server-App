@@ -1,0 +1,182 @@
+{
+  "info": {
+    "_postman_id": "e370b6d6-5646-46c7-8034-89b49e49de21",
+    "name": "e commerce (cart-new)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45274281"
+  },
+  "item": [
+    {
+      "name": "create cart",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"product_id\": \"cb804e55-6c14-4df5-b1ff-586af58528fc\",\r\n    \"quantity\": 1000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update cart",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"quantity\": 24\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa/11f958ef-2741-4280-b3d0-f757829fb88a",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "11f958ef-2741-4280-b3d0-f757829fb88a"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get all cart from an user",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete cart",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "550e8400-e29b-41d4-a716-446655440003",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa/11f958ef-2741-4280-b3d0-f757829fb88a",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "cart",
+            "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+            "11f958ef-2741-4280-b3d0-f757829fb88a"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

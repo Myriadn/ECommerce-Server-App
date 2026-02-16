@@ -54,12 +54,14 @@ func Wiring(repo repository.Repository, cfg *utils.Config, db *gorm.DB) *gin.Eng
 	wireAuth(apiV1, repo, cfg, authRepo)
 	wireCategory(apiV1, adaptors, cfg, authRepo)
 	wireProduct(apiV1, adaptors, cfg, authRepo)
-	wireProductVariant(apiV1, adaptors)
-	wireProductImage(apiV1, adaptors)
+	wireProductVariant(apiV1, adaptors, cfg, authRepo)
+	wireProductImage(apiV1, adaptors, cfg, authRepo)
 	wireCart(apiV1, adaptors, cfg, authRepo)
 	wireBanner(apiV1, repo, cfg, authRepo)
 	wirePromotion(apiV1, adaptors, cfg, authRepo)
 	wireDashboardAdmin(apiV1, adaptors, cfg, authRepo)
+	wireOrder(apiV1, adaptors, cfg, authRepo)
+	wireCustomer(apiV1, adaptors, cfg, authRepo)
 
 	utils.Info("Route wiring completed successfully")
 	return router
@@ -114,8 +116,8 @@ func wireCategory(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 		// public routes
 		category.GET("", adaptors.Category.GetAllCategory)
 
-		// admin only
-		category.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM"))
+		// admin and staff only
+		category.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
 		{
 			category.POST("", adaptors.Category.CreateCategory)
 			category.PUT("/:id", adaptors.Category.UpdateCategory)
@@ -134,15 +136,21 @@ func wireProduct(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.C
 	{
 		// public routes
 		product.GET("", adaptors.Product.GetAllProduct)
-		product.POST("", adaptors.Product.CreateProduct)
 		product.GET("/:id", adaptors.Product.GetProductByID)
-		product.PUT("/:id", adaptors.Product.UpdateProduct)
+
+		// admin and staff only
+		product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
+		{
+			product.POST("", adaptors.Product.CreateProduct)
+			product.PUT("/:id", adaptors.Product.UpdateProduct)
+		}
 
 		// admin only
 		product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM"))
 		{
 			product.DELETE("/:id", adaptors.Product.DeleteProduct)
 		}
+
 	}
 
 	utils.Info("Product endpoint wired successfully",
@@ -151,10 +159,12 @@ func wireProduct(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.C
 }
 
 // wireProduct wires product variant management endpoints
-func wireProductVariant(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
+func wireProductVariant(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
 	product := router.Group("/product/:id/variant")
+
+	// admin and staff only
+	product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
 	{
-		// public routes
 		product.GET("", adaptors.ProductVariant.GetAllProductVariant)
 		product.POST("", adaptors.ProductVariant.CreateProductVariant)
 		product.DELETE("/:productVariantId", adaptors.ProductVariant.DeleteProductVariant)
@@ -166,10 +176,12 @@ func wireProductVariant(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
 }
 
 // wireProduct wires product image management endpoints
-func wireProductImage(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
+func wireProductImage(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
 	product := router.Group("/product/:id/image")
+
+	// admin and staff only
+	product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
 	{
-		// public routes
 		product.GET("", adaptors.ProductImage.GetAllProductImage)
 		product.POST("", adaptors.ProductImage.CreateProductImage)
 		product.DELETE("/:productImageId", adaptors.ProductImage.DeleteProductImage)
@@ -182,21 +194,68 @@ func wireProductImage(router *gin.RouterGroup, adaptors adaptor.Adaptor) {
 
 // wireCart wires cart management endpoints
 func wireCart(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
-	product := router.Group("/cart")
+	cart := router.Group("/cart/:userId")
 	{
-		// admin only
-		product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF", "CUST"))
+		// customer only with id customer
+		cart.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("CUST"))
 		{
-			product.GET("", adaptors.Cart.GetAllCart)
-			product.POST("", adaptors.Cart.CreateCart)
-			product.PUT("/:id", adaptors.Cart.UpdateCart)
-			product.DELETE("/:id", adaptors.Cart.DeleteCart)
+			cart.GET("", adaptors.Cart.GetAllCart)
+			cart.POST("", adaptors.Cart.CreateCart)
+			cart.PUT("/:id", adaptors.Cart.UpdateCart)
+			cart.DELETE("/:id", adaptors.Cart.DeleteCart)
 		}
 	}
 
 	utils.Info("Product endpoint wired successfully",
 		zap.Int("total_routes", 4),
-		zap.String("base_path", "/api/v1/cart"))
+		zap.String("base_path", "/api/v1/cart/:userId"))
+}
+
+// wireOrder wires order management endpoints
+func wireOrder(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	order := router.Group("/order")
+	{
+		// admin and staff only
+		order.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
+		{
+			order.GET("", adaptors.OrderHandler.GetAllOrder)
+			order.GET("/:id", adaptors.OrderHandler.GetOrderDetail)
+			order.PUT("/:id/process", adaptors.OrderHandler.ProcessOrder)
+			order.PUT("/:id/cancel", adaptors.OrderHandler.CancelOrder)
+		}
+	}
+
+	utils.Info("Order endpoint wired successfully",
+		zap.Int("total_routes", 4),
+		zap.String("base_path", "/api/v1/order"))
+}
+
+// wireCustomer wires customer order management endpoints
+func wireCustomer(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
+	
+	customerGroup := router.Group("/customer")
+	
+	// Routing sesuai dengan pola /customer/:userId/...
+	userCustomer := customerGroup.Group("/:userId")
+	{
+		// Wajib Login & Role Customer
+		userCustomer.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("CUST"))
+		{
+			// addresses
+			userCustomer.GET("/addresses", adaptors.CustomerHandler.GetMyAddresses)
+			userCustomer.POST("/addresses", adaptors.CustomerHandler.AddAddress)
+			userCustomer.PUT("/addresses/:id/default", adaptors.CustomerHandler.SetDefaultAddress)
+
+			// checkout and order
+			userCustomer.GET("/checkout/preview", adaptors.CustomerHandler.PreviewCheckout)
+			userCustomer.POST("/checkout", adaptors.CustomerHandler.CreateOrder)
+			userCustomer.GET("/orders", adaptors.CustomerHandler.GetMyOrderHistory)
+		}
+	}
+
+	utils.Info("Customer endpoint wired successfully",
+		zap.Int("total_routes", 6),
+		zap.String("base_path", "/api/v1/customer/:userId"))
 }
 
 func wireBanner(router *gin.RouterGroup, repo repository.Repository, cfg *utils.Config, authRepo *repository.AuthRepository) {
