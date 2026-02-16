@@ -48,4 +48,5 @@ jobs:
           script: |
             cd ~/app && \
             chmod +x e-commerce-app && \
-            (nohup ./e-commerce-app > app.log 2>&1 &) && disown
+            nohup ./e-commerce-app > app.log 2>&1 < /dev/null &
+            sleep 1
