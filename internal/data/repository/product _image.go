@@ -15,7 +15,7 @@ type ProductImageRepo struct {
 }
 
 type ProductImageRepoInterface interface {
-	GetAllProductImage(ctx context.Context) ([]*entity.ProductImage, error)
+	GetAllProductImage(ctx context.Context, productId string) ([]*entity.ProductImage, error)
 	CreateProductImage(ctx context.Context, productImage *entity.ProductImage) error
 	DeleteProductImage(ctx context.Context, id string) error
 }
@@ -26,10 +26,10 @@ func NewProductImageRepo(db *gorm.DB) ProductImageRepoInterface {
 	}
 }
 
-func (r *ProductImageRepo) GetAllProductImage(ctx context.Context) ([]*entity.ProductImage, error) {
+func (r *ProductImageRepo) GetAllProductImage(ctx context.Context, productId string) ([]*entity.ProductImage, error) {
 	var images []*entity.ProductImage
 
-	result := r.db.WithContext(ctx).Model(&entity.ProductImage{}).Find(&images)
+	result := r.db.WithContext(ctx).Model(&entity.ProductImage{}).Where("product_id = ?", productId).Find(&images)
 
 	if result.Error != nil {
 		utils.Error("Failed to fetch product image list", zap.Error(result.Error))

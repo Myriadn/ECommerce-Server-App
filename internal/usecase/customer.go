@@ -21,7 +21,9 @@ type CustomerUsecase struct {
 type CustomerUsecaseInterface interface {
 	AddAddress(ctx context.Context, userID string, req dto.AddressRequest) (*entity.Address, error)
 	GetMyAddresses(ctx context.Context, userID string) ([]dto.AddressResponse, error)
+	UpdateAddress(ctx context.Context, userID, addressID string, req dto.AddressUpdate) (*entity.Address, error)
 	SetDefaultAddress(ctx context.Context, userID, addressID string) error
+	DeleteAddress(ctx context.Context, userID, addressID string) error
 
 	PreviewCheckout(ctx context.Context, userID string) (*dto.CheckoutPreviewResponse, error)
 	CreateOrder(ctx context.Context, userID string, req dto.CreateOrderRequest) (*entity.Order, error)
@@ -87,9 +89,92 @@ func (u *CustomerUsecase) GetMyAddresses(ctx context.Context, userID string) ([]
 	return res, nil
 }
 
+func (u *CustomerUsecase) UpdateAddress(ctx context.Context, userID, addressID string, req dto.AddressUpdate) (*entity.Address, error) {
+	utils.Info("Updating address in usecase",
+		zap.String("address_id", addressID),
+		zap.String("user_id", userID))
+
+	existingAddress, err := u.customerRepo.GetAddressByIDAndUserID(ctx, userID, addressID)
+	if err != nil {
+		return nil, err
+	}
+
+	updateData := make(map[string]interface{})
+
+	if req.Label != "" {
+		updateData["label"] = req.Label
+	}
+
+	if req.RecipientName != "" {
+		updateData["recipient_name"] = req.RecipientName
+	}
+
+	if req.PhoneNumber != "" {
+		updateData["phone_number"] = req.PhoneNumber
+	}
+
+	if req.City != "" {
+		updateData["city"] = req.City
+	}
+
+	if req.Province != "" {
+		updateData["province"] = req.Province
+	}
+
+	if req.PostalCode != "" {
+		updateData["postal_code"] = req.PostalCode
+	}
+
+	if req.FullAddress != "" {
+		updateData["full_address"] = req.FullAddress
+	}
+
+	setAsDefault := false
+	if req.IsDefault != nil {
+		updateData["is_default"] = *req.IsDefault
+		if *req.IsDefault == true {
+			setAsDefault = true
+		}
+	}
+
+	if len(updateData) == 0 {
+		utils.Debug("No updates to perform", zap.String("address_id", addressID))
+		return existingAddress, nil
+	}
+
+	if err := u.customerRepo.UpdateAddress(ctx, userID, addressID, updateData); err != nil {
+		return nil, err
+	}
+
+	if setAsDefault {
+		_ = u.customerRepo.SetDefaultAddress(ctx, userID, addressID)
+	}
+
+	updatedAddress, err := u.customerRepo.GetAddressByIDAndUserID(ctx, userID, addressID)
+	if err != nil {
+		utils.Warn("Address updated but failed to fetch detail", zap.Error(err))
+		return nil, err
+	}
+
+	return updatedAddress, nil
+}
+
 func (u *CustomerUsecase) SetDefaultAddress(ctx context.Context, userID, addressID string) error {
 	utils.Info("Setting default address in usecase", zap.String("address_id", addressID))
 	return u.customerRepo.SetDefaultAddress(ctx, userID, addressID)
+}
+
+func (u *CustomerUsecase) DeleteAddress(ctx context.Context, userID, addressID string) error {
+	utils.Info("Deleting address in usecase",
+		zap.String("address_id", addressID))
+
+	if err := u.customerRepo.DeleteAddress(ctx, userID, addressID); err != nil {
+		return err
+	}
+
+	utils.Info("Address deleted successfully",
+		zap.String("address_id", addressID))
+	return nil
 }
 
 func (u *CustomerUsecase) PreviewCheckout(ctx context.Context, userID string) (*dto.CheckoutPreviewResponse, error) {

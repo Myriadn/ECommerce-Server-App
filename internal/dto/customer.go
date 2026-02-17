@@ -11,6 +11,17 @@ type AddressRequest struct {
 	IsDefault     *bool  `json:"is_default"`
 }
 
+type AddressUpdate struct {
+	Label         string `json:"label"`
+	RecipientName string `json:"recipient_name"`
+	PhoneNumber   string `json:"phone_number"`
+	City          string `json:"city"`
+	Province      string `json:"province"`
+	PostalCode    string `json:"postal_code"`
+	FullAddress   string `json:"full_address"`
+	IsDefault     *bool  `json:"is_default"`
+}
+
 type AddressResponse struct {
 	ID            string `json:"id"`
 	Label         string `json:"label"`

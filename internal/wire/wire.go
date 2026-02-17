@@ -162,10 +162,12 @@ func wireProduct(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.C
 func wireProductVariant(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
 	product := router.Group("/product/:id/variant")
 
+	// public routes
+	product.GET("", adaptors.ProductVariant.GetAllProductVariant)
+
 	// admin and staff only
 	product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
 	{
-		product.GET("", adaptors.ProductVariant.GetAllProductVariant)
 		product.POST("", adaptors.ProductVariant.CreateProductVariant)
 		product.DELETE("/:productVariantId", adaptors.ProductVariant.DeleteProductVariant)
 	}
@@ -179,10 +181,12 @@ func wireProductVariant(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *
 func wireProductImage(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.Config, authRepo *repository.AuthRepository) {
 	product := router.Group("/product/:id/image")
 
+	// public routes
+	product.GET("", adaptors.ProductImage.GetAllProductImage)
+	
 	// admin and staff only
 	product.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("ADM", "STF"))
 	{
-		product.GET("", adaptors.ProductImage.GetAllProductImage)
 		product.POST("", adaptors.ProductImage.CreateProductImage)
 		product.DELETE("/:productImageId", adaptors.ProductImage.DeleteProductImage)
 	}
@@ -235,16 +239,17 @@ func wireCustomer(router *gin.RouterGroup, adaptors adaptor.Adaptor, cfg *utils.
 	
 	customerGroup := router.Group("/customer")
 	
-	// Routing sesuai dengan pola /customer/:userId/...
 	userCustomer := customerGroup.Group("/:userId")
 	{
-		// Wajib Login & Role Customer
+		// cust only
 		userCustomer.Use(middleware.Auth(cfg, authRepo), middleware.RequireRole("CUST"))
 		{
 			// addresses
 			userCustomer.GET("/addresses", adaptors.CustomerHandler.GetMyAddresses)
 			userCustomer.POST("/addresses", adaptors.CustomerHandler.AddAddress)
+			userCustomer.PUT("/addresses/:id", adaptors.CustomerHandler.UpdateAddress)
 			userCustomer.PUT("/addresses/:id/default", adaptors.CustomerHandler.SetDefaultAddress)
+			userCustomer.DELETE("/addresses/:id", adaptors.CustomerHandler.DeleteAddress)
 
 			// checkout and order
 			userCustomer.GET("/checkout/preview", adaptors.CustomerHandler.PreviewCheckout)

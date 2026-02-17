@@ -81,6 +81,42 @@ func (h *CustomerHandler) AddAddress(c *gin.Context) {
 	utils.SuccessResponse(c, http.StatusCreated, "Address added successfully", address)
 }
 
+func (h *CustomerHandler) UpdateAddress(c *gin.Context) {
+	userID, ok := h.validateUserAccess(c)
+	if !ok { return }
+
+	addressID := c.Param("id")
+
+	var req dto.AddressUpdate
+	if err := c.ShouldBindJSON(&req); err != nil {
+		utils.ErrorResponse(c, http.StatusBadRequest, "Invalid request body", gin.H{"error": err.Error()})
+		return
+	}
+
+	address, err := h.customerUsecase.UpdateAddress(c.Request.Context(), userID, addressID, req)
+	if err != nil {
+		if err.Error() == "address not found or unauthorized" {
+			utils.ErrorResponse(c, http.StatusNotFound, err.Error(), nil)
+			return
+		}
+		utils.ErrorResponse(c, http.StatusInternalServerError, "Failed to update address", nil)
+		return
+	}
+
+	response := dto.AddressResponse{
+		ID: address.ID,
+		Label: address.Label,
+		RecipientName: address.RecipientName,
+		PhoneNumber: address.PhoneNumber,
+		FullAddress: address.FullAddress,
+		City: address.City,
+		IsDefault: address.IsDefault,
+	}
+
+	utils.SuccessResponse(c, http.StatusOK, "Address updated successfully", response)
+
+}
+
 func (h *CustomerHandler) SetDefaultAddress(c *gin.Context) {
 	userID, ok := h.validateUserAccess(c)
 	if !ok { return }
@@ -94,6 +130,25 @@ func (h *CustomerHandler) SetDefaultAddress(c *gin.Context) {
 	}
 
 	utils.SuccessResponse(c, http.StatusOK, "Default address set successfully", nil)
+}
+
+func (h *CustomerHandler) DeleteAddress(c *gin.Context) {
+	userID, ok := h.validateUserAccess(c)
+	if !ok { return }
+
+	addressID := c.Param("id")
+
+	err := h.customerUsecase.DeleteAddress(c.Request.Context(), userID, addressID)
+	if err != nil {
+		if err.Error() == "address not found or unauthorized" {
+			utils.ErrorResponse(c, http.StatusNotFound, err.Error(), nil)
+			return
+		}
+		utils.ErrorResponse(c, http.StatusInternalServerError, "Failed to delete address", nil)
+		return
+	}
+
+	utils.SuccessResponse(c, http.StatusOK, "Address deleted successfully", nil)
 }
 
 func (h *CustomerHandler) PreviewCheckout(c *gin.Context) {

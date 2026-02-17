@@ -21,13 +21,15 @@ func NewProductImageHandler(productImageUsecase usecase.ProductImageUsecaseInter
 }
 
 func (h *ProductImageHandler) GetAllProductImage(c *gin.Context) {
+	productId := c.Param("id")
+
 	utils.Debug("Get all product image endpoint called",
 		zap.String("method", c.Request.Method),
 		zap.String("path", c.Request.URL.Path),
 		zap.String("query", c.Request.URL.RawQuery),
 		zap.String("client_ip", c.ClientIP()))
 
-	result, err := h.productImageUsecase.GetAllProductImage(c.Request.Context())
+	result, err := h.productImageUsecase.GetAllProductImage(c.Request.Context(), productId)
 	if err != nil {
 		utils.Error("Failed to get product image list",
 			zap.Error(err))

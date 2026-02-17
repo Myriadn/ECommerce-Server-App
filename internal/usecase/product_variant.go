@@ -17,7 +17,7 @@ type ProductVariantUsecase struct {
 }
 
 type ProductVariantUsecaseInterface interface {
-	GetAllProductVariant(ctx context.Context) ([]dto.ProductVariantResponse, error)
+	GetAllProductVariant(ctx context.Context, productId string) ([]dto.ProductVariantResponse, error)
 	CreateProductVariant(ctx context.Context, productId string, req dto.ProductVariantCreate) (*entity.ProductVariant, error)
 	DeleteProductVariant(ctx context.Context, id string) error
 }
@@ -29,10 +29,10 @@ func NewProductVariantUsecase(repo repository.ProductVariantRepoInterface, confi
 	}
 }
 
-func (u *ProductVariantUsecase) GetAllProductVariant(ctx context.Context) ([]dto.ProductVariantResponse, error) {
+func (u *ProductVariantUsecase) GetAllProductVariant(ctx context.Context, productId string) ([]dto.ProductVariantResponse, error) {
 	utils.Debug("Getting all product variant in usecase")
 
-	productVariantList, err := u.productVariantRepo.GetAllProductVariant(ctx)
+	productVariantList, err := u.productVariantRepo.GetAllProductVariant(ctx, productId)
 	if err != nil {
 		return nil, err
 	}

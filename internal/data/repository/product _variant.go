@@ -15,7 +15,7 @@ type ProductVariantRepo struct {
 }
 
 type ProductVariantRepoInterface interface {
-	GetAllProductVariant(ctx context.Context) ([]*entity.ProductVariant, error)
+	GetAllProductVariant(ctx context.Context, productId string) ([]*entity.ProductVariant, error)
 	CreateProductVariant(ctx context.Context, productVariant *entity.ProductVariant) error
 	DeleteProductVariant(ctx context.Context, id string) error
 }
@@ -26,10 +26,10 @@ func NewProductVariantRepo(db *gorm.DB) ProductVariantRepoInterface {
 	}
 }
 
-func (r *ProductVariantRepo) GetAllProductVariant(ctx context.Context) ([]*entity.ProductVariant, error) {
+func (r *ProductVariantRepo) GetAllProductVariant(ctx context.Context, productId string) ([]*entity.ProductVariant, error) {
 	var products []*entity.ProductVariant
 
-	result := r.db.WithContext(ctx).Model(&entity.ProductVariant{}).Find(&products)
+	result := r.db.WithContext(ctx).Model(&entity.ProductVariant{}).Where("product_id = ?", productId).Find(&products)
 
 	if result.Error != nil {
 		utils.Error("Failed to fetch product variant list", zap.Error(result.Error))

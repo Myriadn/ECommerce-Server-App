@@ -21,13 +21,15 @@ func NewProductVariantHandler(productVariantUsecase usecase.ProductVariantUsecas
 }
 
 func (h *ProductVariantHandler) GetAllProductVariant(c *gin.Context) {
+	productId := c.Param("id")
+
 	utils.Debug("Get all product variant endpoint called",
 		zap.String("method", c.Request.Method),
 		zap.String("path", c.Request.URL.Path),
 		zap.String("query", c.Request.URL.RawQuery),
 		zap.String("client_ip", c.ClientIP()))
 
-	result, err := h.productVariantUsecase.GetAllProductVariant(c.Request.Context())
+	result, err := h.productVariantUsecase.GetAllProductVariant(c.Request.Context(), productId)
 	if err != nil {
 		utils.Error("Failed to get product variant list",
 			zap.Error(err))

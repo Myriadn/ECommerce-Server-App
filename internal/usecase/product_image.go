@@ -17,7 +17,7 @@ type ProductImageUsecase struct {
 }
 
 type ProductImageUsecaseInterface interface {
-	GetAllProductImage(ctx context.Context) ([]dto.ProductImageResponse, error)
+	GetAllProductImage(ctx context.Context, productId string) ([]dto.ProductImageResponse, error)
 	CreateProductImage(ctx context.Context, productId string, req dto.ProductImageCreate) (*entity.ProductImage, error)
 	DeleteProductImage(ctx context.Context, id string) error
 }
@@ -29,10 +29,10 @@ func NewProductImageUsecase(repo repository.ProductImageRepoInterface, config *u
 	}
 }
 
-func (u *ProductImageUsecase) GetAllProductImage(ctx context.Context) ([]dto.ProductImageResponse, error) {
+func (u *ProductImageUsecase) GetAllProductImage(ctx context.Context, productId string) ([]dto.ProductImageResponse, error) {
 	utils.Debug("Getting all product image in usecase")
 
-	productImageList, err := u.productImageRepo.GetAllProductImage(ctx)
+	productImageList, err := u.productImageRepo.GetAllProductImage(ctx, productId)
 	if err != nil {
 		return nil, err
 	}
