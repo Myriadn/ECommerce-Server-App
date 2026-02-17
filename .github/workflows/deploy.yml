@@ -4,8 +4,10 @@ on:
   push:
     branches: [master]
     paths:
-      - "*.go"
+      - "**/*.go"
       - "go.mod"
+      - "go.sum"
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
