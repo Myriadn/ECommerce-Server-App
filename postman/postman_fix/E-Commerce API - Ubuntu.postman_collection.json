@@ -1,0 +1,4011 @@
+{
+  "info": {
+    "_postman_id": "3a046cfc-be90-45ab-b120-c5a9c6123847",
+    "name": "E-Commerce API - Ubuntu",
+    "description": "Complete API collection for Staff Management and Dashboard Admin endpoints including CRUD operations, sorting, pagination, and filtering. Import this file to Postman and set the role IDs in collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "43384067"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Check if the service is healthy and running"
+          },
+          "response": []
+        },
+        {
+          "name": "Ping",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ping",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "ping"
+              ]
+            },
+            "description": "Simple ping endpoint to test connectivity"
+          },
+          "response": []
+        }
+      ],
+      "description": "Health check endpoints to verify service availability"
+    },
+    {
+      "name": "Test Protected Routes",
+      "item": [
+        {
+          "name": "Access Protected Route - Valid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Test accessing protected route with valid token"
+          },
+          "response": []
+        },
+        {
+          "name": "Access Protected Route - No Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Test accessing protected route without token. Should return 401."
+          },
+          "response": []
+        },
+        {
+          "name": "Access Protected Route - Invalid Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid.token.here",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Test accessing protected route with invalid token. Should return 401."
+          },
+          "response": []
+        }
+      ],
+      "description": "Test authentication middleware with various token scenarios"
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "1. Register New User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"access_token\", jsonData.data.access_token);",
+                  "    pm.environment.set(\"refresh_token\", jsonData.data.refresh_token);",
+                  "    pm.environment.set(\"user_id\", jsonData.data.user.id);",
+                  "    pm.environment.set(\"user_email\", jsonData.data.user.email);",
+                  "    console.log(\"Access Token:\", jsonData.data.access_token);",
+                  "    console.log(\"User ID:\", jsonData.data.user.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            },
+            "description": "Register a new customer account. Automatically assigns CUST role."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"access_token\", jsonData.data.access_token);",
+                  "    pm.environment.set(\"refresh_token\", jsonData.data.refresh_token);",
+                  "    pm.environment.set(\"user_id\", jsonData.data.user.id);",
+                  "    pm.environment.set(\"user_email\", jsonData.data.user.email);",
+                  "    pm.environment.set(\"role_code\", jsonData.data.user.role.code);",
+                  "    console.log(\"Login successful\");",
+                  "    console.log(\"Role:\", jsonData.data.user.role.name);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@ecommerce.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login with email and password. Returns access token and refresh token.\n\nDefault accounts:\n- admin@ecommerce.com / password123 (Admin)\n- staff@ecommerce.com / password123 (Staff)"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Login - Invalid Credentials",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@ecommerce.com\",\n    \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Test login with invalid credentials. Should return 401 Unauthorized."
+          },
+          "response": []
+        },
+        {
+          "name": "4. Check Email Availability",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"test@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/check-email",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "check-email"
+              ]
+            },
+            "description": "Check if email is already registered. Returns {exists: true/false}"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"access_token\", jsonData.data.access_token);",
+                  "    console.log(\"Token refreshed successfully\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refresh_token\": \"{{refresh_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
+            },
+            "description": "Get new access token using refresh token. Refresh token remains the same."
+          },
+          "response": []
+        },
+        {
+          "name": "6. Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.environment.unset(\"access_token\");",
+                  "    pm.environment.unset(\"refresh_token\");",
+                  "    console.log(\"Logged out successfully\");",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Logout user and invalidate current session. Requires authentication."
+          },
+          "response": []
+        },
+        {
+          "name": "7. Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@ecommerce.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/forgot-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "forgot-password"
+              ]
+            },
+            "description": "Request password reset token. Token will be logged in server console (check logs/app.log)."
+          },
+          "response": []
+        },
+        {
+          "name": "8. Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"token\": \"your-reset-token-from-logs\",\n    \"new_password\": \"newpassword123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/reset-password",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "reset-password"
+              ]
+            },
+            "description": "Reset password using token from forgot-password request. Copy token from server logs."
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication endpoints for user registration, login, logout, token management, and password reset"
+    },
+    {
+      "name": "Dashboard Admin",
+      "item": [
+        {
+          "name": "Master",
+          "item": [
+            {
+              "name": "Get Dashboard Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/summary?start_date=2024-01-01&end_date=2024-12-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "summary"
+                  ],
+                  "query": [
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01",
+                      "description": "Start date in YYYY-MM-DD format (optional, default: 30 days ago)"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-12-31",
+                      "description": "End date in YYYY-MM-DD format (optional, default: today)"
+                    }
+                  ]
+                },
+                "description": "Get overall dashboard statistics for admin including total orders, revenue, customers, and products"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Daily Sales Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/daily-sales?date=2024-01-15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "daily-sales"
+                  ],
+                  "query": [
+                    {
+                      "key": "date",
+                      "value": "2024-01-15",
+                      "description": "Date in YYYY-MM-DD format (optional, default: today)"
+                    }
+                  ]
+                },
+                "description": "Get sales summary for a specific date including total sales, orders count, and average order value"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Monthly Sales Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/monthly-sales?year=2024&month=1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "monthly-sales"
+                  ],
+                  "query": [
+                    {
+                      "key": "year",
+                      "value": "2024",
+                      "description": "Year (optional, default: current year)"
+                    },
+                    {
+                      "key": "month",
+                      "value": "1",
+                      "description": "Month 1-12 (optional, default: current month)"
+                    }
+                  ]
+                },
+                "description": "Get sales summary for a specific month with daily breakdown"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Total Revenue",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/revenue?start_date=2024-01-01&end_date=2024-12-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "revenue"
+                  ],
+                  "query": [
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01",
+                      "description": "Start date in YYYY-MM-DD format (optional, default: 30 days ago)"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-12-31",
+                      "description": "End date in YYYY-MM-DD format (optional, default: today)"
+                    }
+                  ]
+                },
+                "description": "Get revenue statistics for a date range including total revenue, paid orders, and average order value"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Best Selling Products",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/best-selling?limit=10",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "best-selling"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "description": "Number of products to return (1-100, default: 10)"
+                    }
+                  ]
+                },
+                "description": "Get top selling products with statistics including product name, total sold, and revenue"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Monthly Revenue Summary",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/monthly-revenue?year=2024",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "monthly-revenue"
+                  ],
+                  "query": [
+                    {
+                      "key": "year",
+                      "value": "2024",
+                      "description": "Year (optional, default: current year)"
+                    }
+                  ]
+                },
+                "description": "Get revenue summary for each month in a year with monthly breakdown"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Order Status Count",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/order-status?start_date=2024-01-01&end_date=2024-12-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "order-status"
+                  ],
+                  "query": [
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01",
+                      "description": "Start date in YYYY-MM-DD format (optional, default: 30 days ago)"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-12-31",
+                      "description": "End date in YYYY-MM-DD format (optional, default: today)"
+                    }
+                  ]
+                },
+                "description": "Get count of orders by status (pending, paid, shipped, completed, cancelled)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Recent Orders",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/recent-orders?limit=10",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "recent-orders"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "description": "Number of recent orders to return (1-100, default: 10)"
+                    }
+                  ]
+                },
+                "description": "Get list of recent orders with order details, customer info, and status"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Export Dashboard",
+          "item": [
+            {
+              "name": "Export CSV - Default (Last 30 Days)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv",
+                      "description": "Export format: csv or excel"
+                    }
+                  ]
+                },
+                "description": "Export dashboard data to CSV format with default date range (last 30 days)"
+              },
+              "response": []
+            },
+            {
+              "name": "Export Excel - Default (Last 30 Days)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=excel",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "excel",
+                      "description": "Export format: csv or excel"
+                    }
+                  ]
+                },
+                "description": "Export dashboard data to Excel format (.xlsx) with default date range (last 30 days)"
+              },
+              "response": []
+            },
+            {
+              "name": "Export CSV - Custom Date Range",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date=2024-01-01&end_date=2024-01-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv",
+                      "description": "Export format"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01",
+                      "description": "Start date (YYYY-MM-DD)"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-01-31",
+                      "description": "End date (YYYY-MM-DD)"
+                    }
+                  ]
+                },
+                "description": "Export dashboard data to CSV with custom date range (January 2024)"
+              },
+              "response": []
+            },
+            {
+              "name": "Export Excel - Custom Date Range",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=excel&start_date=2024-01-01&end_date=2024-12-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "excel",
+                      "description": "Export format"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01",
+                      "description": "Start date (YYYY-MM-DD)"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-12-31",
+                      "description": "End date (YYYY-MM-DD)"
+                    }
+                  ]
+                },
+                "description": "Export dashboard data to Excel with custom date range (Full year 2024)"
+              },
+              "response": []
+            },
+            {
+              "name": "Export Excel - Quarterly Report Q1 2024",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=excel&start_date=2024-01-01&end_date=2024-03-31",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "excel"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-03-31"
+                    }
+                  ]
+                },
+                "description": "Export quarterly report for Q1 2024 in Excel format"
+              },
+              "response": []
+            },
+            {
+              "name": "Export CSV - Monthly Report",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date={{current_month_start}}&end_date={{current_month_end}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "{{current_month_start}}"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "{{current_month_end}}"
+                    }
+                  ]
+                },
+                "description": "Export current month report using environment variables"
+              },
+              "response": []
+            }
+          ],
+          "description": "Dashboard export endpoints with various date ranges and formats"
+        },
+        {
+          "name": "Error Cases",
+          "item": [
+            {
+              "name": "Error - Missing Format Parameter",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ]
+                },
+                "description": "Test error handling when format parameter is missing. Expected: 400 Bad Request"
+              },
+              "response": []
+            },
+            {
+              "name": "Error - Invalid Format",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=pdf",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "pdf",
+                      "description": "Invalid format"
+                    }
+                  ]
+                },
+                "description": "Test error handling for invalid format. Expected: 400 Bad Request"
+              },
+              "response": []
+            },
+            {
+              "name": "Error - Invalid Date Format",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date=01-01-2024&end_date=31-01-2024",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "01-01-2024",
+                      "description": "Wrong format (should be YYYY-MM-DD)"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "31-01-2024",
+                      "description": "Wrong format (should be YYYY-MM-DD)"
+                    }
+                  ]
+                },
+                "description": "Test error handling for invalid date format. Expected: 400 Bad Request"
+              },
+              "response": []
+            },
+            {
+              "name": "Error - Invalid Date Range",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv&start_date=2024-12-31&end_date=2024-01-01",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "2024-12-31",
+                      "description": "Start date after end date"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-01-01",
+                      "description": "End date before start date"
+                    }
+                  ]
+                },
+                "description": "Test error handling for invalid date range (start > end). Expected: 400 Bad Request"
+              },
+              "response": []
+            },
+            {
+              "name": "Error - Unauthorized (No Token)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv"
+                    }
+                  ]
+                },
+                "description": "Test authentication requirement. Expected: 401 Unauthorized"
+              },
+              "response": []
+            },
+            {
+              "name": "Error - Forbidden (Non-Admin User)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{customer_token}}",
+                    "description": "Using customer token instead of admin",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/admin/dashboard/export?format=csv",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "admin",
+                    "dashboard",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv"
+                    }
+                  ]
+                },
+                "description": "Test authorization requirement (admin role). Expected: 403 Forbidden"
+              },
+              "response": []
+            }
+          ],
+          "description": "Error handling test cases"
+        },
+        {
+          "name": "Demo Server (Standalone)",
+          "item": [
+            {
+              "name": "Demo - Export CSV",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/export?format=csv",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "csv"
+                    }
+                  ]
+                },
+                "description": "Export CSV using standalone demo server (no authentication required)"
+              },
+              "response": []
+            },
+            {
+              "name": "Demo - Export Excel",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/export?format=excel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "excel"
+                    }
+                  ]
+                },
+                "description": "Export Excel using standalone demo server (no authentication required)"
+              },
+              "response": []
+            },
+            {
+              "name": "Demo - Export with Custom Date",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/export?format=excel&start_date=2024-01-01&end_date=2024-01-31",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "format",
+                      "value": "excel"
+                    },
+                    {
+                      "key": "start_date",
+                      "value": "2024-01-01"
+                    },
+                    {
+                      "key": "end_date",
+                      "value": "2024-01-31"
+                    }
+                  ]
+                },
+                "description": "Export with custom date range using demo server"
+              },
+              "response": []
+            },
+            {
+              "name": "Demo - Home Page",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    ""
+                  ]
+                },
+                "description": "Access demo server home page with documentation"
+              },
+              "response": []
+            }
+          ],
+          "description": "Test endpoints for standalone demo server (cmd/export-demo/main.go)"
+        }
+      ],
+      "description": "Dashboard Admin endpoints for getting various statistics and analytics data including sales, revenue, products, and orders"
+    },
+    {
+      "name": "Staff Management",
+      "item": [
+        {
+          "name": "Create Staff - Admin Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.id) {",
+                  "        pm.collectionVariables.set(\"admin_staff_id\", jsonData.data.id);",
+                  "        console.log(\"Admin Staff ID saved: \" + jsonData.data.id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Admin User\",\n    \"email\": \"admin.user@example.com\",\n    \"role_id\": \"{{admin_role_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ]
+            },
+            "description": "Create staff with admin role"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Staff - Staff Role",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.data && jsonData.data.id) {",
+                  "        pm.collectionVariables.set(\"staff_id\", jsonData.data.id);",
+                  "        console.log(\"Staff ID saved: \" + jsonData.data.id);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Staff User\",\n    \"email\": \"staff.user@example.com\",\n    \"role_id\": \"{{staff_role_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ]
+            },
+            "description": "Create staff with staff role"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - With Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?page=1&limit=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Items per page"
+                }
+              ]
+            },
+            "description": "Get staff list with custom pagination"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Name Ascending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=name_asc&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "name_asc",
+                  "description": "Sort by name ascending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by name in ascending order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Name Descending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=name_desc&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "name_desc",
+                  "description": "Sort by name descending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by name in descending order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Email Ascending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=email_asc&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "email_asc",
+                  "description": "Sort by email ascending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by email in ascending order"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Created Date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=created_at_desc&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "created_at_desc",
+                  "description": "Sort by created date descending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by creation date (newest first)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Sort by Last Login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?sort_by=last_login_desc&limit=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "sort_by",
+                  "value": "last_login_desc",
+                  "description": "Sort by last login descending"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get staff list sorted by last login date"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Search by Name or Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?search=john",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "john",
+                  "description": "Search keyword for name or email"
+                }
+              ]
+            },
+            "description": "Search staff by name or email containing the keyword"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Status Active",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?status=active",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "Filter by active status"
+                }
+              ]
+            },
+            "description": "Get only active staff members"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Status Inactive",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?status=inactive",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "inactive",
+                  "description": "Filter by inactive status"
+                }
+              ]
+            },
+            "description": "Get only inactive staff members"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Admin Role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?value=admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "admin",
+                  "description": "Filter by role name"
+                }
+              ]
+            },
+            "description": "Get staff members with admin role"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Filter by Staff Role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?value=staff",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "value",
+                  "value": "staff",
+                  "description": "Filter by role name"
+                }
+              ]
+            },
+            "description": "Get staff members with staff role"
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Staff - Combined Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff?page=1&limit=10&sort_by=name_asc&search=john&status=active&value=admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Items per page"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "name_asc",
+                  "description": "Sort order"
+                },
+                {
+                  "key": "search",
+                  "value": "john",
+                  "description": "Search keyword"
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "Active status filter"
+                },
+                {
+                  "key": "value",
+                  "value": "admin",
+                  "description": "Role filter"
+                }
+              ]
+            },
+            "description": "Get staff list with multiple filters combined"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Staff Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Get detailed information of a specific staff member by ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Azwin Rifai\",\n    \"email\": \"azwinrifai123@gmail.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Update staff information. Only admin can access this endpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Change Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"role_id\": \"{{admin_role_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Update staff role to admin or staff"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Deactivate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Deactivate a staff account"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Activate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Activate a staff account"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Update Avatar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"avatar_url\": \"https://example.com/avatars/john-doe.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Update staff avatar URL"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Staff - Complete Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe Complete\",\n    \"email\": \"john.complete@example.com\",\n    \"role_id\": \"{{admin_role_id}}\",\n    \"is_active\": true,\n    \"avatar_url\": \"https://example.com/avatars/john-complete.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Update all staff fields at once"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Staff",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/staff/{{staff_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "staff",
+                "{{staff_id}}"
+              ]
+            },
+            "description": "Delete a staff account. Only admin role can access this endpoint."
+          },
+          "response": []
+        }
+      ],
+      "description": "Staff management endpoints for CRUD operations with pagination, sorting, and filtering capabilities"
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "get address",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/addresses",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create customer address",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"label\": \"Rumah User\",\r\n    \"recipient_name\": \"John Doe\",\r\n    \"phone_number\": \"081234567890\",\r\n    \"full_address\": \"Jl. Mawar No 12, Kel. Melati\",\r\n    \"city\": \"Jakarta Selatan\",\r\n    \"postal_code\": \"12345\",\r\n    \"is_default\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/addresses",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "addresses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "set default address",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/addresses/313859be-ee78-48b9-88d3-08b12aa714c4/default",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "addresses",
+                "313859be-ee78-48b9-88d3-08b12aa714c4",
+                "default"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get preview checkout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/checkout/preview",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "checkout",
+                "preview"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "checkout (create order)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"address_id\": \"313859be-ee78-48b9-88d3-08b12aa714c4\",\r\n    \"payment_method\": \"BCA Virtual Account\",\r\n    \"notes\": \"Tolong packing rapi\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/checkout",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "checkout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "order history",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/customer/7ff0af36-fc9a-4950-848d-b380c8a7afaa/orders",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "orders"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "item": [
+        {
+          "name": "get all category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/category?page=1&limit=5",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "category"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create category",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"testing category lagi\",\r\n    \"description\":\"test category\",\r\n    \"icon_url\":\"www.google.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/category",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "category"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update category",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"testing update data\",\r\n    \"description\":\"coba update deskripsi\",\r\n    \"icon_url\":\"www.youtube.com\",\r\n    \"is_active\":true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/category/84b7f5e3-6783-4880-a1e2-d44a2f7c76c1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "category",
+                "84b7f5e3-6783-4880-a1e2-d44a2f7c76c1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete category",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/category/84b7f5e3-6783-4880-a1e2-d44a2f7c76c1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "category",
+                "84b7f5e3-6783-4880-a1e2-d44a2f7c76c1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "item": [
+        {
+          "name": "Master",
+          "item": [
+            {
+              "name": "create product",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\":\"baju muslim\",\r\n    \"category_id\":\"750e8400-e29b-41d4-a716-446655440002\",\r\n    \"sku\":\"baju-muslim-12434\",\r\n    \"stock\":20,\r\n    \"description\":\"baju muslim untuk pria\",\r\n    \"base_price\": 150000\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:8080/api/v1/product",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "update product",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"category_id\":\"750e8400-e29b-41d4-a716-446655440002\",\r\n    \"sku\":\"baju-cihuy-12434\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/8958a89c-8b5b-4e18-a27b-1e531899bc8e",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "8958a89c-8b5b-4e18-a27b-1e531899bc8e"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete product",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiNjUwZTg0MDAtZTI5Yi00MWQ0LWE3MTYtNDQ2NjU1NDQwMDAxIiwiZW1haWwiOiJhZG1pbkBlY29tbWVyY2UuY29tIiwicm9sZV9pZCI6IjU1MGU4NDAwLWUyOWItNDFkNC1hNzE2LTQ0NjY1NTQ0MDAwMSIsInJvbGVfY29kZSI6IkFETSIsImV4cCI6MTc3MTAwMzk5MCwibmJmIjoxNzcxMDAzMDkwLCJpYXQiOjE3NzEwMDMwOTB9.ThzRgrJLxUPXjC-yjXObx4O8kk6G183WWkaXvSyII2E",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/8958a89c-8b5b-4e18-a27b-1e531899bc8e",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "8958a89c-8b5b-4e18-a27b-1e531899bc8e"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all product",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product?category=750e8400-e29b-41d4-a716-446655440002",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "2",
+                      "disabled": true
+                    },
+                    {
+                      "key": "search",
+                      "value": "s",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "category",
+                      "value": "750e8400-e29b-41d4-a716-446655440002",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get product detail by id",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Product Variant",
+          "item": [
+            {
+              "name": "create product variant",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"Warna\",\r\n    \"type\": \"biru muda\",\r\n    \"is_active\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/variant",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135",
+                    "variant"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all product variant",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/variant",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135",
+                    "variant"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete product variant",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/variant/5c8a74ad-8b47-4d62-b99b-d2df744bbdda",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135",
+                    "variant",
+                    "5c8a74ad-8b47-4d62-b99b-d2df744bbdda"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Product Images",
+          "item": [
+            {
+              "name": "create product image",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"image_url\": \"www.google.com\",\r\n   \"alt_text\": \"tampak-atas\",\r\n   \"is_primary\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/image",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135",
+                    "image"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "get all product image",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/image",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135",
+                    "image"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "delete product image",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8080/api/v1/product/40868ed6-277c-441e-9b78-023f2ee83135/image/537745d9-f297-4854-9a4f-f7d48b18f213",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "v1",
+                    "product",
+                    "40868ed6-277c-441e-9b78-023f2ee83135",
+                    "image",
+                    "537745d9-f297-4854-9a4f-f7d48b18f213"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Order Management",
+      "item": [
+        {
+          "name": "get order lists",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440002",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/order?page=1&limit=2",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "order"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "limit",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get detail order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440002",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "order",
+                "7124fb5e-60a2-4a0d-b71f-12cea9a70be3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update process order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440002",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3/process",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "order",
+                "7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+                "process"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update completed order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440002",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"tracking_number\": \"1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3/process",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "order",
+                "7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+                "process"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cancel order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440002",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"cancel_reason\": \"stock tidak cukup\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/order/7124fb5e-60a2-4a0d-b71f-12cea9a70be3/cancel",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "order",
+                "7124fb5e-60a2-4a0d-b71f-12cea9a70be3",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {
+          "name": "create cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"product_id\": \"cb804e55-6c14-4df5-b1ff-586af58528fc\",\r\n    \"quantity\": 1000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "cart",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"quantity\": 24\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa/11f958ef-2741-4280-b3d0-f757829fb88a",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "cart",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "11f958ef-2741-4280-b3d0-f757829fb88a"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all cart from an user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "cart",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete cart",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "550e8400-e29b-41d4-a716-446655440003",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/api/v1/cart/7ff0af36-fc9a-4950-848d-b380c8a7afaa/11f958ef-2741-4280-b3d0-f757829fb88a",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "cart",
+                "7ff0af36-fc9a-4950-848d-b380c8a7afaa",
+                "11f958ef-2741-4280-b3d0-f757829fb88a"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Banner",
+      "item": [
+        {
+          "name": "Public - Get Active Banners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/active",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners",
+                "active"
+              ]
+            },
+            "description": "Get all active banners for homepage. No authentication required."
+          },
+          "response": []
+        },
+        {
+          "name": "Public - Get All Banners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners?page=1&page_size=10&is_active=true",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (default: 1)"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "description": "Items per page (default: 10, max: 100)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "description": "Filter by active status (optional)"
+                }
+              ]
+            },
+            "description": "Get all banners with pagination and optional filter by active status."
+          },
+          "response": []
+        },
+        {
+          "name": "Public - Get Banner by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners",
+                "{{banner_id}}"
+              ]
+            },
+            "description": "Get banner details by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Create Banner (with Image Upload)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"banner_id\", jsonData.data.id);",
+                  "    console.log(\"Banner ID saved:\", jsonData.data.id);",
+                  "    console.log(\"Image URL:\", jsonData.data.image_url);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "Banner image file (required)",
+                  "value": null
+                },
+                {
+                  "key": "title",
+                  "value": "Summer Sale 2025",
+                  "type": "text",
+                  "description": "Banner title (required, min 3 chars)"
+                },
+                {
+                  "key": "subtitle",
+                  "value": "Get up to 50% off on selected items",
+                  "type": "text",
+                  "description": "Banner subtitle (optional)"
+                },
+                {
+                  "key": "path",
+                  "value": "/products/sale",
+                  "type": "text",
+                  "description": "Redirect path when banner clicked (optional)"
+                },
+                {
+                  "key": "sequence",
+                  "value": "1",
+                  "type": "text",
+                  "description": "Display order (default: 0)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Active status (default: true)"
+                },
+                {
+                  "key": "start_date",
+                  "value": "2025-06-01T00:00:00Z",
+                  "type": "text",
+                  "description": "Start date (ISO 8601 format, optional)",
+                  "disabled": true
+                },
+                {
+                  "key": "end_date",
+                  "value": "2025-08-31T23:59:59Z",
+                  "type": "text",
+                  "description": "End date (ISO 8601 format, optional)",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners"
+              ]
+            },
+            "description": "Create a new banner with image upload via CDN.\n\n**Required fields:**\n- image (file)\n- title (min 3 chars)\n\n**Image Requirements:**\n- Max size: 5MB\n- Formats: JPG, PNG, WebP\n- Recommended: 1200x400px"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Update Banner (with Image Upload)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "New banner image (optional, only if changing image)",
+                  "value": null
+                },
+                {
+                  "key": "title",
+                  "value": "Summer Sale 2025 - Extended",
+                  "type": "text",
+                  "description": "Updated title (optional)"
+                },
+                {
+                  "key": "subtitle",
+                  "value": "Get up to 70% off on selected items",
+                  "type": "text",
+                  "description": "Updated subtitle (optional)"
+                },
+                {
+                  "key": "path",
+                  "value": "/products/sale",
+                  "type": "text",
+                  "description": "Updated path (optional)"
+                },
+                {
+                  "key": "sequence",
+                  "value": "0",
+                  "type": "text",
+                  "description": "Updated sequence (optional)"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Updated active status (optional)"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners",
+                "{{banner_id}}"
+              ]
+            },
+            "description": "Update existing banner. Can update image and/or other fields.\n\nAll fields are optional. Only send fields you want to update."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Update Banner (without Image)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Summer Sale 2025 - Last Day\",\n    \"is_active\": true,\n    \"sequence\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners",
+                "{{banner_id}}"
+              ]
+            },
+            "description": "Update banner metadata only (without changing image). Use JSON body."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Delete Banner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners",
+                "{{banner_id}}"
+              ]
+            },
+            "description": "Delete banner (soft delete). Requires admin authentication."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin - Deactivate Banner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"is_active\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/banners/{{banner_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "banners",
+                "{{banner_id}}"
+              ]
+            },
+            "description": "Deactivate banner without deleting it."
+          },
+          "response": []
+        }
+      ],
+      "description": "CRUD operations for Banner management with CDN image upload support."
+    },
+    {
+      "name": "Promotion",
+      "item": [
+        {
+          "name": "Public Endpoints",
+          "item": [
+            {
+              "name": "Get Active Promotions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/active",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "active"
+                  ]
+                },
+                "description": "Get all currently active promotions (within start and end date range)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Products with Discount",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/products-discount?page=1&page_size=10",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "products-discount"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number (default: 1)"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "10",
+                      "description": "Items per page (default: 10, max: 100)"
+                    }
+                  ]
+                },
+                "description": "Get all products that have active promotions with discount information (original price, discounted price, discount amount)"
+              },
+              "response": []
+            },
+            {
+              "name": "Get All Promotions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions?page=1&page_size=10",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "description": "Page number"
+                    },
+                    {
+                      "key": "page_size",
+                      "value": "10",
+                      "description": "Items per page"
+                    },
+                    {
+                      "key": "is_active",
+                      "value": "true",
+                      "description": "Filter by active status",
+                      "disabled": true
+                    },
+                    {
+                      "key": "scope",
+                      "value": "product",
+                      "description": "Filter by scope (global, product, category)",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "Get all promotions with pagination and optional filters"
+              },
+              "response": []
+            },
+            {
+              "name": "Get Promotion by ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}"
+                  ]
+                },
+                "description": "Get promotion details by ID including associated products"
+              },
+              "response": []
+            }
+          ],
+          "description": "Publicly accessible promotion endpoints"
+        },
+        {
+          "name": "Admin Only",
+          "item": [
+            {
+              "name": "Create Promotion - Percentage Discount",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "if (pm.response.code === 201) {",
+                      "    var jsonData = pm.response.json();",
+                      "    if (jsonData.data && jsonData.data.id) {",
+                      "        pm.collectionVariables.set(\"promotion_id\", jsonData.data.id);",
+                      "        console.log(\"Promotion ID saved: \" + jsonData.data.id);",
+                      "    }",
+                      "}"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Flash Sale Electronics\",\n    \"code\": \"FLASH20\",\n    \"type\": \"percentage\",\n    \"scope\": \"product\",\n    \"discount_value\": 20.0,\n    \"min_purchase\": 100000,\n    \"max_discount\": 50000,\n    \"usage_limit\": 100,\n    \"usage_per_user\": 1,\n    \"is_active\": true,\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-12-31T23:59:59Z\",\n    \"product_ids\": []\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions"
+                  ]
+                },
+                "description": "Create a new promotion with percentage discount.\n\nFields:\n- name: Promotion name (required, 3-200 chars)\n- code: Unique promo code (optional, 3-50 chars)\n- type: \"percentage\" or \"fixed\" (required)\n- scope: \"global\", \"product\", or \"category\" (required)\n- discount_value: Discount amount (required, >0)\n- min_purchase: Minimum purchase amount (optional, >=0)\n- max_discount: Maximum discount cap for percentage (optional, >=0)\n- usage_limit: Total usage limit (optional, >=0, 0=unlimited)\n- usage_per_user: Usage limit per user (optional, >=1)\n- is_active: Active status (optional, default: false)\n- start_date: Start date (required, RFC3339 format)\n- end_date: End date (required, RFC3339 format)\n- product_ids: Array of product UUIDs (required if scope=product)"
+              },
+              "response": []
+            },
+            {
+              "name": "Create Promotion - Fixed Discount",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"New Year Special\",\n    \"code\": \"NEWYEAR50\",\n    \"type\": \"fixed\",\n    \"scope\": \"global\",\n    \"discount_value\": 50000,\n    \"min_purchase\": 250000,\n    \"max_discount\": 0,\n    \"usage_limit\": 0,\n    \"usage_per_user\": 1,\n    \"is_active\": true,\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-12-31T23:59:59Z\",\n    \"product_ids\": []\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions"
+                  ]
+                },
+                "description": "Create a new promotion with fixed discount amount.\n\nFor fixed type:\n- discount_value: Fixed amount to discount (e.g., 50000 = Rp 50.000)\n- max_discount: Not used for fixed discount"
+              },
+              "response": []
+            },
+            {
+              "name": "Create Promotion - Product Specific",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Selected Products Sale\",\n    \"code\": \"PRODSEL30\",\n    \"type\": \"percentage\",\n    \"scope\": \"product\",\n    \"discount_value\": 30.0,\n    \"min_purchase\": 0,\n    \"max_discount\": 100000,\n    \"usage_limit\": 200,\n    \"usage_per_user\": 2,\n    \"is_active\": true,\n    \"start_date\": \"2024-01-01T00:00:00Z\",\n    \"end_date\": \"2024-06-30T23:59:59Z\",\n    \"product_ids\": [\n        \"product-uuid-1\",\n        \"product-uuid-2\"\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions"
+                  ]
+                },
+                "description": "Create a product-specific promotion.\n\nFor product scope:\n- product_ids: Required, array of product UUIDs to apply promotion\n- Promotion will only apply to specified products"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"Flash Sale Electronics - Updated\",\n    \"discount_value\": 25.0,\n    \"is_active\": true\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}"
+                  ]
+                },
+                "description": "Update promotion details. All fields are optional.\n\nNote: If updating product_ids, it will replace all existing product associations."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}"
+                  ]
+                },
+                "description": "Delete a promotion and all its product associations"
+              },
+              "response": []
+            },
+            {
+              "name": "Add Products to Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product_ids\": [\n        \"product-uuid-3\",\n        \"product-uuid-4\"\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}",
+                    "products"
+                  ]
+                },
+                "description": "Add products to an existing product-scoped promotion.\n\nRequirements:\n- Promotion scope must be \"product\"\n- Product IDs must be valid UUIDs of existing products\n- Duplicate products are automatically handled"
+              },
+              "response": []
+            },
+            {
+              "name": "Remove Products from Promotion",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{access_token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"product_ids\": [\n        \"product-uuid-1\"\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/v1/promotions/{{promotion_id}}/products",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "promotions",
+                    "{{promotion_id}}",
+                    "products"
+                  ]
+                },
+                "description": "Remove specific products from a product-scoped promotion.\n\nRequirements:\n- Promotion scope must be \"product\""
+              },
+              "response": []
+            }
+          ],
+          "description": "Admin-only promotion management endpoints (requires ADM role)",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "key": "token",
+                "value": "{{access_token}}",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "[TODO] Promotion CRUD with optional banner image upload support."
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "staff_id",
+      "value": "76bf1bcb-3b18-4665-adeb-c361f1085d75",
+      "type": "string"
+    },
+    {
+      "key": "admin_staff_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_role_id",
+      "value": "550e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "staff_role_id",
+      "value": "550e8400-e29b-41d4-a716-446655440002",
+      "type": "string"
+    }
+  ]
+}
