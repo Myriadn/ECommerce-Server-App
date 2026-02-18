@@ -187,9 +187,9 @@ func (h *AuthHandler) CheckEmail(c *gin.Context) {
 
 func (h *AuthHandler) setAuthCookies(c *gin.Context, accessToken, refreshToken string) {
 	domain := ""
-	if h.config.App.Env == "production" {
-		domain = ".yourdomain.com"
-	}
+	// if h.config.App.Env == "production" {
+	// 	domain = ".yourdomain.com"
+	// }
 
 	c.SetCookie(
 		"access_token",
@@ -197,7 +197,7 @@ func (h *AuthHandler) setAuthCookies(c *gin.Context, accessToken, refreshToken s
 		int(h.config.JWT.AccessTokenExpire.Seconds()),
 		"/",
 		domain,
-		h.config.App.Env == "production",
+		false,
 		true,
 	)
 
@@ -207,16 +207,16 @@ func (h *AuthHandler) setAuthCookies(c *gin.Context, accessToken, refreshToken s
 		int(h.config.JWT.RefreshTokenExpire.Seconds()),
 		"/",
 		domain,
-		h.config.App.Env == "production",
+		false,
 		true,
 	)
 }
 
 func (h *AuthHandler) clearAuthCookies(c *gin.Context) {
 	domain := ""
-	if h.config.App.Env == "production" {
-		domain = ".yourdomain.com"
-	}
+	// if h.config.App.Env == "production" {
+	// 	domain = ".yourdomain.com"
+	// }
 
 	c.SetCookie("access_token", "", -1, "/", domain, h.config.App.Env == "production", true)
 	c.SetCookie("refresh_token", "", -1, "/", domain, h.config.App.Env == "production", true)
