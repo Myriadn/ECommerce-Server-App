@@ -40,11 +40,17 @@ func (u *ProductVariantUsecase) GetAllProductVariant(ctx context.Context, produc
 	responses := make([]dto.ProductVariantResponse, 0)
 	for _, variant := range productVariantList {
 		item := dto.ProductVariantResponse{
-			ID:        variant.ID,
-			ProductID: variant.ProductID,
-			Title:     variant.Title,
-			Type:      variant.Type,
-			IsActive:  variant.IsActive,
+			ID:              variant.ID,
+			ProductID:       variant.ProductID,
+			Name:            variant.Name,
+			SKU:             variant.SKU,
+			Stock:           variant.Stock,
+			PriceAdjustment: variant.PriceAdjustment,
+			Color:           variant.Color,
+			Size:            variant.Size,
+			Title:           variant.Title,
+			Type:            variant.Type,
+			IsActive:        variant.IsActive,
 		}
 
 		responses = append(responses, item)
@@ -63,10 +69,16 @@ func (u *ProductVariantUsecase) CreateProductVariant(ctx context.Context, produc
 		BaseModel: entity.BaseModel{
 			ID: productVariantID,
 		},
-		ProductID: productId,
-		Title:     req.Title,
-		Type:      req.Type,
-		IsActive:  req.IsActive,
+		ProductID:       productId,
+		Name:            req.Name,
+		SKU:             req.SKU,
+		Stock:           req.Stock,
+		PriceAdjustment: req.PriceAdjustment,
+		Color:           req.Color,
+		Size:            req.Size,
+		Title:           req.Title,
+		Type:            req.Type,
+		IsActive:        req.IsActive,
 	}
 
 	if err := u.productVariantRepo.CreateProductVariant(ctx, productVariant); err != nil {

@@ -71,11 +71,17 @@ func (h *ProductVariantHandler) CreateProductVariant(c *gin.Context) {
 		zap.String("name", productVariant.Title))
 
 	response := dto.ProductVariantResponse{
-		ID:        productVariant.ID,
-		ProductID: productId,
-		Title:     productVariant.Title,
-		Type:      productVariant.Type,
-		IsActive:  productVariant.IsActive,
+		ID:              productVariant.ID,
+		ProductID:       productId,
+		Name:            productVariant.Name,
+		SKU:             productVariant.SKU,
+		Stock:           productVariant.Stock,
+		PriceAdjustment: productVariant.PriceAdjustment,
+		Color:           productVariant.Color,
+		Size:            productVariant.Size,
+		Title:           productVariant.Title,
+		Type:            productVariant.Type,
+		IsActive:        productVariant.IsActive,
 	}
 
 	utils.SuccessResponse(c, http.StatusCreated, "Product variant created successfully.", response)
